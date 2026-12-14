@@ -2,9 +2,11 @@ package runtime_test
 
 import (
 	"bytes"
+	"encoding/binary"
 	"errors"
 	"io"
 	"testing"
+	"testing/iotest"
 
 	"github.com/buildbarn/go-xdr/internal/mock"
 	"github.com/buildbarn/go-xdr/pkg/runtime"
@@ -233,6 +235,71 @@ func TestReadVariableLengthOpaque(t *testing.T) {
 		require.Equal(t, int64(12), n)
 		require.Equal(t, []byte{0x2d, 0x11, 0x8b, 0xa4, 0x72, 0x35, 0xaa}, b)
 	})
+
+	t.Run("StagedGrowthAndCutoff", func(t *testing.T) {
+		for _, size := range []int{512, 513, 4095, 262144, 262145} {
+			payload := bytes.Repeat([]byte{0x13, 0x37, 0xa5}, size/3+1)[:size]
+			wire := encodeOpaque(payload)
+			r := bytes.NewReader(append(append([]byte(nil), wire...), 0xfe))
+			got, n, err := runtime.ReadVariableLengthOpaque(r, 262145)
+			require.NoError(t, err)
+			require.Equal(t, int64(len(wire)), n)
+			require.Equal(t, 1, r.Len())
+			require.Equal(t, payload, got)
+			if size == 513 || size == 4095 {
+				for _, wrap := range []func(io.Reader) io.Reader{iotest.OneByteReader, iotest.DataErrReader} {
+					got, n, err := runtime.ReadVariableLengthOpaque(wrap(bytes.NewReader(wire)), 262145)
+					require.NoError(t, err)
+					require.Equal(t, int64(len(wire)), n)
+					require.Equal(t, payload, got)
+				}
+			}
+		}
+	})
+
+	t.Run("TruncatedAndIOError", func(t *testing.T) {
+		for _, tc := range []struct{ size, cut int }{{513, 0}, {2048, 512}, {513, 513}, {262145, 64}} {
+			wire := make([]byte, 4+tc.cut)
+			binary.BigEndian.PutUint32(wire, uint32(tc.size))
+			got, n, err := runtime.ReadVariableLengthOpaque(bytes.NewReader(wire), 262145)
+			require.Equal(t, io.ErrUnexpectedEOF, err)
+			require.Equal(t, int64(len(wire)), n)
+			require.Nil(t, got)
+		}
+		diskErr := errors.New("disk failure")
+		wire := make([]byte, 4+64)
+		binary.BigEndian.PutUint32(wire, 2048)
+		got, n, err := runtime.ReadVariableLengthOpaque(io.MultiReader(bytes.NewReader(wire), iotest.ErrReader(diskErr)), 4096)
+		require.Equal(t, diskErr, err)
+		require.Equal(t, int64(len(wire)), n)
+		require.Nil(t, got)
+	})
+
+	t.Run("EarlyEOFBoundedAllocation", func(t *testing.T) {
+		const declaredSize = 256 << 10
+		for _, available := range []int{0, 64} {
+			wire := make([]byte, 4+available)
+			binary.BigEndian.PutUint32(wire, declaredSize)
+			res := testing.Benchmark(func(b *testing.B) {
+				var r bytes.Reader
+				b.ReportAllocs()
+				for i := 0; i < b.N; i++ {
+					r.Reset(wire)
+					if got, n, err := runtime.ReadVariableLengthOpaque(&r, declaredSize); err != io.ErrUnexpectedEOF || got != nil || n != int64(len(wire)) {
+						b.Fatalf("got=(%d bytes, %d, %v)", len(got), n, err)
+					}
+				}
+			})
+			require.Less(t, res.AllocedBytesPerOp(), int64(4096))
+		}
+	})
+}
+
+func encodeOpaque(payload []byte) []byte {
+	wire := make([]byte, 4+((len(payload)+3)&^3))
+	binary.BigEndian.PutUint32(wire, uint32(len(payload)))
+	copy(wire[4:], payload)
+	return wire
 }
 
 func TestWriteVariableLengthOpaque(t *testing.T) {

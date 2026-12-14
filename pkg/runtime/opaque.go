@@ -57,15 +57,27 @@ func WriteFixedLengthOpaque(w io.Writer, b []byte) (int64, error) {
 	return writePadding(w, int64(nData))
 }
 
-func copyVariableLengthOpaque(r io.Reader, w io.Writer, maximumSizeBytes uint32) (int64, error) {
+func readOpaqueLength(r io.Reader, maximumSizeBytes uint32) (uint32, int64, error) {
 	length, nTotal, err := ReadUnsignedInt(r)
+	if err != nil || length == 0 {
+		return 0, nTotal, err
+	}
+	if length > maximumSizeBytes {
+		return 0, nTotal, fmt.Errorf("size of %d bytes exceeds field's maximum of %d bytes", length, maximumSizeBytes)
+	}
+
+	return length, nTotal, nil
+}
+
+func copyVariableLengthOpaque(r io.Reader, w io.Writer, maximumSizeBytes uint32) (int64, error) {
+	length, nTotal, err := readOpaqueLength(r, maximumSizeBytes)
 	if err != nil || length == 0 {
 		return nTotal, err
 	}
-	if length > maximumSizeBytes {
-		return nTotal, fmt.Errorf("size of %d bytes exceeds field's maximum of %d bytes", length, maximumSizeBytes)
-	}
+	return copyOpaqueBody(r, w, length, nTotal)
+}
 
+func copyOpaqueBody(r io.Reader, w io.Writer, length uint32, nTotal int64) (int64, error) {
 	nCopied, err := io.CopyN(w, r, int64(length))
 	nTotal += nCopied
 	if err != nil {
@@ -77,10 +89,49 @@ func copyVariableLengthOpaque(r io.Reader, w io.Writer, maximumSizeBytes uint32)
 	return readPadding(r, nTotal)
 }
 
+const (
+	stagedOpaqueInitialSizeBytes = 512
+	stagedOpaqueGrowthFactor     = 4
+	stagedOpaqueMaxSizeBytes     = 256 << 10
+)
+
 // ReadVariableLengthOpaque reads an XDR encoded variable length opaque value.
 func ReadVariableLengthOpaque(r io.Reader, maximumSizeBytes uint32) ([]byte, int64, error) {
+	length, n, err := readOpaqueLength(r, maximumSizeBytes)
+	if err != nil || length == 0 {
+		return nil, n, err
+	}
+	// Grow only as data arrives so a length prefix alone cannot force a full allocation.
+	if length <= stagedOpaqueMaxSizeBytes {
+		size := int(length)
+		data := make([]byte, min(size, stagedOpaqueInitialSizeBytes))
+		for used := 0; ; {
+			if used == len(data) {
+				larger := make([]byte, min(size, stagedOpaqueGrowthFactor*used))
+				copy(larger, data)
+				data = larger
+			}
+			count, readErr := r.Read(data[used:])
+			used += count
+			n += int64(count)
+			if used == size {
+				break
+			}
+			if readErr != nil {
+				if readErr == io.EOF {
+					readErr = io.ErrUnexpectedEOF
+				}
+				return nil, n, readErr
+			}
+		}
+		n, err = readPadding(r, n)
+		if err != nil {
+			return nil, n, err
+		}
+		return data, n, nil
+	}
 	b := bytes.NewBuffer(nil)
-	n, err := copyVariableLengthOpaque(r, b, maximumSizeBytes)
+	n, err = copyOpaqueBody(r, b, length, n)
 	if err != nil {
 		return nil, n, err
 	}
