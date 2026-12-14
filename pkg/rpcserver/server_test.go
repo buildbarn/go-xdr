@@ -6,6 +6,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"io"
+	"sync"
 	"testing"
 
 	"github.com/buildbarn/go-xdr/internal/mock"
@@ -467,7 +468,7 @@ func TestServer(t *testing.T) {
 		requestReady := make(chan struct{})
 		close(requestReady)
 		var expectedCapacities, actualCapacities []int
-		sizes := []int{0, 32, 1 << 20, 32, 4095, 4096, 4097, 0}
+		sizes := []int{0, 32, 1 << 20, 32, 4096, 32768, 32768, 256 << 10, 512 << 10, (512 << 10) + 1024, 0}
 		authenticator.EXPECT().Authenticate(gomock.Any(), &rpcv2.OpaqueAuth{}, &rpcv2.OpaqueAuth{}).
 			DoAndReturn(func(ctx context.Context, credentials, verifier *rpcv2.OpaqueAuth) (context.Context, rpcv2.OpaqueAuth, rpcv2.AuthStat) {
 				return ctx, rpcv2.OpaqueAuth{}, rpcv2.AUTH_OK
@@ -495,9 +496,17 @@ func TestServer(t *testing.T) {
 				return copy(p, request), nil
 			})
 
-			expectedCapacities = append(expectedCapacities, size)
+			expectedTotalCap := 28 + size
+			if expectedTotalCap <= (512<<10)+1024 {
+				b := 512
+				for b+1024 < expectedTotalCap {
+					b <<= 1
+				}
+				expectedTotalCap = b + 1024
+			}
+			expectedCapacities = append(expectedCapacities, expectedTotalCap-28)
 			var replyStart *byte
-			data := bytes.Repeat([]byte{0xa5}, size)
+			data := bytes.Repeat([]byte{byte(0xa5 + i)}, size)
 			service.EXPECT().Call(gomock.Any(), uint32(1), uint32(1), gomock.Any(), gomock.Any()).
 				DoAndReturn(func(ctx context.Context, vers, proc uint32, parameters io.ReadCloser, newReturnValue func(int) io.Writer) (rpcv2.AcceptedReplyData, error) {
 					returnValue := newReturnValue(len(data))
@@ -525,7 +534,7 @@ func TestServer(t *testing.T) {
 			w.EXPECT().Write(gomock.Any()).DoAndReturn(func(p []byte) (int, error) {
 				defer close(nextRequestReady)
 				require.Equal(t, reply, p)
-				require.Equal(t, len(p), cap(p))
+				require.Equal(t, expectedTotalCap, cap(p))
 				require.Same(t, replyStart, &p[0])
 				return len(p), nil
 			})
@@ -535,6 +544,79 @@ func TestServer(t *testing.T) {
 
 		require.NoError(t, s.HandleConnection(r, w))
 		require.Equal(t, expectedCapacities, actualCapacities)
+	})
+
+	t.Run("ReplyPoolHeaderShiftAndErrors", func(t *testing.T) {
+		const totalBytes = 4096 + 1024
+		req := []byte{
+			0x80, 0x00, 0x00, 0x28, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2,
+			0, 0, 0, 0x7b, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+		}
+		call := func(verifierLen int, fill byte, serviceErr, writeErr error) {
+			paddedVerfLen := (verifierLen + 3) &^ 3
+			verifier := rpcv2.OpaqueAuth{Flavor: rpcv2.AUTH_SYS, Body: bytes.Repeat([]byte{fill ^ 0x55}, verifierLen)}
+			payload := bytes.Repeat([]byte{fill}, totalBytes-28-paddedVerfLen)
+			authenticator.EXPECT().Authenticate(gomock.Any(), &rpcv2.OpaqueAuth{}, &rpcv2.OpaqueAuth{}).
+				Return(context.Background(), verifier, rpcv2.AUTH_OK)
+			service.EXPECT().Call(gomock.Any(), uint32(1), uint32(1), gomock.Any(), gomock.Any()).
+				DoAndReturn(func(_ context.Context, _, _ uint32, _ io.ReadCloser, newValue func(int) io.Writer) (rpcv2.AcceptedReplyData, error) {
+					_, err := newValue(len(payload)).Write(payload)
+					require.NoError(t, err)
+					return &rpcv2.AcceptedReplyData_SUCCESS{}, serviceErr
+				})
+			w := mock.NewMockWriter(ctrl)
+			if serviceErr == nil {
+				w.EXPECT().Write(gomock.Any()).DoAndReturn(func(p []byte) (int, error) {
+					if writeErr != nil {
+						return len(p) / 2, writeErr
+					}
+					require.Equal(t, totalBytes, len(p))
+					require.Equal(t, totalBytes, cap(p))
+					require.Equal(t, verifier.Body, p[24:24+verifierLen])
+					require.Equal(t, make([]byte, paddedVerfLen-verifierLen), p[24+verifierLen:24+paddedVerfLen])
+					require.Equal(t, payload, p[28+paddedVerfLen:])
+					return len(p), nil
+				})
+			}
+			wantErr := serviceErr
+			if wantErr == nil {
+				wantErr = writeErr
+			}
+			require.Equal(t, wantErr, s.HandleConnection(bytes.NewReader(req), w))
+		}
+
+		// Shift verifier/header boundary (including non-4-byte verifier padding) on the same pooled bucket.
+		call(0, 0x11, nil, nil)
+		call(16, 0x22, nil, nil)
+		call(5, 0x33, nil, nil)
+		call(0, 0x44, errors.New("service failed"), nil)
+		call(0, 0x55, nil, io.ErrClosedPipe)
+		call(8, 0x66, nil, nil)
+
+		concurrentServer := rpcserver.NewServer(map[uint32]rpcserver.Service{
+			123: func(_ context.Context, _, proc uint32, _ io.ReadCloser, newValue func(int) io.Writer) (rpcv2.AcceptedReplyData, error) {
+				_, err := newValue(totalBytes - 28).Write(bytes.Repeat([]byte{byte(proc)}, totalBytes-28))
+				return &rpcv2.AcceptedReplyData_SUCCESS{}, err
+			},
+		}, rpcserver.AllowAuthenticator)
+		var wg sync.WaitGroup
+		for g := 0; g < 4; g++ {
+			wg.Add(1)
+			go func(g int) {
+				defer wg.Done()
+				for i := 0; i < 10; i++ {
+					callReq := append([]byte(nil), req...)
+					binary.BigEndian.PutUint32(callReq[24:], uint32(g*10+i+1))
+					var out bytes.Buffer
+					if err := concurrentServer.HandleConnection(bytes.NewReader(callReq), &out); err != nil {
+						t.Errorf("concurrent call failed: %v", err)
+					} else if out.Len() < 28 || !bytes.Equal(out.Bytes()[28:], bytes.Repeat([]byte{byte(g*10 + i + 1)}, totalBytes-28)) {
+						t.Errorf("corrupted pooled reply for proc %d", g*10+i+1)
+					}
+				}
+			}(g)
+		}
+		wg.Wait()
 	})
 }
 
