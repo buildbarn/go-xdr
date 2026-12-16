@@ -1,158 +1,165 @@
 package runtime
 
 import (
-	"bytes"
 	"fmt"
 	"io"
 )
 
-func readPadding(r io.Reader, nTotal int64) (int64, error) {
-	paddingToSkip := nTotal % 4
-	if paddingToSkip == 0 {
-		return nTotal, nil
-	}
-
-	var padding [4]byte
-	paddingSlice := padding[paddingToSkip:]
-	nPadding, err := io.ReadFull(r, paddingSlice)
-	nTotal += int64(nPadding)
-	if err != nil {
-		if err == io.EOF {
-			return nTotal, io.ErrUnexpectedEOF
+func readPadding(r io.Reader, n uint32) (int64, error) {
+	if paddingLength := (4 - n) & 3; paddingLength > 0 {
+		var padding [3]byte
+		paddingSlice := padding[:paddingLength]
+		nPadding, err := io.ReadFull(r, paddingSlice)
+		if err != nil {
+			if err == io.EOF {
+				return int64(nPadding), io.ErrUnexpectedEOF
+			}
+			return int64(nPadding), err
 		}
-		return nTotal, err
-	}
-	if padding != [4]byte{} {
-		return nTotal, fmt.Errorf("padding contains non-zero values %v", paddingSlice)
-	}
-	return nTotal, nil
-}
-
-var zeroPadding [4]byte
-
-func writePadding(w io.Writer, n int64) (int64, error) {
-	paddingToSkip := n % 4
-	if paddingToSkip == 0 {
-		return n, nil
-	}
-	nPadding, err := w.Write(zeroPadding[paddingToSkip:])
-	return n + int64(nPadding), err
-}
-
-// ReadFixedLengthOpaque reads an XDR encoded fixed length opaque value.
-func ReadFixedLengthOpaque(r io.Reader, b []byte) (int64, error) {
-	nData, err := io.ReadFull(r, b)
-	if err != nil {
-		return int64(nData), err
-	}
-	return readPadding(r, int64(nData))
-}
-
-// WriteFixedLengthOpaque writes an XDR encoded fixed length opaque value.
-func WriteFixedLengthOpaque(w io.Writer, b []byte) (int64, error) {
-	nData, err := w.Write(b)
-	if err != nil {
-		return int64(nData), err
-	}
-	return writePadding(w, int64(nData))
-}
-
-func readOpaqueLength(r io.Reader, maximumSizeBytes uint32) (uint32, int64, error) {
-	length, nTotal, err := ReadUnsignedInt(r)
-	if err != nil || length == 0 {
-		return 0, nTotal, err
-	}
-	if length > maximumSizeBytes {
-		return 0, nTotal, fmt.Errorf("size of %d bytes exceeds field's maximum of %d bytes", length, maximumSizeBytes)
-	}
-
-	return length, nTotal, nil
-}
-
-func copyVariableLengthOpaque(r io.Reader, w io.Writer, maximumSizeBytes uint32) (int64, error) {
-	length, nTotal, err := readOpaqueLength(r, maximumSizeBytes)
-	if err != nil || length == 0 {
-		return nTotal, err
-	}
-	return copyOpaqueBody(r, w, length, nTotal)
-}
-
-func copyOpaqueBody(r io.Reader, w io.Writer, length uint32, nTotal int64) (int64, error) {
-	nCopied, err := io.CopyN(w, r, int64(length))
-	nTotal += nCopied
-	if err != nil {
-		if err == io.EOF {
-			return nTotal, io.ErrUnexpectedEOF
+		for _, b := range paddingSlice {
+			if b != 0 {
+				return int64(nPadding), fmt.Errorf("padding contains non-zero values %v", paddingSlice)
+			}
 		}
-		return nTotal, err
+		return int64(nPadding), nil
 	}
-	return readPadding(r, nTotal)
+	return 0, nil
+}
+
+func writePadding(w io.Writer, n int) (int64, error) {
+	if paddingLength := (4 - n) & 3; paddingLength > 0 {
+		var padding [3]byte
+		nPadding, err := w.Write(padding[:paddingLength])
+		return int64(nPadding), err
+	}
+	return 0, nil
 }
 
 const (
-	stagedOpaqueInitialSizeBytes = 512
-	stagedOpaqueGrowthFactor     = 4
-	stagedOpaqueMaxSizeBytes     = 256 << 10
+	stagedOpaqueInitialCap    = 512
+	stagedOpaqueMaxInitialCap = 256 * 1024
 )
 
-// ReadVariableLengthOpaque reads an XDR encoded variable length opaque value.
-func ReadVariableLengthOpaque(r io.Reader, maximumSizeBytes uint32) ([]byte, int64, error) {
-	length, n, err := readOpaqueLength(r, maximumSizeBytes)
-	if err != nil || length == 0 {
-		return nil, n, err
-	}
-	// Grow only as data arrives so a length prefix alone cannot force a full allocation.
-	if length <= stagedOpaqueMaxSizeBytes {
-		size := int(length)
-		data := make([]byte, min(size, stagedOpaqueInitialSizeBytes))
-		for used := 0; ; {
-			if used == len(data) {
-				larger := make([]byte, min(size, stagedOpaqueGrowthFactor*used))
-				copy(larger, data)
-				data = larger
-			}
-			count, readErr := r.Read(data[used:])
-			used += count
-			n += int64(count)
-			if used == size {
-				break
-			}
-			if readErr != nil {
-				if readErr == io.EOF {
-					readErr = io.ErrUnexpectedEOF
-				}
-				return nil, n, readErr
-			}
-		}
-		n, err = readPadding(r, n)
-		if err != nil {
-			return nil, n, err
-		}
-		return data, n, nil
-	}
-	b := bytes.NewBuffer(nil)
-	n, err = copyOpaqueBody(r, b, length, n)
-	if err != nil {
-		return nil, n, err
-	}
-	return b.Bytes(), n, nil
+// BufferedBytesReader is an optional interface that an io.Reader may
+// implement to hint how many unread bytes are already buffered in
+// memory. The returned count is strictly a hint and may include bytes
+// beyond the current XDR record; callers must clamp it to the declared
+// field length and a safe upper bound.
+type BufferedBytesReader interface {
+	BufferedBytes() int
 }
 
-// WriteVariableLengthOpaque writes an XDR encoded variable length opaque value.
+// ReadFixedLengthOpaque reads a fixed-length opaque value from an XDR
+// stream.
+func ReadFixedLengthOpaque(r io.Reader, b []byte) (int64, error) {
+	nBody, err := io.ReadFull(r, b)
+	if err != nil {
+		if err == io.EOF && nBody > 0 {
+			return int64(nBody), io.ErrUnexpectedEOF
+		}
+		return int64(nBody), err
+	}
+	nPadding, err := readPadding(r, uint32(len(b)))
+	return int64(nBody) + nPadding, err
+}
+
+// WriteFixedLengthOpaque writes a fixed-length opaque value to an XDR
+// stream.
+func WriteFixedLengthOpaque(w io.Writer, b []byte) (int64, error) {
+	nBody, err := w.Write(b)
+	if err != nil {
+		return int64(nBody), err
+	}
+	nPadding, err := writePadding(w, len(b))
+	return int64(nBody) + nPadding, err
+}
+
+// ReadVariableLengthOpaque reads a variable-length opaque value from an
+// XDR stream.
+func ReadVariableLengthOpaque(r io.Reader, maximumSizeBytes uint32) ([]byte, int64, error) {
+	length, nLength, err := ReadUnsignedInt(r)
+	if err != nil {
+		return nil, nLength, err
+	}
+	if length > maximumSizeBytes {
+		return nil, nLength, fmt.Errorf("size of %d bytes exceeds field's maximum of %d bytes", length, maximumSizeBytes)
+	}
+	if length == 0 {
+		return nil, nLength, nil
+	}
+
+	// Grow the backing slice in bounded stages instead of routing through
+	// bytes.Buffer + io.CopyN. This avoids bytes.Buffer's up-to-2x excess
+	// capacity while preventing an unverified length prefix from causing
+	// a full upfront allocation. When the reader already has bytes
+	// buffered in memory, pre-size up to that hint (capped at 256 KiB) to
+	// decode common payloads in a single allocation.
+	size := int(length)
+	initialSize := stagedOpaqueInitialCap
+	if br, ok := r.(BufferedBytesReader); ok {
+		if buffered := br.BufferedBytes(); buffered > initialSize {
+			initialSize = min(buffered, stagedOpaqueMaxInitialCap)
+		}
+	}
+	buf := make([]byte, min(size, initialSize))
+	used := 0
+	for used < size {
+		if used == len(buf) {
+			nextLen := min(size, len(buf)*4)
+			nextBuf := make([]byte, nextLen)
+			copy(nextBuf, buf)
+			buf = nextBuf
+		}
+		nRead, readErr := r.Read(buf[used:])
+		used += nRead
+		if used == size {
+			break
+		}
+		if readErr != nil {
+			if readErr == io.EOF {
+				return nil, nLength + int64(used), io.ErrUnexpectedEOF
+			}
+			return nil, nLength + int64(used), readErr
+		}
+	}
+
+	nPadding, err := readPadding(r, length)
+	if err != nil {
+		return nil, nLength + int64(used) + nPadding, err
+	}
+	return buf, nLength + int64(used) + nPadding, nil
+}
+
+// WriteVariableLengthOpaque writes a variable-length opaque value to an
+// XDR stream.
 func WriteVariableLengthOpaque(w io.Writer, maximumSizeBytes uint32, b []byte) (int64, error) {
 	if uint64(len(b)) > uint64(maximumSizeBytes) {
 		return 0, fmt.Errorf("size of %d bytes exceeds field's maximum of %d bytes", len(b), maximumSizeBytes)
 	}
-
-	nTotal, err := WriteUnsignedInt(w, uint32(len(b)))
+	nLength, err := WriteUnsignedInt(w, uint32(len(b)))
 	if err != nil {
-		return nTotal, err
+		return nLength, err
 	}
+	nBody, err := WriteFixedLengthOpaque(w, b)
+	return nLength + nBody, err
+}
 
-	nString, err := w.Write(b)
-	nTotal += int64(nString)
+
+func copyVariableLengthOpaque(r io.Reader, w io.Writer, maximumSizeBytes uint32) (int64, error) {
+	length, nLength, err := ReadUnsignedInt(r)
 	if err != nil {
-		return nTotal, err
+		return nLength, err
 	}
-	return writePadding(w, nTotal)
+	if length > maximumSizeBytes {
+		return nLength, fmt.Errorf("size of %d bytes exceeds field's maximum of %d bytes", length, maximumSizeBytes)
+	}
+	nBody, err := io.CopyN(w, r, int64(length))
+	if err != nil {
+		if err == io.EOF {
+			return nLength + nBody, io.ErrUnexpectedEOF
+		}
+		return nLength + nBody, err
+	}
+	nPadding, err := readPadding(r, length)
+	return nLength + nBody + nPadding, err
 }

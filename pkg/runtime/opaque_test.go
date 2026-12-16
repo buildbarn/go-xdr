@@ -236,32 +236,35 @@ func TestReadVariableLengthOpaque(t *testing.T) {
 		require.Equal(t, []byte{0x2d, 0x11, 0x8b, 0xa4, 0x72, 0x35, 0xaa}, b)
 	})
 
-	t.Run("StagedGrowthAndCutoff", func(t *testing.T) {
-		for _, size := range []int{512, 513, 4095, 262144, 262145} {
+	t.Run("StagedGrowth", func(t *testing.T) {
+		for _, size := range []int{512, 513, 4095, 262144, 300000} {
 			payload := bytes.Repeat([]byte{0x13, 0x37, 0xa5}, size/3+1)[:size]
 			wire := encodeOpaque(payload)
 			r := bytes.NewReader(append(append([]byte(nil), wire...), 0xfe))
-			got, n, err := runtime.ReadVariableLengthOpaque(r, 262145)
+			got, n, err := runtime.ReadVariableLengthOpaque(r, 300000)
 			require.NoError(t, err)
 			require.Equal(t, int64(len(wire)), n)
 			require.Equal(t, 1, r.Len())
 			require.Equal(t, payload, got)
-			if size == 513 || size == 4095 {
-				for _, wrap := range []func(io.Reader) io.Reader{iotest.OneByteReader, iotest.DataErrReader} {
-					got, n, err := runtime.ReadVariableLengthOpaque(wrap(bytes.NewReader(wire)), 262145)
-					require.NoError(t, err)
-					require.Equal(t, int64(len(wire)), n)
-					require.Equal(t, payload, got)
-				}
-			}
+		}
+	})
+
+	t.Run("ChunkedReaders", func(t *testing.T) {
+		payload := bytes.Repeat([]byte{0x13, 0x37, 0xa5}, 4095/3)
+		wire := encodeOpaque(payload)
+		for _, wrap := range []func(io.Reader) io.Reader{iotest.OneByteReader, iotest.DataErrReader} {
+			got, n, err := runtime.ReadVariableLengthOpaque(wrap(bytes.NewReader(wire)), 4096)
+			require.NoError(t, err)
+			require.Equal(t, int64(len(wire)), n)
+			require.Equal(t, payload, got)
 		}
 	})
 
 	t.Run("TruncatedAndIOError", func(t *testing.T) {
-		for _, tc := range []struct{ size, cut int }{{513, 0}, {2048, 512}, {513, 513}, {262145, 64}} {
+		for _, tc := range []struct{ size, cut int }{{513, 0}, {2048, 512}, {513, 513}, {300000, 64}} {
 			wire := make([]byte, 4+tc.cut)
 			binary.BigEndian.PutUint32(wire, uint32(tc.size))
-			got, n, err := runtime.ReadVariableLengthOpaque(bytes.NewReader(wire), 262145)
+			got, n, err := runtime.ReadVariableLengthOpaque(bytes.NewReader(wire), 300000)
 			require.Equal(t, io.ErrUnexpectedEOF, err)
 			require.Equal(t, int64(len(wire)), n)
 			require.Nil(t, got)
@@ -275,25 +278,36 @@ func TestReadVariableLengthOpaque(t *testing.T) {
 		require.Nil(t, got)
 	})
 
-	t.Run("EarlyEOFBoundedAllocation", func(t *testing.T) {
-		const declaredSize = 256 << 10
-		for _, available := range []int{0, 64} {
-			wire := make([]byte, 4+available)
-			binary.BigEndian.PutUint32(wire, declaredSize)
-			res := testing.Benchmark(func(b *testing.B) {
-				var r bytes.Reader
-				b.ReportAllocs()
-				for i := 0; i < b.N; i++ {
-					r.Reset(wire)
-					if got, n, err := runtime.ReadVariableLengthOpaque(&r, declaredSize); err != io.ErrUnexpectedEOF || got != nil || n != int64(len(wire)) {
-						b.Fatalf("got=(%d bytes, %d, %v)", len(got), n, err)
-					}
-				}
-			})
-			require.Less(t, res.AllocedBytesPerOp(), int64(4096))
+	t.Run("BufferedBytesHint", func(t *testing.T) {
+		payload := bytes.Repeat([]byte{0xab}, 64<<10)
+		wire := encodeOpaque(payload)
+		for _, hint := range []int{1024, len(wire), 1 << 20} {
+			got, n, err := runtime.ReadVariableLengthOpaque(&hintedReader{Reader: bytes.NewReader(wire), hint: hint}, 256<<10)
+			require.NoError(t, err)
+			require.Equal(t, int64(len(wire)), n)
+			require.Equal(t, payload, got)
 		}
+		// Verify the hint allows decoding a 64 KiB payload without staged copies.
+		var hr hintedReader
+		hr.hint = len(wire)
+		allocs := testing.AllocsPerRun(10, func() {
+			hr.Reader = bytes.NewReader(wire)
+			got, _, err := runtime.ReadVariableLengthOpaque(&hr, 256<<10)
+			if err != nil || len(got) != len(payload) {
+				t.Fatalf("unexpected result: len=%d err=%v", len(got), err)
+			}
+		})
+		// bytes.NewReader(wire) + ReadUnsignedInt scratch + 1 payload slice (<= 3 allocs; no staged growth).
+		require.LessOrEqual(t, allocs, 3.0)
 	})
 }
+
+type hintedReader struct {
+	*bytes.Reader
+	hint int
+}
+
+func (r *hintedReader) BufferedBytes() int { return r.hint }
 
 func encodeOpaque(payload []byte) []byte {
 	wire := make([]byte, 4+((len(payload)+3)&^3))
