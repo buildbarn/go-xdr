@@ -7,6 +7,8 @@ import (
 	"encoding/binary"
 	"errors"
 	"io"
+	"math/bits"
+	"sync"
 
 	"github.com/buildbarn/go-xdr/pkg/protocols/rpcv2"
 
@@ -16,7 +18,31 @@ import (
 // recordMarkerSizeBytes is the size of record markers that are
 // prepended to RPC messages that are transmitted across a streaming
 // protocol, such as TCP.
-const recordMarkerSizeBytes = 4
+const (
+	recordMarkerSizeBytes = 4
+
+	minPooledReplyShift         = 9    // 512 B base
+	maxPooledReplyShift         = 19   // 512 KiB base
+	replyPoolHeaderHeadroom     = 1024 // headroom for RPC + NFSv4 headers above power-of-two payloads
+	minPooledReplyCapacityBytes = (1 << minPooledReplyShift) + replyPoolHeaderHeadroom
+	maxPooledReplyCapacityBytes = (1 << maxPooledReplyShift) + replyPoolHeaderHeadroom
+	replyPoolBucketCount        = maxPooledReplyShift - minPooledReplyShift + 1
+)
+
+// replyPoolBucket maps a required reply buffer size to a power-of-two
+// bucket plus 1 KiB of header headroom so power-of-two NFS payloads
+// (e.g. 32/64/256/512 KiB READs) plus ~150-400 B of RPC/NFS headers do
+// not spill into the next 2x bucket.
+func replyPoolBucket(capacity int) (int, int) {
+	if capacity <= 0 || capacity > maxPooledReplyCapacityBytes {
+		return -1, 0
+	}
+	if capacity <= minPooledReplyCapacityBytes {
+		return 0, minPooledReplyCapacityBytes
+	}
+	shift := bits.Len(uint(capacity - replyPoolHeaderHeadroom - 1))
+	return shift - minPooledReplyShift, (1 << shift) + replyPoolHeaderHeadroom
+}
 
 // Service that is capable of processing incoming requests on the RPC
 // server.
@@ -27,7 +53,8 @@ const recordMarkerSizeBytes = 4
 // incoming request.
 //
 // To write a successful return value, the service calls newReturnValue
-// once with its encoded size in bytes. Replies without a return value do
+// once with its encoded size in bytes. The service must not retain the
+// returned io.Writer after returning. Replies without a return value do
 // not need to call newReturnValue.
 type Service func(ctx context.Context, vers, proc uint32, parameters io.ReadCloser, newReturnValue func(sizeBytes int) io.Writer) (rpcv2.AcceptedReplyData, error)
 
@@ -35,6 +62,11 @@ type Service func(ctx context.Context, vers, proc uint32, parameters io.ReadClos
 type Server struct {
 	services      map[uint32]Service
 	authenticator Authenticator
+
+	// Size-classed pools for output serialization buffers only. A
+	// buffer is returned to its pool only after w.Write succeeds;
+	// writers must not retain the slice passed to Write.
+	replyPools [replyPoolBucketCount]sync.Pool
 }
 
 // NewServer creates a new Server that is capable of accepting incoming
@@ -202,7 +234,18 @@ func (ch *connectionHandler) readMessages() error {
 		replyReturnValueStartBytes := recordMarkerSizeBytes + replyRPCMessage.GetEncodedSizeBytes()
 		var replyBuffer *bytes.Buffer
 		replyData, err := service(ctxWithAuth, callBody.Vers, callBody.Proc, &rc, func(sizeBytes int) io.Writer {
-			replyBuffer = bytes.NewBuffer(make([]byte, replyReturnValueStartBytes, replyReturnValueStartBytes+sizeBytes))
+			capacity := replyReturnValueStartBytes + sizeBytes
+			if idx, bucketCap := replyPoolBucket(capacity); idx >= 0 {
+				if v := server.replyPools[idx].Get(); v != nil {
+					replyBuffer = v.(*bytes.Buffer)
+					replyBuffer.Reset()
+					replyBuffer.Write(replyBuffer.AvailableBuffer()[:replyReturnValueStartBytes])
+					return replyBuffer
+				}
+				replyBuffer = bytes.NewBuffer(make([]byte, replyReturnValueStartBytes, bucketCap))
+				return replyBuffer
+			}
+			replyBuffer = bytes.NewBuffer(make([]byte, replyReturnValueStartBytes, capacity))
 			return replyBuffer
 		})
 		cancelContext()
@@ -222,6 +265,11 @@ func (ch *connectionHandler) readMessages() error {
 		binary.BigEndian.PutUint32(reply, uint32(len(reply)-recordMarkerSizeBytes)|0x80000000)
 
 		_, err = ch.writer.Write(reply)
+		if err == nil {
+			if idx, bucketCap := replyPoolBucket(replyBuffer.Cap()); idx >= 0 && replyBuffer.Cap() == bucketCap {
+				server.replyPools[idx].Put(replyBuffer)
+			}
+		}
 		return err
 	}
 }
