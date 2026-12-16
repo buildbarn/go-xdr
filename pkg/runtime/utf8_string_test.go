@@ -3,6 +3,7 @@ package runtime_test
 import (
 	"bytes"
 	"errors"
+	"strings"
 	"testing"
 
 	"github.com/buildbarn/go-xdr/internal/mock"
@@ -67,4 +68,19 @@ func TestWriteUTF8String(t *testing.T) {
 		require.Equal(t, int64(12), n)
 		require.Equal(t, []byte{0, 0, 0, 5, 0x48, 0x65, 0x6c, 0x6c, 0x6f, 0, 0, 0}, b.Bytes())
 	})
+}
+
+func TestReadUTF8StringFastPathAndFallback(t *testing.T) {
+	for _, want := range []string{"hi", strings.Repeat("a", 300)} {
+		var wire bytes.Buffer
+		_, err := runtime.WriteUTF8String(&wire, 512, want)
+		require.NoError(t, err)
+		got, n, err := runtime.ReadUTF8String(bytes.NewReader(wire.Bytes()), 512)
+		require.NoError(t, err)
+		require.Equal(t, int64(wire.Len()), n)
+		require.Equal(t, want, got)
+	}
+	_, n, err := runtime.ReadUTF8String(bytes.NewReader([]byte{0, 0, 0, 1, 0xff, 0, 0, 0}), 16)
+	require.Error(t, err)
+	require.Equal(t, int64(8), n)
 }

@@ -14,6 +14,20 @@ var errInvalidBoolean = errors.New("boolean value not zero or one")
 
 // ReadBool reads an XDR encoded boolean value.
 func ReadBool(r io.Reader) (bool, int64, error) {
+	if fr, ok := r.(FixedReader); ok {
+		b, n, err := fr.ReadFixed4()
+		if err != nil {
+			return false, int64(n), err
+		}
+		switch b {
+		case marshaledFalse:
+			return false, int64(n), nil
+		case marshaledTrue:
+			return true, int64(n), nil
+		default:
+			return false, int64(n), errInvalidBoolean
+		}
+	}
 	var b [4]byte
 	n, err := io.ReadFull(r, b[:])
 	if err != nil {
