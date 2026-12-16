@@ -23,6 +23,7 @@ go_test(
         "//internal/mock",
         "//pkg/protocols/nfsv4",
         "//pkg/protocols/rpcv2",
+        "//pkg/runtime",
         "@com_github_golang_mock//gomock",
         "@com_github_stretchr_testify//require",
     ],

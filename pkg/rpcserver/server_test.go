@@ -6,11 +6,13 @@ import (
 	"encoding/binary"
 	"errors"
 	"io"
+	"sync/atomic"
 	"testing"
 
 	"github.com/buildbarn/go-xdr/internal/mock"
 	"github.com/buildbarn/go-xdr/pkg/protocols/nfsv4"
 	"github.com/buildbarn/go-xdr/pkg/protocols/rpcv2"
+	"github.com/buildbarn/go-xdr/pkg/runtime"
 	"github.com/buildbarn/go-xdr/pkg/rpcserver"
 	"github.com/golang/mock/gomock"
 	"github.com/stretchr/testify/require"
@@ -535,6 +537,105 @@ func TestServer(t *testing.T) {
 
 		require.NoError(t, s.HandleConnection(r, w))
 		require.Equal(t, expectedCapacities, actualCapacities)
+	})
+	t.Run("FastPathsAcrossFragmentBoundaries", func(t *testing.T) {
+		// Split uint32, uint64, and 3-byte XDR padding across fragments to
+		// exercise ReadFixed4, ReadFixed8, and ReadZeroPadding mid-fragment.
+		frag1 := []byte{
+			0x00, 0x00, 0x00, 0x2a,
+			0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2,
+			0, 0, 0, 0x7b, 0, 0, 0, 1, 0, 0, 0, 1,
+			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+			0xde, 0xad,
+		}
+		frag2 := []byte{
+			0x00, 0x00, 0x00, 0x05,
+			0xbe, 0xef,
+			0x11, 0x22, 0x33,
+		}
+		frag3 := []byte{
+			0x00, 0x00, 0x00, 0x0f,
+			0x44, 0x55, 0x66, 0x77, 0x88,
+			0, 0, 0, 5, 'h', 'e', 'l', 'l', 'o', 0,
+		}
+		frag4 := []byte{0x80, 0x00, 0x00, 0x02, 0, 0}
+		wire := bytes.Join([][]byte{frag1, frag2, frag3, frag4}, nil)
+
+		authenticator.EXPECT().Authenticate(gomock.Any(), &rpcv2.OpaqueAuth{}, &rpcv2.OpaqueAuth{}).
+			Return(context.Background(), rpcv2.OpaqueAuth{}, rpcv2.AUTH_OK)
+		service.EXPECT().Call(gomock.Any(), uint32(1), uint32(1), gomock.Any(), gomock.Any()).
+			DoAndReturn(func(_ context.Context, _, _ uint32, params io.ReadCloser, _ func(int) io.Writer) (rpcv2.AcceptedReplyData, error) {
+				u32, _, err := runtime.ReadUnsignedInt(params)
+				require.NoError(t, err)
+				require.Equal(t, uint32(0xdeadbeef), u32)
+				u64, _, err := runtime.ReadUnsignedHyper(params)
+				require.NoError(t, err)
+				require.Equal(t, uint64(0x1122334455667788), u64)
+				str, _, err := runtime.ReadUTF8String(params, 16)
+				require.NoError(t, err)
+				require.Equal(t, "hello", str)
+				return &rpcv2.AcceptedReplyData_SUCCESS{}, nil
+			})
+		var out bytes.Buffer
+		require.NoError(t, s.HandleConnection(bytes.NewReader(wire), &out))
+		require.Equal(t, 28, out.Len())
+	})
+
+	t.Run("AllowAuthenticatorPipelined", func(t *testing.T) {
+		var handled atomic.Int32
+		srv := rpcserver.NewServer(map[uint32]rpcserver.Service{
+			123: func(_ context.Context, _, _ uint32, r io.ReadCloser, newReplyWriter func(int) io.Writer) (rpcv2.AcceptedReplyData, error) {
+				if err := r.Close(); err != nil {
+					return nil, err
+				}
+				handled.Add(1)
+				_, err := runtime.WriteUnsignedInt(newReplyWriter(4), 1)
+				return &rpcv2.AcceptedReplyData_SUCCESS{}, err
+			},
+		}, rpcserver.AllowAuthenticator)
+
+		var stream bytes.Buffer
+		const n = 8
+		for i := 0; i < n; i++ {
+			var rec bytes.Buffer
+			call := rpcv2.RpcMsg{
+				Xid: uint32(i + 1),
+				Body: &rpcv2.RpcMsgBody_CALL{
+					Cbody: rpcv2.CallBody{Rpcvers: 2, Prog: 123, Vers: 1, Proc: 1},
+				},
+			}
+			_, err := call.WriteTo(&rec)
+			require.NoError(t, err)
+			var hdr [4]byte
+			binary.BigEndian.PutUint32(hdr[:], uint32(rec.Len())|0x80000000)
+			stream.Write(hdr[:])
+			stream.Write(rec.Bytes())
+		}
+		require.NoError(t, srv.HandleConnection(&stream, io.Discard))
+		require.Equal(t, int32(n), handled.Load())
+	})
+
+	t.Run("TruncatedRequestDoesNotHang", func(t *testing.T) {
+		// Record claims 48 bytes (40-byte CALL header + 8 bytes of args)
+		// but the stream ends right after the CALL header, so rc.Close()
+		// fails without launching a next reader. HandleConnection must
+		// return the error instead of parking an idle worker forever.
+		truncated := []byte{
+			0x80, 0x00, 0x00, 0x30,
+			0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2,
+			0, 0, 0, 0x7b, 0, 0, 0, 1, 0, 0, 0, 1,
+			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+		}
+		var reqCtx context.Context
+		srv := rpcserver.NewServer(map[uint32]rpcserver.Service{
+			123: func(ctx context.Context, _, _ uint32, _ io.ReadCloser, _ func(int) io.Writer) (rpcv2.AcceptedReplyData, error) {
+				reqCtx = ctx
+				return &rpcv2.AcceptedReplyData_SUCCESS{}, nil
+			},
+		}, rpcserver.AllowAuthenticator)
+		err := srv.HandleConnection(bytes.NewReader(truncated), io.Discard)
+		require.Equal(t, io.ErrUnexpectedEOF, err)
+		require.ErrorIs(t, reqCtx.Err(), context.Canceled)
 	})
 }
 
