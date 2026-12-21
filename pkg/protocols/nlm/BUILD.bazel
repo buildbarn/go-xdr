@@ -1,5 +1,5 @@
-load("//:xdr.bzl", "go_xdr_library")
 load("@rules_go//go:def.bzl", "go_library")
+load("//:xdr.bzl", "go_xdr_library")
 
 go_xdr_library(
     name = "nlm_xdr",

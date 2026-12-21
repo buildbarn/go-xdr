@@ -19,7 +19,7 @@ func ReadOpaque3(r io.Reader, m *[3]byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteOpaque3(w io.Writer, m *[3]byte) (nTotal int64, err error) {
@@ -30,7 +30,7 @@ func WriteOpaque3(w io.Writer, m *[3]byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Opaque3EncodedSizeBytes = 4
@@ -47,7 +47,7 @@ func ReadOpaque4(r io.Reader, m *[4]byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteOpaque4(w io.Writer, m *[4]byte) (nTotal int64, err error) {
@@ -58,7 +58,7 @@ func WriteOpaque4(w io.Writer, m *[4]byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Opaque4EncodedSizeBytes = 4
@@ -75,7 +75,7 @@ func ReadOpaque5(r io.Reader, m *[5]byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteOpaque5(w io.Writer, m *[5]byte) (nTotal int64, err error) {
@@ -86,7 +86,7 @@ func WriteOpaque5(w io.Writer, m *[5]byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Opaque5EncodedSizeBytes = 8

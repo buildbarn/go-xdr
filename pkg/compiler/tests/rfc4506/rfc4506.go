@@ -22,7 +22,7 @@ func ReadEgg(r io.Reader) (m int32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteEgg(w io.Writer, m int32) (nTotal int64, err error) {
@@ -33,7 +33,7 @@ func WriteEgg(w io.Writer, m int32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const EggEncodedSizeBytes = 4
@@ -55,7 +55,7 @@ func ReadEggbox(r io.Reader, m *[12]int32) (nTotal int64, err error) {
 		mParent[i] = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteEggbox(w io.Writer, m *[12]int32) (nTotal int64, err error) {
@@ -68,7 +68,7 @@ func WriteEggbox(w io.Writer, m *[12]int32) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const EggboxEncodedSizeBytes = 48
@@ -104,7 +104,7 @@ func (m *Eggs) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Eggs) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -128,7 +128,7 @@ func (m *Eggs) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const EggsEncodedSizeBytes = 96
@@ -174,7 +174,7 @@ func (m *Stringentry1) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Stringentry1) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -211,7 +211,7 @@ func (m *Stringentry1) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Stringentry1) GetEncodedSizeBytes() (nTotal int) {
@@ -226,7 +226,7 @@ func (m *Stringentry1) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "stringlist1".
@@ -252,7 +252,7 @@ func ReadStringlist1(r io.Reader) (m *Stringentry1, nTotal int64, err error) {
 		*mParent = &m
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteStringlist1(w io.Writer, m *Stringentry1) (nTotal int64, err error) {
@@ -278,7 +278,7 @@ func WriteStringlist1(w io.Writer, m *Stringentry1) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetStringlist1EncodedSizeBytes(m *Stringentry1) (nTotal int) {
@@ -286,7 +286,7 @@ func GetStringlist1EncodedSizeBytes(m *Stringentry1) (nTotal int) {
 	if m != nil {
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "stringlist2".
@@ -352,7 +352,7 @@ func ReadStringlist2(r io.Reader) (m Stringlist2, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readStringlist2Opted(r io.Reader) (m bool, nTotal int64, err error) {
@@ -363,7 +363,7 @@ func readStringlist2Opted(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeStringlist2Opted(w io.Writer, m bool) (nTotal int64, err error) {
@@ -374,7 +374,7 @@ func writeStringlist2Opted(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const stringlist2OptedEncodedSizeBytes = 4
@@ -422,7 +422,7 @@ func (m *Stringlist2_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Stringlist2_TRUE) GetEncodedSizeBytes() (nTotal int) {
@@ -438,7 +438,7 @@ func (m *Stringlist2_TRUE) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 type Stringlist2_FALSE struct{}
@@ -460,12 +460,12 @@ func (m *Stringlist2_FALSE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Stringlist2_FALSE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "stringentry3".
@@ -513,7 +513,7 @@ func (m *Stringentry3) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Stringentry3) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -546,7 +546,7 @@ func (m *Stringentry3) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Stringentry3) GetEncodedSizeBytes() (nTotal int) {
@@ -561,7 +561,7 @@ func (m *Stringentry3) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "stringlist3".
@@ -591,7 +591,7 @@ func ReadStringlist3(r io.Reader) (m []Stringentry3, nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteStringlist3(w io.Writer, m []Stringentry3) (nTotal int64, err error) {
@@ -613,7 +613,7 @@ func WriteStringlist3(w io.Writer, m []Stringentry3) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetStringlist3EncodedSizeBytes(m []Stringentry3) (nTotal int) {
@@ -621,7 +621,7 @@ func GetStringlist3EncodedSizeBytes(m []Stringentry3) (nTotal int) {
 	for _, m := range m {
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 const MAXUSERNAME = 32
@@ -644,7 +644,7 @@ func (mParent *Filekind) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m Filekind) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -655,7 +655,7 @@ func (m Filekind) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const FilekindEncodedSizeBytes = 4
@@ -738,7 +738,7 @@ func ReadFiletype(r io.Reader) (m Filetype, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readFiletypeKind(r io.Reader) (m Filekind, nTotal int64, err error) {
@@ -749,7 +749,7 @@ func readFiletypeKind(r io.Reader) (m Filekind, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeFiletypeKind(w io.Writer, m Filekind) (nTotal int64, err error) {
@@ -760,7 +760,7 @@ func writeFiletypeKind(w io.Writer, m Filekind) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const filetypeKindEncodedSizeBytes = 4
@@ -784,12 +784,12 @@ func (m *Filetype_TEXT) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Filetype_TEXT) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type Filetype_DATA struct {
@@ -821,7 +821,7 @@ func (m *Filetype_DATA) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Filetype_DATA) GetEncodedSizeBytes() (nTotal int) {
@@ -830,7 +830,7 @@ func (m *Filetype_DATA) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Creator
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 type Filetype_EXEC struct {
@@ -862,7 +862,7 @@ func (m *Filetype_EXEC) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Filetype_EXEC) GetEncodedSizeBytes() (nTotal int) {
@@ -871,7 +871,7 @@ func (m *Filetype_EXEC) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Interpretor
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "file".
@@ -926,7 +926,7 @@ func (m *File) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *File) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -964,7 +964,7 @@ func (m *File) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *File) GetEncodedSizeBytes() (nTotal int) {
@@ -984,5 +984,5 @@ func (m *File) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Data
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }

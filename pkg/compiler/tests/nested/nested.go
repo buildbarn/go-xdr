@@ -101,7 +101,7 @@ func (m *A) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *A) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -129,7 +129,7 @@ func (m *A) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const AEncodedSizeBytes = 12
@@ -157,7 +157,7 @@ func (mParent *aBCEI) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m aBCEI) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -168,7 +168,7 @@ func (m aBCEI) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const aBCEIEncodedSizeBytes = 4
@@ -222,7 +222,7 @@ func (m *ABCE_ABRA) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 type ABCE_CADABRA struct {
@@ -259,7 +259,7 @@ func (m *ABCE_CADABRA) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 // Type definition "pointer_to_enum".
@@ -285,7 +285,7 @@ func ReadPointerToEnum(r io.Reader) (m *pointerToEnumImpl, nTotal int64, err err
 		*mParent = &m
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WritePointerToEnum(w io.Writer, m *pointerToEnumImpl) (nTotal int64, err error) {
@@ -312,7 +312,7 @@ func WritePointerToEnum(w io.Writer, m *pointerToEnumImpl) (nTotal int64, err er
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetPointerToEnumEncodedSizeBytes(m *pointerToEnumImpl) (nTotal int) {
@@ -320,7 +320,7 @@ func GetPointerToEnumEncodedSizeBytes(m *pointerToEnumImpl) (nTotal int) {
 	if m != nil {
 		nTotal += 4
 	}
-	return
+	return nTotal
 }
 
 type pointerToEnumImpl int32

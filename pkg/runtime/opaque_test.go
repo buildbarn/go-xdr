@@ -8,8 +8,9 @@ import (
 
 	"github.com/buildbarn/go-xdr/internal/mock"
 	"github.com/buildbarn/go-xdr/pkg/runtime"
-	"github.com/golang/mock/gomock"
 	"github.com/stretchr/testify/require"
+
+	"go.uber.org/mock/gomock"
 )
 
 func TestReadFixedLengthOpaque(t *testing.T) {
