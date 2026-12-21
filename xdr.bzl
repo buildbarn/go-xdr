@@ -46,7 +46,7 @@ go_xdr_library = rule(
         "_xdr_compiler": attr.label(
             default = "@com_github_buildbarn_go_xdr//cmd/xdr_compiler",
             executable = True,
-            cfg = "host",
+            cfg = "exec",
         ),
         "src": attr.label(allow_single_file = True),
         "deps": attr.label_list(providers = [XDRLibrary]),
