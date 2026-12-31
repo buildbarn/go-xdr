@@ -3,153 +3,66 @@ package nlm
 
 import (
 	"context"
-	"io"
-
+	"fmt"
 	"github.com/buildbarn/go-xdr/pkg/protocols/rpcv2"
-	"github.com/buildbarn/go-xdr/pkg/runtime"
+	"github.com/buildbarn/go-xdr/pkg/wire"
 )
 
 // Type definition "uint64".
 
 type Uint64 = uint64
 
-func ReadUint64(r io.Reader) (m uint64, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedHyper(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeUint64(d *wire.Decoder) (v uint64) {
+	v = d.Uint64()
+	return v
 }
 
-func WriteUint64(w io.Writer, m uint64) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedHyper(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func EncodeUint64(e *wire.Encoder, v uint64) {
+	e.Uint64(v)
 }
-
-const Uint64EncodedSizeBytes = 8
 
 // Type definition "int64".
 
 type Int64 = int64
 
-func ReadInt64(r io.Reader) (m, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadHyper(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeInt64(d *wire.Decoder) (v int64) {
+	v = d.Int64()
+	return v
 }
 
-func WriteInt64(w io.Writer, m int64) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteHyper(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func EncodeInt64(e *wire.Encoder, v int64) {
+	e.Int64(v)
 }
-
-const Int64EncodedSizeBytes = 8
 
 // Type definition "uint32".
 
 type Uint32 = uint32
 
-func ReadUint32(r io.Reader) (m uint32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeUint32(d *wire.Decoder) (v uint32) {
+	v = d.Uint32()
+	return v
 }
 
-func WriteUint32(w io.Writer, m uint32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func EncodeUint32(e *wire.Encoder, v uint32) {
+	e.Uint32(v)
 }
-
-const Uint32EncodedSizeBytes = 4
 
 // Type definition "int32".
 
 type Int32 = int32
 
-func ReadInt32(r io.Reader) (m int32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeInt32(d *wire.Decoder) (v int32) {
+	v = d.Int32()
+	return v
 }
 
-func WriteInt32(w io.Writer, m int32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func EncodeInt32(e *wire.Encoder, v int32) {
+	e.Int32(v)
 }
-
-const Int32EncodedSizeBytes = 4
 
 // Type definition "nlm4_stats".
 
 type Nlm4Stats int32
-
-func (mParent *Nlm4Stats) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	var m Nlm4Stats
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	*mParent = m
-done:
-	return
-}
-
-func (m Nlm4Stats) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
-}
-
-const Nlm4StatsEncodedSizeBytes = 4
 
 const NLM4_BLOCKED Nlm4Stats = 3
 
@@ -184,8 +97,15 @@ var Nlm4Stats_name = map[Nlm4Stats]string{
 	7: "NLM4_STALE_FH",
 }
 
-// Type definition "nlm4_holder".
+func DecodeNlm4Stats(d *wire.Decoder) Nlm4Stats {
+	return Nlm4Stats(d.Int32())
+}
 
+func EncodeNlm4Stats(e *wire.Encoder, v Nlm4Stats) {
+	e.Int32(int32(v))
+}
+
+// Type definition "nlm4_holder".
 type Nlm4Holder struct {
 	Exclusive bool
 	Svid      int32
@@ -194,124 +114,112 @@ type Nlm4Holder struct {
 	LLen      uint64
 }
 
-func (m *Nlm4Holder) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Exclusive
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Svid
-		var m int32
-		m, nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Oh
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 1024)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.LOffset
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.LLen
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeNlm4Holder(d *wire.Decoder) (v Nlm4Holder) {
+	v.Exclusive = d.Bool()
+	v.Svid = DecodeInt32(d)
+	v.Oh = DecodeNetobj(d)
+	v.LOffset = DecodeUint64(d)
+	v.LLen = DecodeUint64(d)
+	return v
 }
 
-func (m *Nlm4Holder) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Exclusive
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Svid
-		nField, err = runtime.WriteInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Oh
-		nField, err = runtime.WriteVariableLengthOpaque(w, 1024, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.LOffset
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.LLen
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeNlm4Holder(e *wire.Encoder, v Nlm4Holder) {
+	e.Bool(v.Exclusive)
+	EncodeInt32(e, v.Svid)
+	EncodeNetobj(e, v.Oh)
+	EncodeUint64(e, v.LOffset)
+	EncodeUint64(e, v.LLen)
 }
 
-func (m *Nlm4Holder) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 4
-	{
-		m := m.Oh
-		nTotal += (len(m) + 7) &^ 3
-	}
-	nTotal += 8
-	nTotal += 8
-	return
+type Nlm4HolderWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewNlm4HolderWriter(e *wire.Encoder) Nlm4HolderWriter {
+	return Nlm4HolderWriter{e: e, start: e.Zero(8)}
+}
+
+func (w Nlm4HolderWriter) SetExclusive(v bool) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	e.Bool(v)
+}
+
+func (w Nlm4HolderWriter) SetSvid(v int32) {
+	p := w.e.Patch(w.start+4, 4)
+	e := &p
+	EncodeInt32(e, v)
+}
+
+func (w Nlm4HolderWriter) Oh(v []byte) {
+	e := w.e
+	e.Truncate(w.start + 8)
+	EncodeNetobj(e, v)
+}
+
+// OhBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitOh(). Its initial contents
+// are unspecified.
+func (w Nlm4HolderWriter) OhBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start + 8)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitOh sets the actual size of the data written into the buffer.
+func (w Nlm4HolderWriter) CommitOh(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start+8, sizeBytes)
+}
+
+// BeginOh returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndOh().
+func (w Nlm4HolderWriter) BeginOh() *wire.Encoder {
+	w.e.Truncate(w.start + 8)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w Nlm4HolderWriter) EndOh() {
+	w.e.CommitVariableLengthOpaque(w.start+8, w.e.Len()-(w.start+8+4))
+}
+
+// AfterOh returns a writer for the fields following Oh. It must
+// be called exactly once, after Oh has been written.
+func (w Nlm4HolderWriter) AfterOh() Nlm4HolderAfterOhWriter {
+	return newNlm4HolderAfterOhWriter(w.e)
+}
+
+type Nlm4HolderAfterOhWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNlm4HolderAfterOhWriter(e *wire.Encoder) Nlm4HolderAfterOhWriter {
+	return Nlm4HolderAfterOhWriter{e: e, start: e.Zero(16)}
+}
+
+func (w Nlm4HolderAfterOhWriter) SetLOffset(v uint64) {
+	p := w.e.Patch(w.start, 8)
+	e := &p
+	EncodeUint64(e, v)
+}
+
+func (w Nlm4HolderAfterOhWriter) SetLLen(v uint64) {
+	p := w.e.Patch(w.start+8, 8)
+	e := &p
+	EncodeUint64(e, v)
+}
+
+// WriteValue writes all fields at once.
+func (w Nlm4HolderWriter) WriteValue(v Nlm4Holder) {
+	w.e.Truncate(w.start)
+	EncodeNlm4Holder(w.e, v)
 }
 
 // Type definition "nlm4_lock".
-
 type Nlm4Lock struct {
-	CallerName string
+	CallerName []byte
 	Fh         []byte
 	Oh         []byte
 	Svid       int32
@@ -319,741 +227,706 @@ type Nlm4Lock struct {
 	LLen       uint64
 }
 
-func (m *Nlm4Lock) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.CallerName
-		var m string
-		m, nField, err = runtime.ReadASCIIString(r, 1024)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Fh
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 1024)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Oh
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 1024)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Svid
-		var m int32
-		m, nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.LOffset
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.LLen
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeNlm4Lock(d *wire.Decoder) (v Nlm4Lock) {
+	v.CallerName = d.ASCIIString(1024)
+	v.Fh = DecodeNetobj(d)
+	v.Oh = DecodeNetobj(d)
+	v.Svid = DecodeInt32(d)
+	v.LOffset = DecodeUint64(d)
+	v.LLen = DecodeUint64(d)
+	return v
 }
 
-func (m *Nlm4Lock) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.CallerName
-		nField, err = runtime.WriteASCIIString(w, 1024, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Fh
-		nField, err = runtime.WriteVariableLengthOpaque(w, 1024, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Oh
-		nField, err = runtime.WriteVariableLengthOpaque(w, 1024, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Svid
-		nField, err = runtime.WriteInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.LOffset
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.LLen
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeNlm4Lock(e *wire.Encoder, v Nlm4Lock) {
+	e.VariableLengthOpaque(v.CallerName)
+	EncodeNetobj(e, v.Fh)
+	EncodeNetobj(e, v.Oh)
+	EncodeInt32(e, v.Svid)
+	EncodeUint64(e, v.LOffset)
+	EncodeUint64(e, v.LLen)
 }
 
-func (m *Nlm4Lock) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.CallerName
-		nTotal += (len(m) + 7) &^ 3
-	}
-	{
-		m := m.Fh
-		nTotal += (len(m) + 7) &^ 3
-	}
-	{
-		m := m.Oh
-		nTotal += (len(m) + 7) &^ 3
-	}
-	nTotal += 4
-	nTotal += 8
-	nTotal += 8
-	return
+type Nlm4LockWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewNlm4LockWriter(e *wire.Encoder) Nlm4LockWriter {
+	return Nlm4LockWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Nlm4LockWriter) CallerName(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	e.VariableLengthOpaque(v)
+}
+
+// AfterCallerName returns a writer for the fields following CallerName. It must
+// be called exactly once, after CallerName has been written.
+func (w Nlm4LockWriter) AfterCallerName() Nlm4LockAfterCallerNameWriter {
+	return newNlm4LockAfterCallerNameWriter(w.e)
+}
+
+type Nlm4LockAfterCallerNameWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNlm4LockAfterCallerNameWriter(e *wire.Encoder) Nlm4LockAfterCallerNameWriter {
+	return Nlm4LockAfterCallerNameWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Nlm4LockAfterCallerNameWriter) Fh(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNetobj(e, v)
+}
+
+// FhBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitFh(). Its initial contents
+// are unspecified.
+func (w Nlm4LockAfterCallerNameWriter) FhBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitFh sets the actual size of the data written into the buffer.
+func (w Nlm4LockAfterCallerNameWriter) CommitFh(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start, sizeBytes)
+}
+
+// BeginFh returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndFh().
+func (w Nlm4LockAfterCallerNameWriter) BeginFh() *wire.Encoder {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w Nlm4LockAfterCallerNameWriter) EndFh() {
+	w.e.CommitVariableLengthOpaque(w.start, w.e.Len()-(w.start+4))
+}
+
+// AfterFh returns a writer for the fields following Fh. It must
+// be called exactly once, after Fh has been written.
+func (w Nlm4LockAfterCallerNameWriter) AfterFh() Nlm4LockAfterFhWriter {
+	return newNlm4LockAfterFhWriter(w.e)
+}
+
+type Nlm4LockAfterFhWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNlm4LockAfterFhWriter(e *wire.Encoder) Nlm4LockAfterFhWriter {
+	return Nlm4LockAfterFhWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Nlm4LockAfterFhWriter) Oh(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNetobj(e, v)
+}
+
+// OhBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitOh(). Its initial contents
+// are unspecified.
+func (w Nlm4LockAfterFhWriter) OhBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitOh sets the actual size of the data written into the buffer.
+func (w Nlm4LockAfterFhWriter) CommitOh(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start, sizeBytes)
+}
+
+// BeginOh returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndOh().
+func (w Nlm4LockAfterFhWriter) BeginOh() *wire.Encoder {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w Nlm4LockAfterFhWriter) EndOh() {
+	w.e.CommitVariableLengthOpaque(w.start, w.e.Len()-(w.start+4))
+}
+
+// AfterOh returns a writer for the fields following Oh. It must
+// be called exactly once, after Oh has been written.
+func (w Nlm4LockAfterFhWriter) AfterOh() Nlm4LockAfterOhWriter {
+	return newNlm4LockAfterOhWriter(w.e)
+}
+
+type Nlm4LockAfterOhWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNlm4LockAfterOhWriter(e *wire.Encoder) Nlm4LockAfterOhWriter {
+	return Nlm4LockAfterOhWriter{e: e, start: e.Zero(20)}
+}
+
+func (w Nlm4LockAfterOhWriter) SetSvid(v int32) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	EncodeInt32(e, v)
+}
+
+func (w Nlm4LockAfterOhWriter) SetLOffset(v uint64) {
+	p := w.e.Patch(w.start+4, 8)
+	e := &p
+	EncodeUint64(e, v)
+}
+
+func (w Nlm4LockAfterOhWriter) SetLLen(v uint64) {
+	p := w.e.Patch(w.start+12, 8)
+	e := &p
+	EncodeUint64(e, v)
+}
+
+// WriteValue writes all fields at once.
+func (w Nlm4LockWriter) WriteValue(v Nlm4Lock) {
+	w.e.Truncate(w.start)
+	EncodeNlm4Lock(w.e, v)
 }
 
 // Type definition "nlm4_share".
-
 type Nlm4Share struct {
-	CallerName string
+	CallerName []byte
 	Fh         []byte
 	Oh         []byte
 	Mode       Fsh4Mode
 	Access     Fsh4Access
 }
 
-func (m *Nlm4Share) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.CallerName
-		var m string
-		m, nField, err = runtime.ReadASCIIString(r, 1024)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Fh
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 1024)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Oh
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 1024)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Mode
-		var m Fsh4Mode
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Access
-		var m Fsh4Access
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeNlm4Share(d *wire.Decoder) (v Nlm4Share) {
+	v.CallerName = d.ASCIIString(1024)
+	v.Fh = DecodeNetobj(d)
+	v.Oh = DecodeNetobj(d)
+	v.Mode = DecodeFsh4Mode(d)
+	v.Access = DecodeFsh4Access(d)
+	return v
 }
 
-func (m *Nlm4Share) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.CallerName
-		nField, err = runtime.WriteASCIIString(w, 1024, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Fh
-		nField, err = runtime.WriteVariableLengthOpaque(w, 1024, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Oh
-		nField, err = runtime.WriteVariableLengthOpaque(w, 1024, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Mode
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Access
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeNlm4Share(e *wire.Encoder, v Nlm4Share) {
+	e.VariableLengthOpaque(v.CallerName)
+	EncodeNetobj(e, v.Fh)
+	EncodeNetobj(e, v.Oh)
+	EncodeFsh4Mode(e, v.Mode)
+	EncodeFsh4Access(e, v.Access)
 }
 
-func (m *Nlm4Share) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.CallerName
-		nTotal += (len(m) + 7) &^ 3
-	}
-	{
-		m := m.Fh
-		nTotal += (len(m) + 7) &^ 3
-	}
-	{
-		m := m.Oh
-		nTotal += (len(m) + 7) &^ 3
-	}
-	nTotal += 4
-	nTotal += 4
-	return
+type Nlm4ShareWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewNlm4ShareWriter(e *wire.Encoder) Nlm4ShareWriter {
+	return Nlm4ShareWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Nlm4ShareWriter) CallerName(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	e.VariableLengthOpaque(v)
+}
+
+// AfterCallerName returns a writer for the fields following CallerName. It must
+// be called exactly once, after CallerName has been written.
+func (w Nlm4ShareWriter) AfterCallerName() Nlm4ShareAfterCallerNameWriter {
+	return newNlm4ShareAfterCallerNameWriter(w.e)
+}
+
+type Nlm4ShareAfterCallerNameWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNlm4ShareAfterCallerNameWriter(e *wire.Encoder) Nlm4ShareAfterCallerNameWriter {
+	return Nlm4ShareAfterCallerNameWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Nlm4ShareAfterCallerNameWriter) Fh(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNetobj(e, v)
+}
+
+// FhBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitFh(). Its initial contents
+// are unspecified.
+func (w Nlm4ShareAfterCallerNameWriter) FhBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitFh sets the actual size of the data written into the buffer.
+func (w Nlm4ShareAfterCallerNameWriter) CommitFh(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start, sizeBytes)
+}
+
+// BeginFh returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndFh().
+func (w Nlm4ShareAfterCallerNameWriter) BeginFh() *wire.Encoder {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w Nlm4ShareAfterCallerNameWriter) EndFh() {
+	w.e.CommitVariableLengthOpaque(w.start, w.e.Len()-(w.start+4))
+}
+
+// AfterFh returns a writer for the fields following Fh. It must
+// be called exactly once, after Fh has been written.
+func (w Nlm4ShareAfterCallerNameWriter) AfterFh() Nlm4ShareAfterFhWriter {
+	return newNlm4ShareAfterFhWriter(w.e)
+}
+
+type Nlm4ShareAfterFhWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNlm4ShareAfterFhWriter(e *wire.Encoder) Nlm4ShareAfterFhWriter {
+	return Nlm4ShareAfterFhWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Nlm4ShareAfterFhWriter) Oh(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNetobj(e, v)
+}
+
+// OhBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitOh(). Its initial contents
+// are unspecified.
+func (w Nlm4ShareAfterFhWriter) OhBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitOh sets the actual size of the data written into the buffer.
+func (w Nlm4ShareAfterFhWriter) CommitOh(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start, sizeBytes)
+}
+
+// BeginOh returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndOh().
+func (w Nlm4ShareAfterFhWriter) BeginOh() *wire.Encoder {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w Nlm4ShareAfterFhWriter) EndOh() {
+	w.e.CommitVariableLengthOpaque(w.start, w.e.Len()-(w.start+4))
+}
+
+// AfterOh returns a writer for the fields following Oh. It must
+// be called exactly once, after Oh has been written.
+func (w Nlm4ShareAfterFhWriter) AfterOh() Nlm4ShareAfterOhWriter {
+	return newNlm4ShareAfterOhWriter(w.e)
+}
+
+type Nlm4ShareAfterOhWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNlm4ShareAfterOhWriter(e *wire.Encoder) Nlm4ShareAfterOhWriter {
+	return Nlm4ShareAfterOhWriter{e: e, start: e.Zero(8)}
+}
+
+func (w Nlm4ShareAfterOhWriter) SetMode(v Fsh4Mode) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	EncodeFsh4Mode(e, v)
+}
+
+func (w Nlm4ShareAfterOhWriter) SetAccess(v Fsh4Access) {
+	p := w.e.Patch(w.start+4, 4)
+	e := &p
+	EncodeFsh4Access(e, v)
+}
+
+// WriteValue writes all fields at once.
+func (w Nlm4ShareWriter) WriteValue(v Nlm4Share) {
+	w.e.Truncate(w.start)
+	EncodeNlm4Share(w.e, v)
 }
 
 const NLM_PROG_PROGRAM_NUMBER uint32 = 100021
 
+// NlmProg is the interface that needs to be implemented to process calls.
+// Arguments refer to the buffer holding the request, and must be cloned if
+// they need to outlive the call.
 type NlmProg interface {
 	Nlm4VersNlmproc4Null(context.Context) error
-	Nlm4VersNlmproc4Test(context.Context, *Nlm4Testargs) (*Nlm4Testres, error)
-	Nlm4VersNlmproc4Lock(context.Context, *Nlm4Lockargs) (*Nlm4Res, error)
-	Nlm4VersNlmproc4Cancel(context.Context, *Nlm4Cancargs) (*Nlm4Res, error)
-	Nlm4VersNlmproc4Unlock(context.Context, *Nlm4Unlockargs) (*Nlm4Res, error)
-	Nlm4VersNlmproc4Granted(context.Context, *Nlm4Testargs) (*Nlm4Res, error)
-	Nlm4VersNlmproc4TestMsg(context.Context, *Nlm4Testargs) error
-	Nlm4VersNlmproc4LockMsg(context.Context, *Nlm4Lockargs) error
-	Nlm4VersNlmproc4CancelMsg(context.Context, *Nlm4Cancargs) error
-	Nlm4VersNlmproc4UnlockMsg(context.Context, *Nlm4Unlockargs) error
-	Nlm4VersNlmproc4GrantedMsg(context.Context, *Nlm4Testargs) error
-	Nlm4VersNlmproc4TestRes(context.Context, *Nlm4Testres) error
-	Nlm4VersNlmproc4LockRes(context.Context, *Nlm4Res) error
-	Nlm4VersNlmproc4CancelRes(context.Context, *Nlm4Res) error
-	Nlm4VersNlmproc4UnlockRes(context.Context, *Nlm4Res) error
-	Nlm4VersNlmproc4GrantedRes(context.Context, *Nlm4Res) error
-	Nlm4VersNlmproc4Share(context.Context, *Nlm4Shareargs) (*Nlm4Shareres, error)
-	Nlm4VersNlmproc4Unshare(context.Context, *Nlm4Shareargs) (*Nlm4Shareres, error)
-	Nlm4VersNlmproc4NmLock(context.Context, *Nlm4Lockargs) (*Nlm4Res, error)
-	Nlm4VersNlmproc4FreeAll(context.Context, *Nlm4Notify) error
+	Nlm4VersNlmproc4Test(context.Context, Nlm4Testargs, Nlm4TestresWriter) error
+	Nlm4VersNlmproc4Lock(context.Context, Nlm4Lockargs, Nlm4ResWriter) error
+	Nlm4VersNlmproc4Cancel(context.Context, Nlm4Cancargs, Nlm4ResWriter) error
+	Nlm4VersNlmproc4Unlock(context.Context, Nlm4Unlockargs, Nlm4ResWriter) error
+	Nlm4VersNlmproc4Granted(context.Context, Nlm4Testargs, Nlm4ResWriter) error
+	Nlm4VersNlmproc4TestMsg(context.Context, Nlm4Testargs) error
+	Nlm4VersNlmproc4LockMsg(context.Context, Nlm4Lockargs) error
+	Nlm4VersNlmproc4CancelMsg(context.Context, Nlm4Cancargs) error
+	Nlm4VersNlmproc4UnlockMsg(context.Context, Nlm4Unlockargs) error
+	Nlm4VersNlmproc4GrantedMsg(context.Context, Nlm4Testargs) error
+	Nlm4VersNlmproc4TestRes(context.Context, Nlm4Testres) error
+	Nlm4VersNlmproc4LockRes(context.Context, Nlm4Res) error
+	Nlm4VersNlmproc4CancelRes(context.Context, Nlm4Res) error
+	Nlm4VersNlmproc4UnlockRes(context.Context, Nlm4Res) error
+	Nlm4VersNlmproc4GrantedRes(context.Context, Nlm4Res) error
+	Nlm4VersNlmproc4Share(context.Context, Nlm4Shareargs, Nlm4ShareresWriter) error
+	Nlm4VersNlmproc4Unshare(context.Context, Nlm4Shareargs, Nlm4ShareresWriter) error
+	Nlm4VersNlmproc4NmLock(context.Context, Nlm4Lockargs, Nlm4ResWriter) error
+	Nlm4VersNlmproc4FreeAll(context.Context, Nlm4Notify) error
 }
 
-func NewNlmProgService(p NlmProg) func(context.Context, uint32, uint32, io.ReadCloser, func(int) io.Writer) (rpcv2.AcceptedReplyData, error) {
-	return func(ctx context.Context, vers, proc uint32, r io.ReadCloser, newReturnValue func(int) io.Writer) (rpcv2.AcceptedReplyData, error) {
-		var err error
+// NewNlmProgService creates a service that decodes arguments, calls into the
+// program, and ensures that it wrote a well-formed return value. The
+// service appends reply data to the encoder, including its status.
+func NewNlmProgService(p NlmProg) func(context.Context, uint32, uint32, []byte, *wire.Encoder) error {
+	return func(ctx context.Context, vers, proc uint32, parameters []byte, e *wire.Encoder) error {
+		reply := rpcv2.NewAcceptedReplyDataWriter(e)
 		switch vers {
 		case 4:
 			switch proc {
 			case 0:
-				r.Close()
-				r = nil
-				errProc := p.Nlm4VersNlmproc4Null(ctx)
-				if errProc != nil {
-					return nil, errProc
+				reply.SUCCESS([0]byte{})
+				if err := p.Nlm4VersNlmproc4Null(ctx); err != nil {
+					return err
 				}
 			case 1:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Nlm4Testargs
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeNlm4Testargs(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.Nlm4VersNlmproc4Test(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.Nlm4VersNlmproc4Test(ctx, a0, NewNlm4TestresWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Nlm4Testres
+					v = DecodeNlm4Testres(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 2:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Nlm4Lockargs
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeNlm4Lockargs(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.Nlm4VersNlmproc4Lock(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.Nlm4VersNlmproc4Lock(ctx, a0, NewNlm4ResWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Nlm4Res
+					v = DecodeNlm4Res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 3:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Nlm4Cancargs
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeNlm4Cancargs(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.Nlm4VersNlmproc4Cancel(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.Nlm4VersNlmproc4Cancel(ctx, a0, NewNlm4ResWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Nlm4Res
+					v = DecodeNlm4Res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 4:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Nlm4Unlockargs
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeNlm4Unlockargs(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.Nlm4VersNlmproc4Unlock(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.Nlm4VersNlmproc4Unlock(ctx, a0, NewNlm4ResWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Nlm4Res
+					v = DecodeNlm4Res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 5:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Nlm4Testargs
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeNlm4Testargs(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.Nlm4VersNlmproc4Granted(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.Nlm4VersNlmproc4Granted(ctx, a0, NewNlm4ResWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Nlm4Res
+					v = DecodeNlm4Res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 6:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Nlm4Testargs
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeNlm4Testargs(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				errProc := p.Nlm4VersNlmproc4TestMsg(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				if err := p.Nlm4VersNlmproc4TestMsg(ctx, a0); err != nil {
+					return err
 				}
 			case 7:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Nlm4Lockargs
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeNlm4Lockargs(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				errProc := p.Nlm4VersNlmproc4LockMsg(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				if err := p.Nlm4VersNlmproc4LockMsg(ctx, a0); err != nil {
+					return err
 				}
 			case 8:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Nlm4Cancargs
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeNlm4Cancargs(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				errProc := p.Nlm4VersNlmproc4CancelMsg(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				if err := p.Nlm4VersNlmproc4CancelMsg(ctx, a0); err != nil {
+					return err
 				}
 			case 9:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Nlm4Unlockargs
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeNlm4Unlockargs(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				errProc := p.Nlm4VersNlmproc4UnlockMsg(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				if err := p.Nlm4VersNlmproc4UnlockMsg(ctx, a0); err != nil {
+					return err
 				}
 			case 10:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Nlm4Testargs
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeNlm4Testargs(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				errProc := p.Nlm4VersNlmproc4GrantedMsg(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				if err := p.Nlm4VersNlmproc4GrantedMsg(ctx, a0); err != nil {
+					return err
 				}
 			case 11:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Nlm4Testres
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeNlm4Testres(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				errProc := p.Nlm4VersNlmproc4TestRes(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				if err := p.Nlm4VersNlmproc4TestRes(ctx, a0); err != nil {
+					return err
 				}
 			case 12:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Nlm4Res
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeNlm4Res(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				errProc := p.Nlm4VersNlmproc4LockRes(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				if err := p.Nlm4VersNlmproc4LockRes(ctx, a0); err != nil {
+					return err
 				}
 			case 13:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Nlm4Res
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeNlm4Res(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				errProc := p.Nlm4VersNlmproc4CancelRes(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				if err := p.Nlm4VersNlmproc4CancelRes(ctx, a0); err != nil {
+					return err
 				}
 			case 14:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Nlm4Res
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeNlm4Res(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				errProc := p.Nlm4VersNlmproc4UnlockRes(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				if err := p.Nlm4VersNlmproc4UnlockRes(ctx, a0); err != nil {
+					return err
 				}
 			case 15:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Nlm4Res
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeNlm4Res(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				errProc := p.Nlm4VersNlmproc4GrantedRes(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				if err := p.Nlm4VersNlmproc4GrantedRes(ctx, a0); err != nil {
+					return err
 				}
 			case 20:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Nlm4Shareargs
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeNlm4Shareargs(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.Nlm4VersNlmproc4Share(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.Nlm4VersNlmproc4Share(ctx, a0, NewNlm4ShareresWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Nlm4Shareres
+					v = DecodeNlm4Shareres(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 21:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Nlm4Shareargs
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeNlm4Shareargs(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.Nlm4VersNlmproc4Unshare(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.Nlm4VersNlmproc4Unshare(ctx, a0, NewNlm4ShareresWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Nlm4Shareres
+					v = DecodeNlm4Shareres(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 22:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Nlm4Lockargs
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeNlm4Lockargs(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.Nlm4VersNlmproc4NmLock(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.Nlm4VersNlmproc4NmLock(ctx, a0, NewNlm4ResWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Nlm4Res
+					v = DecodeNlm4Res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 23:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Nlm4Notify
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeNlm4Notify(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				errProc := p.Nlm4VersNlmproc4FreeAll(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				if err := p.Nlm4VersNlmproc4FreeAll(ctx, a0); err != nil {
+					return err
 				}
 			default:
-				r.Close()
-				return &rpcv2.AcceptedReplyData_default{Stat: rpcv2.PROC_UNAVAIL}, nil
+				reply.Default(rpcv2.PROC_UNAVAIL)
 			}
 		default:
-			r.Close()
-			var replyData rpcv2.AcceptedReplyData_PROG_MISMATCH
-			replyData.MismatchInfo.Low = 4
-			replyData.MismatchInfo.High = 4
-			return &replyData, nil
+			reply.PROG_MISMATCH(rpcv2.AcceptedReplyDataMismatchInfo{Low: 4, High: 4})
 		}
-		return &rpcv2.AcceptedReplyData_SUCCESS{}, nil
-	done:
-		if r != nil {
-			r.Close()
-		}
-		return nil, err
+		return nil
 	}
 }
 
@@ -1067,345 +940,266 @@ const MAXNETOBJ_SZ = 1024
 
 type Netobj = []byte
 
-func ReadNetobj(r io.Reader) (m []byte, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadVariableLengthOpaque(r, 1024)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeNetobj(d *wire.Decoder) (v []byte) {
+	v = d.VariableLengthOpaque(1024)
+	return v
 }
 
-func WriteNetobj(w io.Writer, m []byte) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteVariableLengthOpaque(w, 1024, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
-}
-
-func GetNetobjEncodedSizeBytes(m []byte) (nTotal int) {
-	nTotal += (len(m) + 7) &^ 3
-	return
+func EncodeNetobj(e *wire.Encoder, v []byte) {
+	e.VariableLengthOpaque(v)
 }
 
 // Type definition "nlm4_stat".
-
 type Nlm4Stat struct {
 	Stat Nlm4Stats
 }
 
-func (m *Nlm4Stat) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Stat
-		var m Nlm4Stats
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeNlm4Stat(d *wire.Decoder) (v Nlm4Stat) {
+	v.Stat = DecodeNlm4Stats(d)
+	return v
 }
 
-func (m *Nlm4Stat) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Stat
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeNlm4Stat(e *wire.Encoder, v Nlm4Stat) {
+	EncodeNlm4Stats(e, v.Stat)
 }
-
-const Nlm4StatEncodedSizeBytes = 4
 
 // Type definition "nlm4_res".
-
 type Nlm4Res struct {
 	Cookie []byte
 	Stat   Nlm4Stat
 }
 
-func (m *Nlm4Res) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Cookie
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 1024)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.Stat
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeNlm4Res(d *wire.Decoder) (v Nlm4Res) {
+	v.Cookie = DecodeNetobj(d)
+	v.Stat = DecodeNlm4Stat(d)
+	return v
 }
 
-func (m *Nlm4Res) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Cookie
-		nField, err = runtime.WriteVariableLengthOpaque(w, 1024, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Stat
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeNlm4Res(e *wire.Encoder, v Nlm4Res) {
+	EncodeNetobj(e, v.Cookie)
+	EncodeNlm4Stat(e, v.Stat)
 }
 
-func (m *Nlm4Res) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Cookie
-		nTotal += (len(m) + 7) &^ 3
-	}
-	nTotal += 4
-	return
+type Nlm4ResWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewNlm4ResWriter(e *wire.Encoder) Nlm4ResWriter {
+	return Nlm4ResWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Nlm4ResWriter) Cookie(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNetobj(e, v)
+}
+
+// CookieBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitCookie(). Its initial contents
+// are unspecified.
+func (w Nlm4ResWriter) CookieBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitCookie sets the actual size of the data written into the buffer.
+func (w Nlm4ResWriter) CommitCookie(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start, sizeBytes)
+}
+
+// BeginCookie returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndCookie().
+func (w Nlm4ResWriter) BeginCookie() *wire.Encoder {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w Nlm4ResWriter) EndCookie() {
+	w.e.CommitVariableLengthOpaque(w.start, w.e.Len()-(w.start+4))
+}
+
+// AfterCookie returns a writer for the fields following Cookie. It must
+// be called exactly once, after Cookie has been written.
+func (w Nlm4ResWriter) AfterCookie() Nlm4ResAfterCookieWriter {
+	return newNlm4ResAfterCookieWriter(w.e)
+}
+
+type Nlm4ResAfterCookieWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNlm4ResAfterCookieWriter(e *wire.Encoder) Nlm4ResAfterCookieWriter {
+	return Nlm4ResAfterCookieWriter{e: e, start: e.Zero(4)}
+}
+
+func (w Nlm4ResAfterCookieWriter) SetStat(v Nlm4Stat) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	EncodeNlm4Stat(e, v)
+}
+
+// WriteValue writes all fields at once.
+func (w Nlm4ResWriter) WriteValue(v Nlm4Res) {
+	w.e.Truncate(w.start)
+	EncodeNlm4Res(w.e, v)
 }
 
 // Type definition "nlm4_testrply".
 
-type Nlm4Testrply interface {
-	isNlm4Testrply()
-	GetStat() Nlm4Stats
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Nlm4Testrply struct {
+	discriminant Nlm4Stats
+	arm          []byte
 }
 
-func ReadNlm4Testrply(r io.Reader) (m Nlm4Testrply, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nlm4Stats
-	{
-		var m Nlm4Stats
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeNlm4Testrply(d *wire.Decoder) (v Nlm4Testrply) {
+	v.discriminant = DecodeNlm4Stats(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 1:
-		var mArm Nlm4Testrply_NLM4_DENIED
-		{
-			m := &mArm
-			{
-				m := &m.Holder
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Nlm4Holder
+		v = DecodeNlm4Holder(d)
+		_ = v
+	}
+	v.arm = d.ConsumedSince(b)
+	return v
+}
+
+func (v Nlm4Testrply) GetStat() Nlm4Stats {
+	return v.discriminant
+}
+
+func (v Nlm4Testrply) AsNLM4_DENIED() (a Nlm4Holder, ok bool) {
+	if v.discriminant != 1 {
+		return a, ok
+	}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeNlm4Holder(d)
+	return a, true
+}
+
+// Nlm4TestrplyVisitor can be used to process all possible values of Nlm4Testrply.
+type Nlm4TestrplyVisitor interface {
+	NLM4_DENIED(Nlm4Holder)
+	Default(Nlm4Stats)
+}
+
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Nlm4Testrply) Visit(visitor Nlm4TestrplyVisitor) {
+	switch v.discriminant {
+	case 1:
+		a, _ := v.AsNLM4_DENIED()
+		visitor.NLM4_DENIED(a)
 	default:
-		var mArm Nlm4Testrply_default
-		{
-			m := &mArm
-			m.Stat = discriminant
-			_ = m
-		}
-		m = &mArm
+		visitor.Default(v.discriminant)
 	}
-done:
-	return
 }
 
-func readNlm4TestrplyStat(r io.Reader) (m Nlm4Stats, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+// Nlm4TestrplyWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Nlm4TestrplyWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func writeNlm4TestrplyStat(w io.Writer, m Nlm4Stats) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func NewNlm4TestrplyWriter(e *wire.Encoder) Nlm4TestrplyWriter {
+	return Nlm4TestrplyWriter{e: e, start: e.Len()}
 }
 
-const nlm4TestrplyStatEncodedSizeBytes = 4
-
-type Nlm4Testrply_NLM4_DENIED struct {
-	Holder Nlm4Holder
+func (w Nlm4TestrplyWriter) NLM4_DENIED() Nlm4HolderWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNlm4Stats(e, 1)
+	return NewNlm4HolderWriter(e)
 }
 
-func (m *Nlm4Testrply_NLM4_DENIED) isNlm4Testrply() {}
-
-func (m *Nlm4Testrply_NLM4_DENIED) GetStat() Nlm4Stats {
-	return 1
-}
-
-func (m *Nlm4Testrply_NLM4_DENIED) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nlm4Stats = 1
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Holder
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Nlm4Testrply_NLM4_DENIED) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Holder
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
-}
-
-type Nlm4Testrply_default struct {
-	Stat Nlm4Stats
-}
-
-func (m *Nlm4Testrply_default) isNlm4Testrply() {}
-
-func (m *Nlm4Testrply_default) GetStat() Nlm4Stats {
-	return m.Stat
-}
-
-func (m *Nlm4Testrply_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Stat
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Nlm4Testrply_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Nlm4TestrplyWriter) Default(discriminant Nlm4Stats) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNlm4Stats(e, discriminant)
 }
 
 // Type definition "nlm4_testres".
-
 type Nlm4Testres struct {
 	Cookie   []byte
 	TestStat Nlm4Testrply
 }
 
-func (m *Nlm4Testres) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Cookie
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 1024)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.TestStat
-		var m Nlm4Testrply
-		m, nField, err = ReadNlm4Testrply(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeNlm4Testres(d *wire.Decoder) (v Nlm4Testres) {
+	v.Cookie = DecodeNetobj(d)
+	v.TestStat = DecodeNlm4Testrply(d)
+	return v
 }
 
-func (m *Nlm4Testres) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Cookie
-		nField, err = runtime.WriteVariableLengthOpaque(w, 1024, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.TestStat
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Nlm4TestresWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Nlm4Testres) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Cookie
-		nTotal += (len(m) + 7) &^ 3
-	}
-	{
-		m := m.TestStat
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewNlm4TestresWriter(e *wire.Encoder) Nlm4TestresWriter {
+	return Nlm4TestresWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Nlm4TestresWriter) Cookie(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNetobj(e, v)
+}
+
+// CookieBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitCookie(). Its initial contents
+// are unspecified.
+func (w Nlm4TestresWriter) CookieBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitCookie sets the actual size of the data written into the buffer.
+func (w Nlm4TestresWriter) CommitCookie(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start, sizeBytes)
+}
+
+// BeginCookie returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndCookie().
+func (w Nlm4TestresWriter) BeginCookie() *wire.Encoder {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w Nlm4TestresWriter) EndCookie() {
+	w.e.CommitVariableLengthOpaque(w.start, w.e.Len()-(w.start+4))
+}
+
+// AfterCookie returns a writer for the fields following Cookie. It must
+// be called exactly once, after Cookie has been written.
+func (w Nlm4TestresWriter) AfterCookie() Nlm4TestresAfterCookieWriter {
+	return newNlm4TestresAfterCookieWriter(w.e)
+}
+
+type Nlm4TestresAfterCookieWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNlm4TestresAfterCookieWriter(e *wire.Encoder) Nlm4TestresAfterCookieWriter {
+	return Nlm4TestresAfterCookieWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Nlm4TestresAfterCookieWriter) TestStat() Nlm4TestrplyWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewNlm4TestrplyWriter(e)
 }
 
 // Type definition "nlm4_lockargs".
-
 type Nlm4Lockargs struct {
 	Cookie    []byte
 	Block     bool
@@ -1415,142 +1209,133 @@ type Nlm4Lockargs struct {
 	State     int32
 }
 
-func (m *Nlm4Lockargs) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Cookie
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 1024)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Block
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Exclusive
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.Alock
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		mSave := &m.Reclaim
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.State
-		var m int32
-		m, nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeNlm4Lockargs(d *wire.Decoder) (v Nlm4Lockargs) {
+	v.Cookie = DecodeNetobj(d)
+	v.Block = d.Bool()
+	v.Exclusive = d.Bool()
+	v.Alock = DecodeNlm4Lock(d)
+	v.Reclaim = d.Bool()
+	v.State = d.Int32()
+	return v
 }
 
-func (m *Nlm4Lockargs) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Cookie
-		nField, err = runtime.WriteVariableLengthOpaque(w, 1024, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Block
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Exclusive
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Alock
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Reclaim
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.State
-		nField, err = runtime.WriteInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeNlm4Lockargs(e *wire.Encoder, v Nlm4Lockargs) {
+	EncodeNetobj(e, v.Cookie)
+	e.Bool(v.Block)
+	e.Bool(v.Exclusive)
+	EncodeNlm4Lock(e, v.Alock)
+	e.Bool(v.Reclaim)
+	e.Int32(v.State)
 }
 
-func (m *Nlm4Lockargs) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Cookie
-		nTotal += (len(m) + 7) &^ 3
-	}
-	nTotal += 4
-	nTotal += 4
-	{
-		m := &m.Alock
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	nTotal += 4
-	nTotal += 4
-	return
+type Nlm4LockargsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewNlm4LockargsWriter(e *wire.Encoder) Nlm4LockargsWriter {
+	return Nlm4LockargsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Nlm4LockargsWriter) Cookie(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNetobj(e, v)
+}
+
+// CookieBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitCookie(). Its initial contents
+// are unspecified.
+func (w Nlm4LockargsWriter) CookieBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitCookie sets the actual size of the data written into the buffer.
+func (w Nlm4LockargsWriter) CommitCookie(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start, sizeBytes)
+}
+
+// BeginCookie returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndCookie().
+func (w Nlm4LockargsWriter) BeginCookie() *wire.Encoder {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w Nlm4LockargsWriter) EndCookie() {
+	w.e.CommitVariableLengthOpaque(w.start, w.e.Len()-(w.start+4))
+}
+
+// AfterCookie returns a writer for the fields following Cookie. It must
+// be called exactly once, after Cookie has been written.
+func (w Nlm4LockargsWriter) AfterCookie() Nlm4LockargsAfterCookieWriter {
+	return newNlm4LockargsAfterCookieWriter(w.e)
+}
+
+type Nlm4LockargsAfterCookieWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNlm4LockargsAfterCookieWriter(e *wire.Encoder) Nlm4LockargsAfterCookieWriter {
+	return Nlm4LockargsAfterCookieWriter{e: e, start: e.Zero(8)}
+}
+
+func (w Nlm4LockargsAfterCookieWriter) SetBlock(v bool) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	e.Bool(v)
+}
+
+func (w Nlm4LockargsAfterCookieWriter) SetExclusive(v bool) {
+	p := w.e.Patch(w.start+4, 4)
+	e := &p
+	e.Bool(v)
+}
+
+func (w Nlm4LockargsAfterCookieWriter) Alock() Nlm4LockWriter {
+	e := w.e
+	e.Truncate(w.start + 8)
+	return NewNlm4LockWriter(e)
+}
+
+// AfterAlock returns a writer for the fields following Alock. It must
+// be called exactly once, after Alock has been written.
+func (w Nlm4LockargsAfterCookieWriter) AfterAlock() Nlm4LockargsAfterAlockWriter {
+	return newNlm4LockargsAfterAlockWriter(w.e)
+}
+
+type Nlm4LockargsAfterAlockWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNlm4LockargsAfterAlockWriter(e *wire.Encoder) Nlm4LockargsAfterAlockWriter {
+	return Nlm4LockargsAfterAlockWriter{e: e, start: e.Zero(8)}
+}
+
+func (w Nlm4LockargsAfterAlockWriter) SetReclaim(v bool) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	e.Bool(v)
+}
+
+func (w Nlm4LockargsAfterAlockWriter) SetState(v int32) {
+	p := w.e.Patch(w.start+4, 4)
+	e := &p
+	e.Int32(v)
+}
+
+// WriteValue writes all fields at once.
+func (w Nlm4LockargsWriter) WriteValue(v Nlm4Lockargs) {
+	w.e.Truncate(w.start)
+	EncodeNlm4Lockargs(w.e, v)
 }
 
 // Type definition "nlm4_cancargs".
-
 type Nlm4Cancargs struct {
 	Cookie    []byte
 	Block     bool
@@ -1558,281 +1343,283 @@ type Nlm4Cancargs struct {
 	Alock     Nlm4Lock
 }
 
-func (m *Nlm4Cancargs) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Cookie
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 1024)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Block
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Exclusive
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.Alock
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeNlm4Cancargs(d *wire.Decoder) (v Nlm4Cancargs) {
+	v.Cookie = DecodeNetobj(d)
+	v.Block = d.Bool()
+	v.Exclusive = d.Bool()
+	v.Alock = DecodeNlm4Lock(d)
+	return v
 }
 
-func (m *Nlm4Cancargs) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Cookie
-		nField, err = runtime.WriteVariableLengthOpaque(w, 1024, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Block
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Exclusive
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Alock
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeNlm4Cancargs(e *wire.Encoder, v Nlm4Cancargs) {
+	EncodeNetobj(e, v.Cookie)
+	e.Bool(v.Block)
+	e.Bool(v.Exclusive)
+	EncodeNlm4Lock(e, v.Alock)
 }
 
-func (m *Nlm4Cancargs) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Cookie
-		nTotal += (len(m) + 7) &^ 3
-	}
-	nTotal += 4
-	nTotal += 4
-	{
-		m := &m.Alock
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+type Nlm4CancargsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewNlm4CancargsWriter(e *wire.Encoder) Nlm4CancargsWriter {
+	return Nlm4CancargsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Nlm4CancargsWriter) Cookie(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNetobj(e, v)
+}
+
+// CookieBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitCookie(). Its initial contents
+// are unspecified.
+func (w Nlm4CancargsWriter) CookieBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitCookie sets the actual size of the data written into the buffer.
+func (w Nlm4CancargsWriter) CommitCookie(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start, sizeBytes)
+}
+
+// BeginCookie returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndCookie().
+func (w Nlm4CancargsWriter) BeginCookie() *wire.Encoder {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w Nlm4CancargsWriter) EndCookie() {
+	w.e.CommitVariableLengthOpaque(w.start, w.e.Len()-(w.start+4))
+}
+
+// AfterCookie returns a writer for the fields following Cookie. It must
+// be called exactly once, after Cookie has been written.
+func (w Nlm4CancargsWriter) AfterCookie() Nlm4CancargsAfterCookieWriter {
+	return newNlm4CancargsAfterCookieWriter(w.e)
+}
+
+type Nlm4CancargsAfterCookieWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNlm4CancargsAfterCookieWriter(e *wire.Encoder) Nlm4CancargsAfterCookieWriter {
+	return Nlm4CancargsAfterCookieWriter{e: e, start: e.Zero(8)}
+}
+
+func (w Nlm4CancargsAfterCookieWriter) SetBlock(v bool) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	e.Bool(v)
+}
+
+func (w Nlm4CancargsAfterCookieWriter) SetExclusive(v bool) {
+	p := w.e.Patch(w.start+4, 4)
+	e := &p
+	e.Bool(v)
+}
+
+func (w Nlm4CancargsAfterCookieWriter) Alock() Nlm4LockWriter {
+	e := w.e
+	e.Truncate(w.start + 8)
+	return NewNlm4LockWriter(e)
+}
+
+// WriteValue writes all fields at once.
+func (w Nlm4CancargsWriter) WriteValue(v Nlm4Cancargs) {
+	w.e.Truncate(w.start)
+	EncodeNlm4Cancargs(w.e, v)
 }
 
 // Type definition "nlm4_testargs".
-
 type Nlm4Testargs struct {
 	Cookie    []byte
 	Exclusive bool
 	Alock     Nlm4Lock
 }
 
-func (m *Nlm4Testargs) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Cookie
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 1024)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Exclusive
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.Alock
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeNlm4Testargs(d *wire.Decoder) (v Nlm4Testargs) {
+	v.Cookie = DecodeNetobj(d)
+	v.Exclusive = d.Bool()
+	v.Alock = DecodeNlm4Lock(d)
+	return v
 }
 
-func (m *Nlm4Testargs) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Cookie
-		nField, err = runtime.WriteVariableLengthOpaque(w, 1024, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Exclusive
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Alock
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeNlm4Testargs(e *wire.Encoder, v Nlm4Testargs) {
+	EncodeNetobj(e, v.Cookie)
+	e.Bool(v.Exclusive)
+	EncodeNlm4Lock(e, v.Alock)
 }
 
-func (m *Nlm4Testargs) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Cookie
-		nTotal += (len(m) + 7) &^ 3
-	}
-	nTotal += 4
-	{
-		m := &m.Alock
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+type Nlm4TestargsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewNlm4TestargsWriter(e *wire.Encoder) Nlm4TestargsWriter {
+	return Nlm4TestargsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Nlm4TestargsWriter) Cookie(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNetobj(e, v)
+}
+
+// CookieBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitCookie(). Its initial contents
+// are unspecified.
+func (w Nlm4TestargsWriter) CookieBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitCookie sets the actual size of the data written into the buffer.
+func (w Nlm4TestargsWriter) CommitCookie(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start, sizeBytes)
+}
+
+// BeginCookie returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndCookie().
+func (w Nlm4TestargsWriter) BeginCookie() *wire.Encoder {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w Nlm4TestargsWriter) EndCookie() {
+	w.e.CommitVariableLengthOpaque(w.start, w.e.Len()-(w.start+4))
+}
+
+// AfterCookie returns a writer for the fields following Cookie. It must
+// be called exactly once, after Cookie has been written.
+func (w Nlm4TestargsWriter) AfterCookie() Nlm4TestargsAfterCookieWriter {
+	return newNlm4TestargsAfterCookieWriter(w.e)
+}
+
+type Nlm4TestargsAfterCookieWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNlm4TestargsAfterCookieWriter(e *wire.Encoder) Nlm4TestargsAfterCookieWriter {
+	return Nlm4TestargsAfterCookieWriter{e: e, start: e.Zero(4)}
+}
+
+func (w Nlm4TestargsAfterCookieWriter) SetExclusive(v bool) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	e.Bool(v)
+}
+
+func (w Nlm4TestargsAfterCookieWriter) Alock() Nlm4LockWriter {
+	e := w.e
+	e.Truncate(w.start + 4)
+	return NewNlm4LockWriter(e)
+}
+
+// WriteValue writes all fields at once.
+func (w Nlm4TestargsWriter) WriteValue(v Nlm4Testargs) {
+	w.e.Truncate(w.start)
+	EncodeNlm4Testargs(w.e, v)
 }
 
 // Type definition "nlm4_unlockargs".
-
 type Nlm4Unlockargs struct {
 	Cookie []byte
 	Alock  Nlm4Lock
 }
 
-func (m *Nlm4Unlockargs) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Cookie
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 1024)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.Alock
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeNlm4Unlockargs(d *wire.Decoder) (v Nlm4Unlockargs) {
+	v.Cookie = DecodeNetobj(d)
+	v.Alock = DecodeNlm4Lock(d)
+	return v
 }
 
-func (m *Nlm4Unlockargs) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Cookie
-		nField, err = runtime.WriteVariableLengthOpaque(w, 1024, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Alock
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeNlm4Unlockargs(e *wire.Encoder, v Nlm4Unlockargs) {
+	EncodeNetobj(e, v.Cookie)
+	EncodeNlm4Lock(e, v.Alock)
 }
 
-func (m *Nlm4Unlockargs) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Cookie
-		nTotal += (len(m) + 7) &^ 3
-	}
-	{
-		m := &m.Alock
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+type Nlm4UnlockargsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewNlm4UnlockargsWriter(e *wire.Encoder) Nlm4UnlockargsWriter {
+	return Nlm4UnlockargsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Nlm4UnlockargsWriter) Cookie(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNetobj(e, v)
+}
+
+// CookieBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitCookie(). Its initial contents
+// are unspecified.
+func (w Nlm4UnlockargsWriter) CookieBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitCookie sets the actual size of the data written into the buffer.
+func (w Nlm4UnlockargsWriter) CommitCookie(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start, sizeBytes)
+}
+
+// BeginCookie returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndCookie().
+func (w Nlm4UnlockargsWriter) BeginCookie() *wire.Encoder {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w Nlm4UnlockargsWriter) EndCookie() {
+	w.e.CommitVariableLengthOpaque(w.start, w.e.Len()-(w.start+4))
+}
+
+// AfterCookie returns a writer for the fields following Cookie. It must
+// be called exactly once, after Cookie has been written.
+func (w Nlm4UnlockargsWriter) AfterCookie() Nlm4UnlockargsAfterCookieWriter {
+	return newNlm4UnlockargsAfterCookieWriter(w.e)
+}
+
+type Nlm4UnlockargsAfterCookieWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNlm4UnlockargsAfterCookieWriter(e *wire.Encoder) Nlm4UnlockargsAfterCookieWriter {
+	return Nlm4UnlockargsAfterCookieWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Nlm4UnlockargsAfterCookieWriter) Alock() Nlm4LockWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewNlm4LockWriter(e)
+}
+
+// WriteValue writes all fields at once.
+func (w Nlm4UnlockargsWriter) WriteValue(v Nlm4Unlockargs) {
+	w.e.Truncate(w.start)
+	EncodeNlm4Unlockargs(w.e, v)
 }
 
 // Type definition "fsh4_mode".
 
 type Fsh4Mode int32
-
-func (mParent *Fsh4Mode) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	var m Fsh4Mode
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	*mParent = m
-done:
-	return
-}
-
-func (m Fsh4Mode) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
-}
-
-const Fsh4ModeEncodedSizeBytes = 4
 
 const FSM_DN Fsh4Mode = 0
 
@@ -1849,35 +1636,17 @@ var Fsh4Mode_name = map[Fsh4Mode]string{
 	2: "fsm_DW",
 }
 
+func DecodeFsh4Mode(d *wire.Decoder) Fsh4Mode {
+	return Fsh4Mode(d.Int32())
+}
+
+func EncodeFsh4Mode(e *wire.Encoder, v Fsh4Mode) {
+	e.Int32(int32(v))
+}
+
 // Type definition "fsh4_access".
 
 type Fsh4Access int32
-
-func (mParent *Fsh4Access) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	var m Fsh4Access
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	*mParent = m
-done:
-	return
-}
-
-func (m Fsh4Access) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
-}
-
-const Fsh4AccessEncodedSizeBytes = 4
 
 const FSA_NONE Fsh4Access = 0
 
@@ -1894,235 +1663,272 @@ var Fsh4Access_name = map[Fsh4Access]string{
 	2: "fsa_W",
 }
 
-// Type definition "nlm4_shareargs".
+func DecodeFsh4Access(d *wire.Decoder) Fsh4Access {
+	return Fsh4Access(d.Int32())
+}
 
+func EncodeFsh4Access(e *wire.Encoder, v Fsh4Access) {
+	e.Int32(int32(v))
+}
+
+// Type definition "nlm4_shareargs".
 type Nlm4Shareargs struct {
 	Cookie  []byte
 	Share   Nlm4Share
 	Reclaim bool
 }
 
-func (m *Nlm4Shareargs) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Cookie
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 1024)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.Share
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		mSave := &m.Reclaim
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeNlm4Shareargs(d *wire.Decoder) (v Nlm4Shareargs) {
+	v.Cookie = DecodeNetobj(d)
+	v.Share = DecodeNlm4Share(d)
+	v.Reclaim = d.Bool()
+	return v
 }
 
-func (m *Nlm4Shareargs) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Cookie
-		nField, err = runtime.WriteVariableLengthOpaque(w, 1024, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Share
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Reclaim
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeNlm4Shareargs(e *wire.Encoder, v Nlm4Shareargs) {
+	EncodeNetobj(e, v.Cookie)
+	EncodeNlm4Share(e, v.Share)
+	e.Bool(v.Reclaim)
 }
 
-func (m *Nlm4Shareargs) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Cookie
-		nTotal += (len(m) + 7) &^ 3
-	}
-	{
-		m := &m.Share
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	nTotal += 4
-	return
+type Nlm4ShareargsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewNlm4ShareargsWriter(e *wire.Encoder) Nlm4ShareargsWriter {
+	return Nlm4ShareargsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Nlm4ShareargsWriter) Cookie(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNetobj(e, v)
+}
+
+// CookieBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitCookie(). Its initial contents
+// are unspecified.
+func (w Nlm4ShareargsWriter) CookieBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitCookie sets the actual size of the data written into the buffer.
+func (w Nlm4ShareargsWriter) CommitCookie(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start, sizeBytes)
+}
+
+// BeginCookie returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndCookie().
+func (w Nlm4ShareargsWriter) BeginCookie() *wire.Encoder {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w Nlm4ShareargsWriter) EndCookie() {
+	w.e.CommitVariableLengthOpaque(w.start, w.e.Len()-(w.start+4))
+}
+
+// AfterCookie returns a writer for the fields following Cookie. It must
+// be called exactly once, after Cookie has been written.
+func (w Nlm4ShareargsWriter) AfterCookie() Nlm4ShareargsAfterCookieWriter {
+	return newNlm4ShareargsAfterCookieWriter(w.e)
+}
+
+type Nlm4ShareargsAfterCookieWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNlm4ShareargsAfterCookieWriter(e *wire.Encoder) Nlm4ShareargsAfterCookieWriter {
+	return Nlm4ShareargsAfterCookieWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Nlm4ShareargsAfterCookieWriter) Share() Nlm4ShareWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewNlm4ShareWriter(e)
+}
+
+// AfterShare returns a writer for the fields following Share. It must
+// be called exactly once, after Share has been written.
+func (w Nlm4ShareargsAfterCookieWriter) AfterShare() Nlm4ShareargsAfterShareWriter {
+	return newNlm4ShareargsAfterShareWriter(w.e)
+}
+
+type Nlm4ShareargsAfterShareWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNlm4ShareargsAfterShareWriter(e *wire.Encoder) Nlm4ShareargsAfterShareWriter {
+	return Nlm4ShareargsAfterShareWriter{e: e, start: e.Zero(4)}
+}
+
+func (w Nlm4ShareargsAfterShareWriter) SetReclaim(v bool) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	e.Bool(v)
+}
+
+// WriteValue writes all fields at once.
+func (w Nlm4ShareargsWriter) WriteValue(v Nlm4Shareargs) {
+	w.e.Truncate(w.start)
+	EncodeNlm4Shareargs(w.e, v)
 }
 
 // Type definition "nlm4_shareres".
-
 type Nlm4Shareres struct {
 	Cookie   []byte
 	Stat     Nlm4Stats
 	Sequence int32
 }
 
-func (m *Nlm4Shareres) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Cookie
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 1024)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Stat
-		var m Nlm4Stats
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Sequence
-		var m int32
-		m, nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeNlm4Shareres(d *wire.Decoder) (v Nlm4Shareres) {
+	v.Cookie = DecodeNetobj(d)
+	v.Stat = DecodeNlm4Stats(d)
+	v.Sequence = d.Int32()
+	return v
 }
 
-func (m *Nlm4Shareres) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Cookie
-		nField, err = runtime.WriteVariableLengthOpaque(w, 1024, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Stat
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Sequence
-		nField, err = runtime.WriteInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeNlm4Shareres(e *wire.Encoder, v Nlm4Shareres) {
+	EncodeNetobj(e, v.Cookie)
+	EncodeNlm4Stats(e, v.Stat)
+	e.Int32(v.Sequence)
 }
 
-func (m *Nlm4Shareres) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Cookie
-		nTotal += (len(m) + 7) &^ 3
-	}
-	nTotal += 4
-	nTotal += 4
-	return
+type Nlm4ShareresWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewNlm4ShareresWriter(e *wire.Encoder) Nlm4ShareresWriter {
+	return Nlm4ShareresWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Nlm4ShareresWriter) Cookie(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNetobj(e, v)
+}
+
+// CookieBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitCookie(). Its initial contents
+// are unspecified.
+func (w Nlm4ShareresWriter) CookieBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitCookie sets the actual size of the data written into the buffer.
+func (w Nlm4ShareresWriter) CommitCookie(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start, sizeBytes)
+}
+
+// BeginCookie returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndCookie().
+func (w Nlm4ShareresWriter) BeginCookie() *wire.Encoder {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w Nlm4ShareresWriter) EndCookie() {
+	w.e.CommitVariableLengthOpaque(w.start, w.e.Len()-(w.start+4))
+}
+
+// AfterCookie returns a writer for the fields following Cookie. It must
+// be called exactly once, after Cookie has been written.
+func (w Nlm4ShareresWriter) AfterCookie() Nlm4ShareresAfterCookieWriter {
+	return newNlm4ShareresAfterCookieWriter(w.e)
+}
+
+type Nlm4ShareresAfterCookieWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNlm4ShareresAfterCookieWriter(e *wire.Encoder) Nlm4ShareresAfterCookieWriter {
+	return Nlm4ShareresAfterCookieWriter{e: e, start: e.Zero(8)}
+}
+
+func (w Nlm4ShareresAfterCookieWriter) SetStat(v Nlm4Stats) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	EncodeNlm4Stats(e, v)
+}
+
+func (w Nlm4ShareresAfterCookieWriter) SetSequence(v int32) {
+	p := w.e.Patch(w.start+4, 4)
+	e := &p
+	e.Int32(v)
+}
+
+// WriteValue writes all fields at once.
+func (w Nlm4ShareresWriter) WriteValue(v Nlm4Shareres) {
+	w.e.Truncate(w.start)
+	EncodeNlm4Shareres(w.e, v)
 }
 
 // Type definition "nlm4_notify".
-
 type Nlm4Notify struct {
-	Name  string
+	Name  []byte
 	State int32
 }
 
-func (m *Nlm4Notify) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Name
-		var m string
-		m, nField, err = runtime.ReadASCIIString(r, 1025)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.State
-		var m int32
-		m, nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeNlm4Notify(d *wire.Decoder) (v Nlm4Notify) {
+	v.Name = d.ASCIIString(1025)
+	v.State = d.Int32()
+	return v
 }
 
-func (m *Nlm4Notify) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Name
-		nField, err = runtime.WriteASCIIString(w, 1025, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.State
-		nField, err = runtime.WriteInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeNlm4Notify(e *wire.Encoder, v Nlm4Notify) {
+	e.VariableLengthOpaque(v.Name)
+	e.Int32(v.State)
 }
 
-func (m *Nlm4Notify) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Name
-		nTotal += (len(m) + 7) &^ 3
-	}
-	nTotal += 4
-	return
+type Nlm4NotifyWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewNlm4NotifyWriter(e *wire.Encoder) Nlm4NotifyWriter {
+	return Nlm4NotifyWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Nlm4NotifyWriter) Name(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	e.VariableLengthOpaque(v)
+}
+
+// AfterName returns a writer for the fields following Name. It must
+// be called exactly once, after Name has been written.
+func (w Nlm4NotifyWriter) AfterName() Nlm4NotifyAfterNameWriter {
+	return newNlm4NotifyAfterNameWriter(w.e)
+}
+
+type Nlm4NotifyAfterNameWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNlm4NotifyAfterNameWriter(e *wire.Encoder) Nlm4NotifyAfterNameWriter {
+	return Nlm4NotifyAfterNameWriter{e: e, start: e.Zero(4)}
+}
+
+func (w Nlm4NotifyAfterNameWriter) SetState(v int32) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	e.Int32(v)
+}
+
+// WriteValue writes all fields at once.
+func (w Nlm4NotifyWriter) WriteValue(v Nlm4Notify) {
+	w.e.Truncate(w.start)
+	EncodeNlm4Notify(w.e, v)
 }

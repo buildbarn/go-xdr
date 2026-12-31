@@ -2,41 +2,12 @@
 package rpcv2
 
 import (
-	"fmt"
-	"io"
-
-	"github.com/buildbarn/go-xdr/pkg/runtime"
+	"github.com/buildbarn/go-xdr/pkg/wire"
 )
 
 // Type definition "auth_flavor".
 
 type AuthFlavor int32
-
-func (mParent *AuthFlavor) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	var m AuthFlavor
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	*mParent = m
-done:
-	return
-}
-
-func (m AuthFlavor) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
-}
-
-const AuthFlavorEncodedSizeBytes = 4
 
 const AUTH_DH AuthFlavor = 3
 
@@ -56,99 +27,87 @@ var AuthFlavor_name = map[AuthFlavor]string{
 	6: "RPCSEC_GSS",
 }
 
-// Type definition "opaque_auth".
+func DecodeAuthFlavor(d *wire.Decoder) AuthFlavor {
+	return AuthFlavor(d.Int32())
+}
 
+func EncodeAuthFlavor(e *wire.Encoder, v AuthFlavor) {
+	e.Int32(int32(v))
+}
+
+// Type definition "opaque_auth".
 type OpaqueAuth struct {
 	Flavor AuthFlavor
 	Body   []byte
 }
 
-func (m *OpaqueAuth) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Flavor
-		var m AuthFlavor
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Body
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 400)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeOpaqueAuth(d *wire.Decoder) (v OpaqueAuth) {
+	v.Flavor = DecodeAuthFlavor(d)
+	v.Body = d.VariableLengthOpaque(400)
+	return v
 }
 
-func (m *OpaqueAuth) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Flavor
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Body
-		nField, err = runtime.WriteVariableLengthOpaque(w, 400, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeOpaqueAuth(e *wire.Encoder, v OpaqueAuth) {
+	EncodeAuthFlavor(e, v.Flavor)
+	e.VariableLengthOpaque(v.Body)
 }
 
-func (m *OpaqueAuth) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := m.Body
-		nTotal += (len(m) + 7) &^ 3
-	}
-	return
+type OpaqueAuthWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewOpaqueAuthWriter(e *wire.Encoder) OpaqueAuthWriter {
+	return OpaqueAuthWriter{e: e, start: e.Zero(4)}
+}
+
+func (w OpaqueAuthWriter) SetFlavor(v AuthFlavor) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	EncodeAuthFlavor(e, v)
+}
+
+func (w OpaqueAuthWriter) Body(v []byte) {
+	e := w.e
+	e.Truncate(w.start + 4)
+	e.VariableLengthOpaque(v)
+}
+
+// BodyBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitBody(). Its initial contents
+// are unspecified.
+func (w OpaqueAuthWriter) BodyBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start + 4)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitBody sets the actual size of the data written into the buffer.
+func (w OpaqueAuthWriter) CommitBody(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start+4, sizeBytes)
+}
+
+// BeginBody returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndBody().
+func (w OpaqueAuthWriter) BeginBody() *wire.Encoder {
+	w.e.Truncate(w.start + 4)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w OpaqueAuthWriter) EndBody() {
+	w.e.CommitVariableLengthOpaque(w.start+4, w.e.Len()-(w.start+4+4))
+}
+
+// WriteValue writes all fields at once.
+func (w OpaqueAuthWriter) WriteValue(v OpaqueAuth) {
+	w.e.Truncate(w.start)
+	EncodeOpaqueAuth(w.e, v)
 }
 
 // Type definition "msg_type".
 
 type MsgType int32
-
-func (mParent *MsgType) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	var m MsgType
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	*mParent = m
-done:
-	return
-}
-
-func (m MsgType) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
-}
-
-const MsgTypeEncodedSizeBytes = 4
 
 const CALL MsgType = 0
 
@@ -159,35 +118,17 @@ var MsgType_name = map[MsgType]string{
 	1: "REPLY",
 }
 
+func DecodeMsgType(d *wire.Decoder) MsgType {
+	return MsgType(d.Int32())
+}
+
+func EncodeMsgType(e *wire.Encoder, v MsgType) {
+	e.Int32(int32(v))
+}
+
 // Type definition "reply_stat".
 
 type ReplyStat int32
-
-func (mParent *ReplyStat) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	var m ReplyStat
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	*mParent = m
-done:
-	return
-}
-
-func (m ReplyStat) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
-}
-
-const ReplyStatEncodedSizeBytes = 4
 
 const MSG_ACCEPTED ReplyStat = 0
 
@@ -198,35 +139,17 @@ var ReplyStat_name = map[ReplyStat]string{
 	1: "MSG_DENIED",
 }
 
+func DecodeReplyStat(d *wire.Decoder) ReplyStat {
+	return ReplyStat(d.Int32())
+}
+
+func EncodeReplyStat(e *wire.Encoder, v ReplyStat) {
+	e.Int32(int32(v))
+}
+
 // Type definition "accept_stat".
 
 type AcceptStat int32
-
-func (mParent *AcceptStat) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	var m AcceptStat
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	*mParent = m
-done:
-	return
-}
-
-func (m AcceptStat) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
-}
-
-const AcceptStatEncodedSizeBytes = 4
 
 const GARBAGE_ARGS AcceptStat = 4
 
@@ -249,35 +172,17 @@ var AcceptStat_name = map[AcceptStat]string{
 	5: "SYSTEM_ERR",
 }
 
+func DecodeAcceptStat(d *wire.Decoder) AcceptStat {
+	return AcceptStat(d.Int32())
+}
+
+func EncodeAcceptStat(e *wire.Encoder, v AcceptStat) {
+	e.Int32(int32(v))
+}
+
 // Type definition "reject_stat".
 
 type RejectStat int32
-
-func (mParent *RejectStat) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	var m RejectStat
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	*mParent = m
-done:
-	return
-}
-
-func (m RejectStat) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
-}
-
-const RejectStatEncodedSizeBytes = 4
 
 const AUTH_ERROR RejectStat = 1
 
@@ -288,35 +193,17 @@ var RejectStat_name = map[RejectStat]string{
 	0: "RPC_MISMATCH",
 }
 
+func DecodeRejectStat(d *wire.Decoder) RejectStat {
+	return RejectStat(d.Int32())
+}
+
+func EncodeRejectStat(e *wire.Encoder, v RejectStat) {
+	e.Int32(int32(v))
+}
+
 // Type definition "auth_stat".
 
 type AuthStat int32
-
-func (mParent *AuthStat) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	var m AuthStat
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	*mParent = m
-done:
-	return
-}
-
-func (m AuthStat) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
-}
-
-const AuthStatEncodedSizeBytes = 4
 
 const AUTH_BADCRED AuthStat = 1
 
@@ -366,228 +253,141 @@ var AuthStat_name = map[AuthStat]string{
 	14: "RPCSEC_GSS_CTXPROBLEM",
 }
 
-// Type definition "rpc_msg".
+func DecodeAuthStat(d *wire.Decoder) AuthStat {
+	return AuthStat(d.Int32())
+}
 
+func EncodeAuthStat(e *wire.Encoder, v AuthStat) {
+	e.Int32(int32(v))
+}
+
+// Type definition "rpc_msg_body".
+
+type RpcMsgBody struct {
+	discriminant MsgType
+	arm          []byte
+}
+
+func DecodeRpcMsgBody(d *wire.Decoder) (v RpcMsgBody) {
+	v.discriminant = DecodeMsgType(d)
+	b := d.Rest()
+	switch v.discriminant {
+	case 0:
+		var v CallBody
+		v = DecodeCallBody(d)
+		_ = v
+	case 1:
+		var v ReplyBody
+		v = DecodeReplyBody(d)
+		_ = v
+	default:
+		d.FailUnknownDiscriminant("rpc_msg_body", int64(v.discriminant))
+	}
+	v.arm = d.ConsumedSince(b)
+	return v
+}
+
+func (v RpcMsgBody) GetMtype() MsgType {
+	return v.discriminant
+}
+
+func (v RpcMsgBody) AsCALL() (a CallBody, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
+	}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeCallBody(d)
+	return a, true
+}
+
+func (v RpcMsgBody) AsREPLY() (a ReplyBody, ok bool) {
+	if v.discriminant != 1 {
+		return a, ok
+	}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeReplyBody(d)
+	return a, true
+}
+
+// RpcMsgBodyVisitor can be used to process all possible values of RpcMsgBody.
+type RpcMsgBodyVisitor interface {
+	CALL(CallBody)
+	REPLY(ReplyBody)
+}
+
+// Visit calls the method of the visitor that corresponds to the value.
+func (v RpcMsgBody) Visit(visitor RpcMsgBodyVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsCALL()
+		visitor.CALL(a)
+	case 1:
+		a, _ := v.AsREPLY()
+		visitor.REPLY(a)
+	}
+}
+
+// RpcMsgBodyWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type RpcMsgBodyWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewRpcMsgBodyWriter(e *wire.Encoder) RpcMsgBodyWriter {
+	return RpcMsgBodyWriter{e: e, start: e.Len()}
+}
+
+func (w RpcMsgBodyWriter) CALL() CallBodyWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeMsgType(e, 0)
+	return NewCallBodyWriter(e)
+}
+
+func (w RpcMsgBodyWriter) REPLY() ReplyBodyWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeMsgType(e, 1)
+	return NewReplyBodyWriter(e)
+}
+
+// Type definition "rpc_msg".
 type RpcMsg struct {
 	Xid  uint32
-	Body interface {
-		isRpcMsgBody()
-		GetMtype() MsgType
-		io.WriterTo
-		GetEncodedSizeBytes() int
-	}
+	Body RpcMsgBody
 }
 
-func (m *RpcMsg) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Xid
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Body
-		var m interface {
-			isRpcMsgBody()
-			GetMtype() MsgType
-			io.WriterTo
-			GetEncodedSizeBytes() int
-		}
-		var discriminant MsgType
-		{
-			var m MsgType
-			*(*int32)(&m), nField, err = runtime.ReadInt(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			discriminant = m
-		}
-		switch discriminant {
-		case 0:
-			var mArm RpcMsgBody_CALL
-			{
-				m := &mArm
-				{
-					m := &m.Cbody
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
-				}
-			}
-			m = &mArm
-		case 1:
-			var mArm RpcMsgBody_REPLY
-			{
-				m := &mArm
-				{
-					mSave := &m.Rbody
-					var m ReplyBody
-					m, nField, err = ReadReplyBody(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
-					*mSave = m
-				}
-			}
-			m = &mArm
-		default:
-			err = fmt.Errorf("discriminant rpc_msg.body.mtype has unknown value %d", discriminant)
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeRpcMsg(d *wire.Decoder) (v RpcMsg) {
+	v.Xid = d.Uint32()
+	v.Body = DecodeRpcMsgBody(d)
+	return v
 }
 
-func (m *RpcMsg) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Xid
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Body
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type RpcMsgWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *RpcMsg) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := m.Body
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewRpcMsgWriter(e *wire.Encoder) RpcMsgWriter {
+	return RpcMsgWriter{e: e, start: e.Zero(4)}
 }
 
-func readRpcMsgBodyMtype(r io.Reader) (m MsgType, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func (w RpcMsgWriter) SetXid(v uint32) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	e.Uint32(v)
 }
 
-func writeRpcMsgBodyMtype(w io.Writer, m MsgType) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
-}
-
-const rpcMsgBodyMtypeEncodedSizeBytes = 4
-
-type RpcMsgBody_CALL struct {
-	Cbody CallBody
-}
-
-func (m *RpcMsgBody_CALL) isRpcMsgBody() {}
-
-func (m *RpcMsgBody_CALL) GetMtype() MsgType {
-	return 0
-}
-
-func (m *RpcMsgBody_CALL) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m MsgType = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Cbody
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *RpcMsgBody_CALL) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Cbody
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
-}
-
-type RpcMsgBody_REPLY struct {
-	Rbody ReplyBody
-}
-
-func (m *RpcMsgBody_REPLY) isRpcMsgBody() {}
-
-func (m *RpcMsgBody_REPLY) GetMtype() MsgType {
-	return 1
-}
-
-func (m *RpcMsgBody_REPLY) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m MsgType = 1
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Rbody
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *RpcMsgBody_REPLY) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := m.Rbody
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func (w RpcMsgWriter) Body() RpcMsgBodyWriter {
+	e := w.e
+	e.Truncate(w.start + 4)
+	return NewRpcMsgBodyWriter(e)
 }
 
 // Type definition "call_body".
-
 type CallBody struct {
 	Rpcvers uint32
 	Prog    uint32
@@ -597,929 +397,610 @@ type CallBody struct {
 	Verf    OpaqueAuth
 }
 
-func (m *CallBody) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Rpcvers
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Prog
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Vers
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Proc
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.Cred
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Verf
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeCallBody(d *wire.Decoder) (v CallBody) {
+	v.Rpcvers = d.Uint32()
+	v.Prog = d.Uint32()
+	v.Vers = d.Uint32()
+	v.Proc = d.Uint32()
+	v.Cred = DecodeOpaqueAuth(d)
+	v.Verf = DecodeOpaqueAuth(d)
+	return v
 }
 
-func (m *CallBody) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Rpcvers
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Prog
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Vers
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Proc
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Cred
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Verf
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeCallBody(e *wire.Encoder, v CallBody) {
+	e.Uint32(v.Rpcvers)
+	e.Uint32(v.Prog)
+	e.Uint32(v.Vers)
+	e.Uint32(v.Proc)
+	EncodeOpaqueAuth(e, v.Cred)
+	EncodeOpaqueAuth(e, v.Verf)
 }
 
-func (m *CallBody) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 4
-	nTotal += 4
-	nTotal += 4
-	{
-		m := &m.Cred
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := &m.Verf
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+type CallBodyWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewCallBodyWriter(e *wire.Encoder) CallBodyWriter {
+	return CallBodyWriter{e: e, start: e.Zero(16)}
+}
+
+func (w CallBodyWriter) SetRpcvers(v uint32) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	e.Uint32(v)
+}
+
+func (w CallBodyWriter) SetProg(v uint32) {
+	p := w.e.Patch(w.start+4, 4)
+	e := &p
+	e.Uint32(v)
+}
+
+func (w CallBodyWriter) SetVers(v uint32) {
+	p := w.e.Patch(w.start+8, 4)
+	e := &p
+	e.Uint32(v)
+}
+
+func (w CallBodyWriter) SetProc(v uint32) {
+	p := w.e.Patch(w.start+12, 4)
+	e := &p
+	e.Uint32(v)
+}
+
+func (w CallBodyWriter) Cred() OpaqueAuthWriter {
+	e := w.e
+	e.Truncate(w.start + 16)
+	return NewOpaqueAuthWriter(e)
+}
+
+// AfterCred returns a writer for the fields following Cred. It must
+// be called exactly once, after Cred has been written.
+func (w CallBodyWriter) AfterCred() CallBodyAfterCredWriter {
+	return newCallBodyAfterCredWriter(w.e)
+}
+
+type CallBodyAfterCredWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newCallBodyAfterCredWriter(e *wire.Encoder) CallBodyAfterCredWriter {
+	return CallBodyAfterCredWriter{e: e, start: e.Zero(0)}
+}
+
+func (w CallBodyAfterCredWriter) Verf() OpaqueAuthWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewOpaqueAuthWriter(e)
+}
+
+// WriteValue writes all fields at once.
+func (w CallBodyWriter) WriteValue(v CallBody) {
+	w.e.Truncate(w.start)
+	EncodeCallBody(w.e, v)
 }
 
 // Type definition "reply_body".
 
-type ReplyBody interface {
-	isReplyBody()
-	GetStat() ReplyStat
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type ReplyBody struct {
+	discriminant ReplyStat
+	arm          []byte
 }
 
-func ReadReplyBody(r io.Reader) (m ReplyBody, nTotal int64, err error) {
-	var nField int64
-	var discriminant ReplyStat
-	{
-		var m ReplyStat
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeReplyBody(d *wire.Decoder) (v ReplyBody) {
+	v.discriminant = DecodeReplyStat(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm ReplyBody_MSG_ACCEPTED
-		{
-			m := &mArm
-			{
-				m := &m.Areply
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v AcceptedReply
+		v = DecodeAcceptedReply(d)
+		_ = v
 	case 1:
-		var mArm ReplyBody_MSG_DENIED
-		{
-			m := &mArm
-			{
-				mSave := &m.Rreply
-				var m RejectedReply
-				m, nField, err = ReadRejectedReply(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-				*mSave = m
-			}
-		}
-		m = &mArm
+		var v RejectedReply
+		v = DecodeRejectedReply(d)
+		_ = v
 	default:
-		err = fmt.Errorf("discriminant reply_body.stat has unknown value %d", discriminant)
-		goto done
+		d.FailUnknownDiscriminant("reply_body", int64(v.discriminant))
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readReplyBodyStat(r io.Reader) (m ReplyStat, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v ReplyBody) GetStat() ReplyStat {
+	return v.discriminant
+}
+
+func (v ReplyBody) AsMSG_ACCEPTED() (a AcceptedReply, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeAcceptedReply(d)
+	return a, true
 }
 
-func writeReplyBodyStat(w io.Writer, m ReplyStat) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v ReplyBody) AsMSG_DENIED() (a RejectedReply, ok bool) {
+	if v.discriminant != 1 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeRejectedReply(d)
+	return a, true
 }
 
-const replyBodyStatEncodedSizeBytes = 4
-
-type ReplyBody_MSG_ACCEPTED struct {
-	Areply AcceptedReply
+// ReplyBodyVisitor can be used to process all possible values of ReplyBody.
+type ReplyBodyVisitor interface {
+	MSG_ACCEPTED(AcceptedReply)
+	MSG_DENIED(RejectedReply)
 }
 
-func (m *ReplyBody_MSG_ACCEPTED) isReplyBody() {}
-
-func (m *ReplyBody_MSG_ACCEPTED) GetStat() ReplyStat {
-	return 0
-}
-
-func (m *ReplyBody_MSG_ACCEPTED) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m ReplyStat = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v ReplyBody) Visit(visitor ReplyBodyVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsMSG_ACCEPTED()
+		visitor.MSG_ACCEPTED(a)
+	case 1:
+		a, _ := v.AsMSG_DENIED()
+		visitor.MSG_DENIED(a)
 	}
-	{
-		m := &m.Areply
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *ReplyBody_MSG_ACCEPTED) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Areply
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// ReplyBodyWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type ReplyBodyWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type ReplyBody_MSG_DENIED struct {
-	Rreply RejectedReply
+func NewReplyBodyWriter(e *wire.Encoder) ReplyBodyWriter {
+	return ReplyBodyWriter{e: e, start: e.Len()}
 }
 
-func (m *ReplyBody_MSG_DENIED) isReplyBody() {}
-
-func (m *ReplyBody_MSG_DENIED) GetStat() ReplyStat {
-	return 1
+func (w ReplyBodyWriter) MSG_ACCEPTED() AcceptedReplyWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeReplyStat(e, 0)
+	return NewAcceptedReplyWriter(e)
 }
 
-func (m *ReplyBody_MSG_DENIED) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m ReplyStat = 1
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Rreply
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *ReplyBody_MSG_DENIED) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := m.Rreply
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func (w ReplyBodyWriter) MSG_DENIED() RejectedReplyWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeReplyStat(e, 1)
+	return NewRejectedReplyWriter(e)
 }
 
 // Type definition "accepted_reply".
-
 type AcceptedReply struct {
 	Verf      OpaqueAuth
 	ReplyData AcceptedReplyData
 }
 
-func (m *AcceptedReply) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Verf
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		mSave := &m.ReplyData
-		var m AcceptedReplyData
-		m, nField, err = ReadAcceptedReplyData(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeAcceptedReply(d *wire.Decoder) (v AcceptedReply) {
+	v.Verf = DecodeOpaqueAuth(d)
+	v.ReplyData = DecodeAcceptedReplyData(d)
+	return v
 }
 
-func (m *AcceptedReply) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Verf
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.ReplyData
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type AcceptedReplyWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *AcceptedReply) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.Verf
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := m.ReplyData
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewAcceptedReplyWriter(e *wire.Encoder) AcceptedReplyWriter {
+	return AcceptedReplyWriter{e: e, start: e.Zero(0)}
+}
+
+func (w AcceptedReplyWriter) Verf() OpaqueAuthWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewOpaqueAuthWriter(e)
+}
+
+// AfterVerf returns a writer for the fields following Verf. It must
+// be called exactly once, after Verf has been written.
+func (w AcceptedReplyWriter) AfterVerf() AcceptedReplyAfterVerfWriter {
+	return newAcceptedReplyAfterVerfWriter(w.e)
+}
+
+type AcceptedReplyAfterVerfWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newAcceptedReplyAfterVerfWriter(e *wire.Encoder) AcceptedReplyAfterVerfWriter {
+	return AcceptedReplyAfterVerfWriter{e: e, start: e.Zero(0)}
+}
+
+func (w AcceptedReplyAfterVerfWriter) ReplyData() AcceptedReplyDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewAcceptedReplyDataWriter(e)
+}
+
+// Type definition "accepted_reply_data_mismatch_info".
+type AcceptedReplyDataMismatchInfo struct {
+	Low  uint32
+	High uint32
+}
+
+func DecodeAcceptedReplyDataMismatchInfo(d *wire.Decoder) (v AcceptedReplyDataMismatchInfo) {
+	v.Low = d.Uint32()
+	v.High = d.Uint32()
+	return v
+}
+
+func EncodeAcceptedReplyDataMismatchInfo(e *wire.Encoder, v AcceptedReplyDataMismatchInfo) {
+	e.Uint32(v.Low)
+	e.Uint32(v.High)
 }
 
 // Type definition "accepted_reply_data".
 
-type AcceptedReplyData interface {
-	isAcceptedReplyData()
-	GetStat() AcceptStat
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type AcceptedReplyData struct {
+	discriminant AcceptStat
+	arm          []byte
 }
 
-func ReadAcceptedReplyData(r io.Reader) (m AcceptedReplyData, nTotal int64, err error) {
-	var nField int64
-	var discriminant AcceptStat
-	{
-		var m AcceptStat
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeAcceptedReplyData(d *wire.Decoder) (v AcceptedReplyData) {
+	v.discriminant = DecodeAcceptStat(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm AcceptedReplyData_SUCCESS
-		{
-			m := &mArm
-			{
-				m := &m.Results
-				nField, err = runtime.ReadFixedLengthOpaque(r, m[:])
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v [0]byte
+		d.FixedLengthOpaque(v[:])
+		_ = v
 	case 2:
-		var mArm AcceptedReplyData_PROG_MISMATCH
-		{
-			m := &mArm
-			{
-				m := &m.MismatchInfo
-				{
-					mSave := &m.Low
-					var m uint32
-					m, nField, err = runtime.ReadUnsignedInt(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
-					*mSave = m
-				}
-				{
-					mSave := &m.High
-					var m uint32
-					m, nField, err = runtime.ReadUnsignedInt(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
-					*mSave = m
-				}
-			}
-		}
-		m = &mArm
+		var v AcceptedReplyDataMismatchInfo
+		v = DecodeAcceptedReplyDataMismatchInfo(d)
+		_ = v
+	}
+	v.arm = d.ConsumedSince(b)
+	return v
+}
+
+func (v AcceptedReplyData) GetStat() AcceptStat {
+	return v.discriminant
+}
+
+func (v AcceptedReplyData) AsSUCCESS() (a [0]byte, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
+	}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	d.FixedLengthOpaque(a[:])
+	return a, true
+}
+
+func (v AcceptedReplyData) AsPROG_MISMATCH() (a AcceptedReplyDataMismatchInfo, ok bool) {
+	if v.discriminant != 2 {
+		return a, ok
+	}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeAcceptedReplyDataMismatchInfo(d)
+	return a, true
+}
+
+// AcceptedReplyDataVisitor can be used to process all possible values of AcceptedReplyData.
+type AcceptedReplyDataVisitor interface {
+	SUCCESS([0]byte)
+	PROG_MISMATCH(AcceptedReplyDataMismatchInfo)
+	Default(AcceptStat)
+}
+
+// Visit calls the method of the visitor that corresponds to the value.
+func (v AcceptedReplyData) Visit(visitor AcceptedReplyDataVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsSUCCESS()
+		visitor.SUCCESS(a)
+	case 2:
+		a, _ := v.AsPROG_MISMATCH()
+		visitor.PROG_MISMATCH(a)
 	default:
-		var mArm AcceptedReplyData_default
-		{
-			m := &mArm
-			m.Stat = discriminant
-			_ = m
-		}
-		m = &mArm
-	}
-done:
-	return
-}
-
-func readAcceptedReplyDataStat(r io.Reader) (m AcceptStat, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
-}
-
-func writeAcceptedReplyDataStat(w io.Writer, m AcceptStat) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
-}
-
-const acceptedReplyDataStatEncodedSizeBytes = 4
-
-type AcceptedReplyData_SUCCESS struct {
-	Results [0]byte
-}
-
-func (m *AcceptedReplyData_SUCCESS) isAcceptedReplyData() {}
-
-func (m *AcceptedReplyData_SUCCESS) GetStat() AcceptStat {
-	return 0
-}
-
-func (m *AcceptedReplyData_SUCCESS) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m AcceptStat = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Results
-		nField, err = runtime.WriteFixedLengthOpaque(w, m[:])
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *AcceptedReplyData_SUCCESS) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 0
-	return
-}
-
-type AcceptedReplyData_PROG_MISMATCH struct {
-	MismatchInfo struct {
-		Low  uint32
-		High uint32
+		visitor.Default(v.discriminant)
 	}
 }
 
-func (m *AcceptedReplyData_PROG_MISMATCH) isAcceptedReplyData() {}
-
-func (m *AcceptedReplyData_PROG_MISMATCH) GetStat() AcceptStat {
-	return 2
+// AcceptedReplyDataWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type AcceptedReplyDataWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *AcceptedReplyData_PROG_MISMATCH) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m AcceptStat = 2
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.MismatchInfo
-		{
-			m := m.Low
-			nField, err = runtime.WriteUnsignedInt(w, m)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-		{
-			m := m.High
-			nField, err = runtime.WriteUnsignedInt(w, m)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-done:
-	return
+func NewAcceptedReplyDataWriter(e *wire.Encoder) AcceptedReplyDataWriter {
+	return AcceptedReplyDataWriter{e: e, start: e.Len()}
 }
 
-func (m *AcceptedReplyData_PROG_MISMATCH) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 8
-	return
+func (w AcceptedReplyDataWriter) SUCCESS(v [0]byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeAcceptStat(e, 0)
+	e.FixedLengthOpaque(v[:])
 }
 
-type AcceptedReplyData_default struct {
-	Stat AcceptStat
+func (w AcceptedReplyDataWriter) PROG_MISMATCH(v AcceptedReplyDataMismatchInfo) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeAcceptStat(e, 2)
+	EncodeAcceptedReplyDataMismatchInfo(e, v)
 }
 
-func (m *AcceptedReplyData_default) isAcceptedReplyData() {}
-
-func (m *AcceptedReplyData_default) GetStat() AcceptStat {
-	return m.Stat
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w AcceptedReplyDataWriter) Default(discriminant AcceptStat) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeAcceptStat(e, discriminant)
 }
 
-func (m *AcceptedReplyData_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Stat
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+// Type definition "rejected_reply_mismatch_info".
+type RejectedReplyMismatchInfo struct {
+	Low  uint32
+	High uint32
 }
 
-func (m *AcceptedReplyData_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	return
+func DecodeRejectedReplyMismatchInfo(d *wire.Decoder) (v RejectedReplyMismatchInfo) {
+	v.Low = d.Uint32()
+	v.High = d.Uint32()
+	return v
+}
+
+func EncodeRejectedReplyMismatchInfo(e *wire.Encoder, v RejectedReplyMismatchInfo) {
+	e.Uint32(v.Low)
+	e.Uint32(v.High)
 }
 
 // Type definition "rejected_reply".
 
-type RejectedReply interface {
-	isRejectedReply()
-	GetStat() RejectStat
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type RejectedReply struct {
+	discriminant RejectStat
+	arm          []byte
 }
 
-func ReadRejectedReply(r io.Reader) (m RejectedReply, nTotal int64, err error) {
-	var nField int64
-	var discriminant RejectStat
-	{
-		var m RejectStat
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeRejectedReply(d *wire.Decoder) (v RejectedReply) {
+	v.discriminant = DecodeRejectStat(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm RejectedReply_RPC_MISMATCH
-		{
-			m := &mArm
-			{
-				m := &m.MismatchInfo
-				{
-					mSave := &m.Low
-					var m uint32
-					m, nField, err = runtime.ReadUnsignedInt(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
-					*mSave = m
-				}
-				{
-					mSave := &m.High
-					var m uint32
-					m, nField, err = runtime.ReadUnsignedInt(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
-					*mSave = m
-				}
-			}
-		}
-		m = &mArm
+		var v RejectedReplyMismatchInfo
+		v = DecodeRejectedReplyMismatchInfo(d)
+		_ = v
 	case 1:
-		var mArm RejectedReply_AUTH_ERROR
-		{
-			m := &mArm
-			{
-				mSave := &m.Stat
-				var m AuthStat
-				*(*int32)(&m), nField, err = runtime.ReadInt(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-				*mSave = m
-			}
-		}
-		m = &mArm
+		var v AuthStat
+		v = DecodeAuthStat(d)
+		_ = v
 	default:
-		err = fmt.Errorf("discriminant rejected_reply.stat has unknown value %d", discriminant)
-		goto done
+		d.FailUnknownDiscriminant("rejected_reply", int64(v.discriminant))
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readRejectedReplyStat(r io.Reader) (m RejectStat, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v RejectedReply) GetStat() RejectStat {
+	return v.discriminant
+}
+
+func (v RejectedReply) AsRPC_MISMATCH() (a RejectedReplyMismatchInfo, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeRejectedReplyMismatchInfo(d)
+	return a, true
 }
 
-func writeRejectedReplyStat(w io.Writer, m RejectStat) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v RejectedReply) AsAUTH_ERROR() (a AuthStat, ok bool) {
+	if v.discriminant != 1 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeAuthStat(d)
+	return a, true
 }
 
-const rejectedReplyStatEncodedSizeBytes = 4
+// RejectedReplyVisitor can be used to process all possible values of RejectedReply.
+type RejectedReplyVisitor interface {
+	RPC_MISMATCH(RejectedReplyMismatchInfo)
+	AUTH_ERROR(AuthStat)
+}
 
-type RejectedReply_RPC_MISMATCH struct {
-	MismatchInfo struct {
-		Low  uint32
-		High uint32
+// Visit calls the method of the visitor that corresponds to the value.
+func (v RejectedReply) Visit(visitor RejectedReplyVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsRPC_MISMATCH()
+		visitor.RPC_MISMATCH(a)
+	case 1:
+		a, _ := v.AsAUTH_ERROR()
+		visitor.AUTH_ERROR(a)
 	}
 }
 
-func (m *RejectedReply_RPC_MISMATCH) isRejectedReply() {}
-
-func (m *RejectedReply_RPC_MISMATCH) GetStat() RejectStat {
-	return 0
+// RejectedReplyWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type RejectedReplyWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *RejectedReply_RPC_MISMATCH) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m RejectStat = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.MismatchInfo
-		{
-			m := m.Low
-			nField, err = runtime.WriteUnsignedInt(w, m)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-		{
-			m := m.High
-			nField, err = runtime.WriteUnsignedInt(w, m)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-done:
-	return
+func NewRejectedReplyWriter(e *wire.Encoder) RejectedReplyWriter {
+	return RejectedReplyWriter{e: e, start: e.Len()}
 }
 
-func (m *RejectedReply_RPC_MISMATCH) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 8
-	return
+func (w RejectedReplyWriter) RPC_MISMATCH(v RejectedReplyMismatchInfo) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeRejectStat(e, 0)
+	EncodeRejectedReplyMismatchInfo(e, v)
 }
 
-type RejectedReply_AUTH_ERROR struct {
-	Stat AuthStat
-}
-
-func (m *RejectedReply_AUTH_ERROR) isRejectedReply() {}
-
-func (m *RejectedReply_AUTH_ERROR) GetStat() RejectStat {
-	return 1
-}
-
-func (m *RejectedReply_AUTH_ERROR) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m RejectStat = 1
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Stat
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *RejectedReply_AUTH_ERROR) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 4
-	return
+func (w RejectedReplyWriter) AUTH_ERROR(v AuthStat) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeRejectStat(e, 1)
+	EncodeAuthStat(e, v)
 }
 
 // Type definition "authsys_parms".
-
 type AuthsysParms struct {
 	Stamp       uint32
-	Machinename string
+	Machinename []byte
 	Uid         uint32
 	Gid         uint32
-	Gids        []uint32
+	Gids        UnsignedintArray
 }
 
-func (m *AuthsysParms) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Stamp
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Machinename
-		var m string
-		m, nField, err = runtime.ReadASCIIString(r, 255)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Uid
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Gid
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Gids
-		var m []uint32
-		var nElements uint32
-		nElements, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if nElements > 16 {
-			err = fmt.Errorf("size of %d elements exceeds authsys_parms.gids's maximum of 16 elements", nElements)
-			goto done
-		}
-		for nElements > 0 {
-			nElements--
-			mParent := &m
-			var m uint32
-			m, nField, err = runtime.ReadUnsignedInt(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			*mParent = append(*mParent, m)
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeAuthsysParms(d *wire.Decoder) (v AuthsysParms) {
+	v.Stamp = d.Uint32()
+	v.Machinename = d.ASCIIString(255)
+	v.Uid = d.Uint32()
+	v.Gid = d.Uint32()
+	v.Gids = decodeUnsignedintArray(d, 16)
+	return v
 }
 
-func (m *AuthsysParms) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Stamp
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Machinename
-		nField, err = runtime.WriteASCIIString(w, 255, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Uid
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Gid
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Gids
-		if uint(len(m)) > 16 {
-			err = fmt.Errorf("size of %d elements exceeds authsys_parms.gids's maximum of 16 elements", len(m))
-			goto done
-		}
-		nField, err = runtime.WriteUnsignedInt(w, uint32(len(m)))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		for _, m := range m {
-			nField, err = runtime.WriteUnsignedInt(w, m)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-done:
-	return
+type AuthsysParmsWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *AuthsysParms) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := m.Machinename
-		nTotal += (len(m) + 7) &^ 3
+func NewAuthsysParmsWriter(e *wire.Encoder) AuthsysParmsWriter {
+	return AuthsysParmsWriter{e: e, start: e.Zero(4)}
+}
+
+func (w AuthsysParmsWriter) SetStamp(v uint32) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	e.Uint32(v)
+}
+
+func (w AuthsysParmsWriter) Machinename(v []byte) {
+	e := w.e
+	e.Truncate(w.start + 4)
+	e.VariableLengthOpaque(v)
+}
+
+// AfterMachinename returns a writer for the fields following Machinename. It must
+// be called exactly once, after Machinename has been written.
+func (w AuthsysParmsWriter) AfterMachinename() AuthsysParmsAfterMachinenameWriter {
+	return newAuthsysParmsAfterMachinenameWriter(w.e)
+}
+
+type AuthsysParmsAfterMachinenameWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newAuthsysParmsAfterMachinenameWriter(e *wire.Encoder) AuthsysParmsAfterMachinenameWriter {
+	return AuthsysParmsAfterMachinenameWriter{e: e, start: e.Zero(8)}
+}
+
+func (w AuthsysParmsAfterMachinenameWriter) SetUid(v uint32) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	e.Uint32(v)
+}
+
+func (w AuthsysParmsAfterMachinenameWriter) SetGid(v uint32) {
+	p := w.e.Patch(w.start+4, 4)
+	e := &p
+	e.Uint32(v)
+}
+
+func (w AuthsysParmsAfterMachinenameWriter) Gids() UnsignedintArrayWriter {
+	e := w.e
+	e.Truncate(w.start + 8)
+	return newUnsignedintArrayWriter(e)
+}
+
+// UnsignedintArray is a variable length array whose elements are decoded when
+// accessed. As elements are validated up front, accessing them cannot fail.
+type UnsignedintArray struct {
+	b []byte
+	n uint32
+}
+
+func decodeUnsignedintArray(d *wire.Decoder, maximum uint32) UnsignedintArray {
+	n := d.Length(maximum)
+	b := d.Rest()
+	for i := uint32(0); i < n && d.Err() == nil; i++ {
+		var v uint32
+		v = d.Uint32()
+		_ = v
 	}
-	nTotal += 4
-	nTotal += 4
-	{
-		m := m.Gids
-		nTotal += 4 + 4*len(m)
+	if d.Err() != nil {
+		return UnsignedintArray{}
 	}
-	return
+	return UnsignedintArray{b: d.ConsumedSince(b), n: n}
+}
+
+// Len returns the number of elements remaining in the array.
+func (a UnsignedintArray) Len() int {
+	return int(a.n)
+}
+
+// At returns the element at a given index.
+func (a UnsignedintArray) At(i int) (v uint32) {
+	dec := wire.NewDecoder(a.b[i*4:][:4:4])
+	d := &dec
+	v = d.Uint32()
+	return v
+}
+
+// Next removes the first element from the array and returns it.
+func (a *UnsignedintArray) Next() (v uint32, ok bool) {
+	if a.n == 0 {
+		return v, ok
+	}
+	dec := wire.NewDecoder(a.b)
+	d := &dec
+	v = d.Uint32()
+	a.b = d.Rest()
+	a.n--
+	return v, true
+}
+
+type UnsignedintArrayWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newUnsignedintArrayWriter(e *wire.Encoder) UnsignedintArrayWriter {
+	return UnsignedintArrayWriter{e: e, start: e.Zero(4)}
+}
+
+func (w UnsignedintArrayWriter) Add(values ...uint32) {
+	e := w.e
+	for _, v := range values {
+		e.Uint32(v)
+		e.Increment(w.start, 1)
+	}
+}
+
+// AddAll appends all elements remaining in an existing array.
+func (w UnsignedintArrayWriter) AddAll(a UnsignedintArray) {
+	e := w.e
+	copy(e.Reserve(len(a.b)), a.b)
+	e.Increment(w.start, a.n)
+}
+
+// Elements returns the elements that have been written so far, all of
+// which must be complete. The array is only valid until the next time
+// anything is written.
+func (w UnsignedintArrayWriter) Elements() UnsignedintArray {
+	dec := wire.NewDecoder(w.e.Bytes()[w.start:])
+	d := &dec
+	n := d.Uint32()
+	return UnsignedintArray{b: d.Rest(), n: n}
 }

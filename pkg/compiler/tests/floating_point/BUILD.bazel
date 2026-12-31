@@ -1,0 +1,32 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+load("//:xdr.bzl", "go_xdr_library")
+load("//tools:write_go_file.bzl", "write_go_file")
+
+go_xdr_library(
+    name = "floating_point_generated",
+    src = "floating_point.x",
+)
+
+write_go_file(
+    name = "write_floating_point",
+    src = ":floating_point_generated",
+    out = "floating_point.go",
+)
+
+go_library(
+    name = "floating_point",
+    srcs = ["floating_point.go"],
+    importpath = "github.com/buildbarn/go-xdr/pkg/compiler/tests/floating_point",
+    visibility = ["//visibility:public"],
+    deps = ["//pkg/wire"],
+)
+
+go_test(
+    name = "floating_point_test",
+    srcs = ["floating_point_test.go"],
+    deps = [
+        ":floating_point",
+        "//pkg/wire",
+        "@com_github_stretchr_testify//require",
+    ],
+)

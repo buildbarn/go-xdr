@@ -1,6 +1,7 @@
 package model
 
 import (
+	"io"
 	"math/big"
 )
 
@@ -10,45 +11,8 @@ type integerType struct {
 	fixedEncodedSizeBytes *big.Int
 }
 
-func (t *integerType) getEmittingValueVisitor(s sink, r Resolver) (valueVisitor, error) {
-	return newIntegerEmittingValueVisitor(s, r), nil
-}
-
-func (t *integerType) emitDeclaration(s sink, r Resolver, i identifier) error {
-	s.emitString(t.nativeType)
-	return nil
-}
-
-func (t *integerType) emitAllDeclarations(s sink, r Resolver, i identifier) error {
-	return emitDeclarationsStructural(s, r, i, t, true, true)
-}
-
-func (t *integerType) emitReadFrom(s sink, r Resolver, i identifier) error {
-	s.emitString("m, nField, err = ")
-	s.emitPackageNamePrefix(xdrRuntimePackage)
-	s.emitString("Read")
-	s.emitString(t.xdrType)
-	s.emitString("(r)\n")
-	emitReadWriteErrorHandling(s)
-	return nil
-}
-
-func (t *integerType) emitWriteTo(s sink, r Resolver, i identifier) error {
-	s.emitString("nField, err = ")
-	s.emitPackageNamePrefix(xdrRuntimePackage)
-	s.emitString("Write")
-	s.emitString(t.xdrType)
-	s.emitString("(w, m)\n")
-	emitReadWriteErrorHandling(s)
-	return nil
-}
-
-func (t *integerType) emitGetVariableEncodedSizeBytes(s sink, r Resolver, i identifier) error {
-	panic("Integers have a fixed size")
-}
-
-func (t *integerType) isLarge(r Resolver) (bool, error) {
-	return false, nil
+func (t *integerType) getEmittingValueVisitor(w io.StringWriter, r Resolver) (valueVisitor, error) {
+	return newIntegerEmittingValueVisitor(w, r), nil
 }
 
 func (t *integerType) getFixedEncodedSizeBytes(r Resolver) (*big.Int, error) {

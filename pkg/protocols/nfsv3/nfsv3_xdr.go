@@ -4,10 +4,8 @@ package nfsv3
 import (
 	"context"
 	"fmt"
-	"io"
-
 	"github.com/buildbarn/go-xdr/pkg/protocols/rpcv2"
-	"github.com/buildbarn/go-xdr/pkg/runtime"
+	"github.com/buildbarn/go-xdr/pkg/wire"
 )
 
 const NFS3_FHSIZE = 64
@@ -22,513 +20,226 @@ const NFS3_WRITEVERFSIZE = 8
 
 type Uint64 = uint64
 
-func ReadUint64(r io.Reader) (m uint64, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedHyper(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeUint64(d *wire.Decoder) (v uint64) {
+	v = d.Uint64()
+	return v
 }
 
-func WriteUint64(w io.Writer, m uint64) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedHyper(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func EncodeUint64(e *wire.Encoder, v uint64) {
+	e.Uint64(v)
 }
-
-const Uint64EncodedSizeBytes = 8
 
 // Type definition "int64".
 
 type Int64 = int64
 
-func ReadInt64(r io.Reader) (m, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadHyper(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeInt64(d *wire.Decoder) (v int64) {
+	v = d.Int64()
+	return v
 }
 
-func WriteInt64(w io.Writer, m int64) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteHyper(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func EncodeInt64(e *wire.Encoder, v int64) {
+	e.Int64(v)
 }
-
-const Int64EncodedSizeBytes = 8
 
 // Type definition "uint32".
 
 type Uint32 = uint32
 
-func ReadUint32(r io.Reader) (m uint32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeUint32(d *wire.Decoder) (v uint32) {
+	v = d.Uint32()
+	return v
 }
 
-func WriteUint32(w io.Writer, m uint32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func EncodeUint32(e *wire.Encoder, v uint32) {
+	e.Uint32(v)
 }
-
-const Uint32EncodedSizeBytes = 4
 
 // Type definition "int32".
 
 type Int32 = int32
 
-func ReadInt32(r io.Reader) (m int32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeInt32(d *wire.Decoder) (v int32) {
+	v = d.Int32()
+	return v
 }
 
-func WriteInt32(w io.Writer, m int32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func EncodeInt32(e *wire.Encoder, v int32) {
+	e.Int32(v)
 }
-
-const Int32EncodedSizeBytes = 4
 
 // Type definition "filename3".
 
-type Filename3 = string
+type Filename3 = []byte
 
-func ReadFilename3(r io.Reader) (m string, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadASCIIString(r, 4294967295)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeFilename3(d *wire.Decoder) (v []byte) {
+	v = d.ASCIIString(4294967295)
+	return v
 }
 
-func WriteFilename3(w io.Writer, m string) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteASCIIString(w, 4294967295, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
-}
-
-func GetFilename3EncodedSizeBytes(m string) (nTotal int) {
-	nTotal += (len(m) + 7) &^ 3
-	return
+func EncodeFilename3(e *wire.Encoder, v []byte) {
+	e.VariableLengthOpaque(v)
 }
 
 // Type definition "nfspath3".
 
-type Nfspath3 = string
+type Nfspath3 = []byte
 
-func ReadNfspath3(r io.Reader) (m string, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadASCIIString(r, 4294967295)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeNfspath3(d *wire.Decoder) (v []byte) {
+	v = d.ASCIIString(4294967295)
+	return v
 }
 
-func WriteNfspath3(w io.Writer, m string) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteASCIIString(w, 4294967295, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
-}
-
-func GetNfspath3EncodedSizeBytes(m string) (nTotal int) {
-	nTotal += (len(m) + 7) &^ 3
-	return
+func EncodeNfspath3(e *wire.Encoder, v []byte) {
+	e.VariableLengthOpaque(v)
 }
 
 // Type definition "fileid3".
 
 type Fileid3 = uint64
 
-func ReadFileid3(r io.Reader) (m uint64, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedHyper(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeFileid3(d *wire.Decoder) (v uint64) {
+	v = DecodeUint64(d)
+	return v
 }
 
-func WriteFileid3(w io.Writer, m uint64) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedHyper(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func EncodeFileid3(e *wire.Encoder, v uint64) {
+	EncodeUint64(e, v)
 }
-
-const Fileid3EncodedSizeBytes = 8
 
 // Type definition "cookie3".
 
 type Cookie3 = uint64
 
-func ReadCookie3(r io.Reader) (m uint64, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedHyper(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeCookie3(d *wire.Decoder) (v uint64) {
+	v = DecodeUint64(d)
+	return v
 }
 
-func WriteCookie3(w io.Writer, m uint64) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedHyper(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func EncodeCookie3(e *wire.Encoder, v uint64) {
+	EncodeUint64(e, v)
 }
-
-const Cookie3EncodedSizeBytes = 8
 
 // Type definition "cookieverf3".
 
 type Cookieverf3 = [8]byte
 
-func ReadCookieverf3(r io.Reader, m *[8]byte) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.ReadFixedLengthOpaque(r, m[:])
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeCookieverf3(d *wire.Decoder) (v [8]byte) {
+	d.FixedLengthOpaque(v[:])
+	return v
 }
 
-func WriteCookieverf3(w io.Writer, m *[8]byte) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteFixedLengthOpaque(w, m[:])
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func EncodeCookieverf3(e *wire.Encoder, v [8]byte) {
+	e.FixedLengthOpaque(v[:])
 }
-
-const Cookieverf3EncodedSizeBytes = 8
 
 // Type definition "createverf3".
 
 type Createverf3 = [8]byte
 
-func ReadCreateverf3(r io.Reader, m *[8]byte) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.ReadFixedLengthOpaque(r, m[:])
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeCreateverf3(d *wire.Decoder) (v [8]byte) {
+	d.FixedLengthOpaque(v[:])
+	return v
 }
 
-func WriteCreateverf3(w io.Writer, m *[8]byte) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteFixedLengthOpaque(w, m[:])
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func EncodeCreateverf3(e *wire.Encoder, v [8]byte) {
+	e.FixedLengthOpaque(v[:])
 }
-
-const Createverf3EncodedSizeBytes = 8
 
 // Type definition "writeverf3".
 
 type Writeverf3 = [8]byte
 
-func ReadWriteverf3(r io.Reader, m *[8]byte) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.ReadFixedLengthOpaque(r, m[:])
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeWriteverf3(d *wire.Decoder) (v [8]byte) {
+	d.FixedLengthOpaque(v[:])
+	return v
 }
 
-func WriteWriteverf3(w io.Writer, m *[8]byte) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteFixedLengthOpaque(w, m[:])
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func EncodeWriteverf3(e *wire.Encoder, v [8]byte) {
+	e.FixedLengthOpaque(v[:])
 }
-
-const Writeverf3EncodedSizeBytes = 8
 
 // Type definition "uid3".
 
 type Uid3 = uint32
 
-func ReadUid3(r io.Reader) (m uint32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeUid3(d *wire.Decoder) (v uint32) {
+	v = DecodeUint32(d)
+	return v
 }
 
-func WriteUid3(w io.Writer, m uint32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func EncodeUid3(e *wire.Encoder, v uint32) {
+	EncodeUint32(e, v)
 }
-
-const Uid3EncodedSizeBytes = 4
 
 // Type definition "gid3".
 
 type Gid3 = uint32
 
-func ReadGid3(r io.Reader) (m uint32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeGid3(d *wire.Decoder) (v uint32) {
+	v = DecodeUint32(d)
+	return v
 }
 
-func WriteGid3(w io.Writer, m uint32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func EncodeGid3(e *wire.Encoder, v uint32) {
+	EncodeUint32(e, v)
 }
-
-const Gid3EncodedSizeBytes = 4
 
 // Type definition "size3".
 
 type Size3 = uint64
 
-func ReadSize3(r io.Reader) (m uint64, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedHyper(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeSize3(d *wire.Decoder) (v uint64) {
+	v = DecodeUint64(d)
+	return v
 }
 
-func WriteSize3(w io.Writer, m uint64) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedHyper(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func EncodeSize3(e *wire.Encoder, v uint64) {
+	EncodeUint64(e, v)
 }
-
-const Size3EncodedSizeBytes = 8
 
 // Type definition "offset3".
 
 type Offset3 = uint64
 
-func ReadOffset3(r io.Reader) (m uint64, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedHyper(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeOffset3(d *wire.Decoder) (v uint64) {
+	v = DecodeUint64(d)
+	return v
 }
 
-func WriteOffset3(w io.Writer, m uint64) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedHyper(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func EncodeOffset3(e *wire.Encoder, v uint64) {
+	EncodeUint64(e, v)
 }
-
-const Offset3EncodedSizeBytes = 8
 
 // Type definition "mode3".
 
 type Mode3 = uint32
 
-func ReadMode3(r io.Reader) (m uint32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeMode3(d *wire.Decoder) (v uint32) {
+	v = DecodeUint32(d)
+	return v
 }
 
-func WriteMode3(w io.Writer, m uint32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func EncodeMode3(e *wire.Encoder, v uint32) {
+	EncodeUint32(e, v)
 }
-
-const Mode3EncodedSizeBytes = 4
 
 // Type definition "count3".
 
 type Count3 = uint32
 
-func ReadCount3(r io.Reader) (m uint32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func DecodeCount3(d *wire.Decoder) (v uint32) {
+	v = DecodeUint32(d)
+	return v
 }
 
-func WriteCount3(w io.Writer, m uint32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func EncodeCount3(e *wire.Encoder, v uint32) {
+	EncodeUint32(e, v)
 }
-
-const Count3EncodedSizeBytes = 4
 
 // Type definition "nfsstat3".
 
 type Nfsstat3 int32
-
-func (mParent *Nfsstat3) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	var m Nfsstat3
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	*mParent = m
-done:
-	return
-}
-
-func (m Nfsstat3) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
-}
-
-const Nfsstat3EncodedSizeBytes = 4
 
 const NFS3ERR_ACCES Nfsstat3 = 13
 
@@ -620,35 +331,17 @@ var Nfsstat3_name = map[Nfsstat3]string{
 	0:     "NFS3_OK",
 }
 
+func DecodeNfsstat3(d *wire.Decoder) Nfsstat3 {
+	return Nfsstat3(d.Int32())
+}
+
+func EncodeNfsstat3(e *wire.Encoder, v Nfsstat3) {
+	e.Int32(int32(v))
+}
+
 // Type definition "ftype3".
 
 type Ftype3 int32
-
-func (mParent *Ftype3) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	var m Ftype3
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	*mParent = m
-done:
-	return
-}
-
-func (m Ftype3) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
-}
-
-const Ftype3EncodedSizeBytes = 4
 
 const NF3BLK Ftype3 = 3
 
@@ -674,166 +367,110 @@ var Ftype3_name = map[Ftype3]string{
 	6: "NF3SOCK",
 }
 
-// Type definition "specdata3".
+func DecodeFtype3(d *wire.Decoder) Ftype3 {
+	return Ftype3(d.Int32())
+}
 
+func EncodeFtype3(e *wire.Encoder, v Ftype3) {
+	e.Int32(int32(v))
+}
+
+// Type definition "specdata3".
 type Specdata3 struct {
 	Specdata1 uint32
 	Specdata2 uint32
 }
 
-func (m *Specdata3) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Specdata1
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Specdata2
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeSpecdata3(d *wire.Decoder) (v Specdata3) {
+	v.Specdata1 = DecodeUint32(d)
+	v.Specdata2 = DecodeUint32(d)
+	return v
 }
 
-func (m *Specdata3) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Specdata1
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Specdata2
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeSpecdata3(e *wire.Encoder, v Specdata3) {
+	EncodeUint32(e, v.Specdata1)
+	EncodeUint32(e, v.Specdata2)
 }
-
-const Specdata3EncodedSizeBytes = 8
 
 // Type definition "nfs_fh3".
-
 type NfsFh3 struct {
 	Data []byte
 }
 
-func (m *NfsFh3) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Data
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 64)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeNfsFh3(d *wire.Decoder) (v NfsFh3) {
+	v.Data = d.VariableLengthOpaque(64)
+	return v
 }
 
-func (m *NfsFh3) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Data
-		nField, err = runtime.WriteVariableLengthOpaque(w, 64, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeNfsFh3(e *wire.Encoder, v NfsFh3) {
+	e.VariableLengthOpaque(v.Data)
 }
 
-func (m *NfsFh3) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Data
-		nTotal += (len(m) + 7) &^ 3
-	}
-	return
+type NfsFh3Writer struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewNfsFh3Writer(e *wire.Encoder) NfsFh3Writer {
+	return NfsFh3Writer{e: e, start: e.Zero(0)}
+}
+
+func (w NfsFh3Writer) Data(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	e.VariableLengthOpaque(v)
+}
+
+// DataBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitData(). Its initial contents
+// are unspecified.
+func (w NfsFh3Writer) DataBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitData sets the actual size of the data written into the buffer.
+func (w NfsFh3Writer) CommitData(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start, sizeBytes)
+}
+
+// BeginData returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndData().
+func (w NfsFh3Writer) BeginData() *wire.Encoder {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w NfsFh3Writer) EndData() {
+	w.e.CommitVariableLengthOpaque(w.start, w.e.Len()-(w.start+4))
+}
+
+// WriteValue writes all fields at once.
+func (w NfsFh3Writer) WriteValue(v NfsFh3) {
+	w.e.Truncate(w.start)
+	EncodeNfsFh3(w.e, v)
 }
 
 // Type definition "nfstime3".
-
 type Nfstime3 struct {
 	Seconds  uint32
 	Nseconds uint32
 }
 
-func (m *Nfstime3) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Seconds
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Nseconds
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeNfstime3(d *wire.Decoder) (v Nfstime3) {
+	v.Seconds = DecodeUint32(d)
+	v.Nseconds = DecodeUint32(d)
+	return v
 }
 
-func (m *Nfstime3) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Seconds
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Nseconds
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeNfstime3(e *wire.Encoder, v Nfstime3) {
+	EncodeUint32(e, v.Seconds)
+	EncodeUint32(e, v.Nseconds)
 }
-
-const Nfstime3EncodedSizeBytes = 8
 
 // Type definition "fattr3".
-
 type Fattr3 struct {
 	Type   Ftype3
 	Mode   uint32
@@ -850,837 +487,338 @@ type Fattr3 struct {
 	Ctime  Nfstime3
 }
 
-func (m *Fattr3) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Type
-		var m Ftype3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Mode
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Nlink
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Uid
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Gid
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Size
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Used
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.Rdev
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		mSave := &m.Fsid
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Fileid
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.Atime
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Mtime
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Ctime
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeFattr3(d *wire.Decoder) (v Fattr3) {
+	v.Type = DecodeFtype3(d)
+	v.Mode = DecodeMode3(d)
+	v.Nlink = DecodeUint32(d)
+	v.Uid = DecodeUid3(d)
+	v.Gid = DecodeGid3(d)
+	v.Size = DecodeSize3(d)
+	v.Used = DecodeSize3(d)
+	v.Rdev = DecodeSpecdata3(d)
+	v.Fsid = DecodeUint64(d)
+	v.Fileid = DecodeFileid3(d)
+	v.Atime = DecodeNfstime3(d)
+	v.Mtime = DecodeNfstime3(d)
+	v.Ctime = DecodeNfstime3(d)
+	return v
 }
 
-func (m *Fattr3) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Type
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Mode
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Nlink
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Uid
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Gid
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Size
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Used
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Rdev
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Fsid
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Fileid
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Atime
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Mtime
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Ctime
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeFattr3(e *wire.Encoder, v Fattr3) {
+	EncodeFtype3(e, v.Type)
+	EncodeMode3(e, v.Mode)
+	EncodeUint32(e, v.Nlink)
+	EncodeUid3(e, v.Uid)
+	EncodeGid3(e, v.Gid)
+	EncodeSize3(e, v.Size)
+	EncodeSize3(e, v.Used)
+	EncodeSpecdata3(e, v.Rdev)
+	EncodeUint64(e, v.Fsid)
+	EncodeFileid3(e, v.Fileid)
+	EncodeNfstime3(e, v.Atime)
+	EncodeNfstime3(e, v.Mtime)
+	EncodeNfstime3(e, v.Ctime)
 }
-
-const Fattr3EncodedSizeBytes = 84
 
 // Type definition "post_op_attr".
 
-type PostOpAttr interface {
-	isPostOpAttr()
-	GetAttributesFollow() bool
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type PostOpAttr struct {
+	discriminant bool
+	arm          []byte
 }
 
-func ReadPostOpAttr(r io.Reader) (m PostOpAttr, nTotal int64, err error) {
-	var nField int64
-	var discriminant bool
-	{
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodePostOpAttr(d *wire.Decoder) (v PostOpAttr) {
+	v.discriminant = d.Bool()
+	b := d.Rest()
+	switch v.discriminant {
 	case true:
-		var mArm PostOpAttr_TRUE
-		{
-			m := &mArm
-			{
-				m := &m.Attributes
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Fattr3
+		v = DecodeFattr3(d)
+		_ = v
 	case false:
-		var mArm PostOpAttr_FALSE
-		{
-			m := &mArm
-			_ = m
-		}
-		m = &mArm
-	default:
-		err = fmt.Errorf("discriminant post_op_attr.attributes_follow has unknown value %d", discriminant)
-		goto done
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readPostOpAttrAttributesFollow(r io.Reader) (m bool, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadBool(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v PostOpAttr) GetAttributesFollow() bool {
+	return v.discriminant
+}
+
+func (v PostOpAttr) AsTRUE() (a Fattr3, ok bool) {
+	if v.discriminant != true {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeFattr3(d)
+	return a, true
 }
 
-func writePostOpAttrAttributesFollow(w io.Writer, m bool) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteBool(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
+// PostOpAttrVisitor can be used to process all possible values of PostOpAttr.
+type PostOpAttrVisitor interface {
+	TRUE(Fattr3)
+	FALSE()
+}
+
+// Visit calls the method of the visitor that corresponds to the value.
+func (v PostOpAttr) Visit(visitor PostOpAttrVisitor) {
+	switch v.discriminant {
+	case true:
+		a, _ := v.AsTRUE()
+		visitor.TRUE(a)
+	case false:
+		visitor.FALSE()
 	}
-done:
-	return
 }
 
-const postOpAttrAttributesFollowEncodedSizeBytes = 4
-
-type PostOpAttr_TRUE struct {
-	Attributes Fattr3
+// PostOpAttrWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type PostOpAttrWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *PostOpAttr_TRUE) isPostOpAttr() {}
-
-func (m *PostOpAttr_TRUE) GetAttributesFollow() bool {
-	return true
+func NewPostOpAttrWriter(e *wire.Encoder) PostOpAttrWriter {
+	return PostOpAttrWriter{e: e, start: e.Len()}
 }
 
-func (m *PostOpAttr_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m bool = true
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Attributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func (w PostOpAttrWriter) TRUE(v Fattr3) {
+	e := w.e
+	e.Truncate(w.start)
+	e.Bool(true)
+	EncodeFattr3(e, v)
 }
 
-func (m *PostOpAttr_TRUE) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 84
-	return
-}
-
-type PostOpAttr_FALSE struct{}
-
-func (m *PostOpAttr_FALSE) isPostOpAttr() {}
-
-func (m *PostOpAttr_FALSE) GetAttributesFollow() bool {
-	return false
-}
-
-func (m *PostOpAttr_FALSE) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m bool = false
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *PostOpAttr_FALSE) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	return
+func (w PostOpAttrWriter) FALSE() {
+	e := w.e
+	e.Truncate(w.start)
+	e.Bool(false)
 }
 
 // Type definition "wcc_attr".
-
 type WccAttr struct {
 	Size  uint64
 	Mtime Nfstime3
 	Ctime Nfstime3
 }
 
-func (m *WccAttr) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Size
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.Mtime
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Ctime
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeWccAttr(d *wire.Decoder) (v WccAttr) {
+	v.Size = DecodeSize3(d)
+	v.Mtime = DecodeNfstime3(d)
+	v.Ctime = DecodeNfstime3(d)
+	return v
 }
 
-func (m *WccAttr) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Size
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Mtime
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Ctime
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeWccAttr(e *wire.Encoder, v WccAttr) {
+	EncodeSize3(e, v.Size)
+	EncodeNfstime3(e, v.Mtime)
+	EncodeNfstime3(e, v.Ctime)
 }
-
-const WccAttrEncodedSizeBytes = 24
 
 // Type definition "pre_op_attr".
 
-type PreOpAttr interface {
-	isPreOpAttr()
-	GetAttributesFollow() bool
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type PreOpAttr struct {
+	discriminant bool
+	arm          []byte
 }
 
-func ReadPreOpAttr(r io.Reader) (m PreOpAttr, nTotal int64, err error) {
-	var nField int64
-	var discriminant bool
-	{
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodePreOpAttr(d *wire.Decoder) (v PreOpAttr) {
+	v.discriminant = d.Bool()
+	b := d.Rest()
+	switch v.discriminant {
 	case true:
-		var mArm PreOpAttr_TRUE
-		{
-			m := &mArm
-			{
-				m := &m.Attributes
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v WccAttr
+		v = DecodeWccAttr(d)
+		_ = v
 	case false:
-		var mArm PreOpAttr_FALSE
-		{
-			m := &mArm
-			_ = m
-		}
-		m = &mArm
-	default:
-		err = fmt.Errorf("discriminant pre_op_attr.attributes_follow has unknown value %d", discriminant)
-		goto done
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readPreOpAttrAttributesFollow(r io.Reader) (m bool, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadBool(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v PreOpAttr) GetAttributesFollow() bool {
+	return v.discriminant
+}
+
+func (v PreOpAttr) AsTRUE() (a WccAttr, ok bool) {
+	if v.discriminant != true {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeWccAttr(d)
+	return a, true
 }
 
-func writePreOpAttrAttributesFollow(w io.Writer, m bool) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteBool(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
+// PreOpAttrVisitor can be used to process all possible values of PreOpAttr.
+type PreOpAttrVisitor interface {
+	TRUE(WccAttr)
+	FALSE()
+}
+
+// Visit calls the method of the visitor that corresponds to the value.
+func (v PreOpAttr) Visit(visitor PreOpAttrVisitor) {
+	switch v.discriminant {
+	case true:
+		a, _ := v.AsTRUE()
+		visitor.TRUE(a)
+	case false:
+		visitor.FALSE()
 	}
-done:
-	return
 }
 
-const preOpAttrAttributesFollowEncodedSizeBytes = 4
-
-type PreOpAttr_TRUE struct {
-	Attributes WccAttr
+// PreOpAttrWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type PreOpAttrWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *PreOpAttr_TRUE) isPreOpAttr() {}
-
-func (m *PreOpAttr_TRUE) GetAttributesFollow() bool {
-	return true
+func NewPreOpAttrWriter(e *wire.Encoder) PreOpAttrWriter {
+	return PreOpAttrWriter{e: e, start: e.Len()}
 }
 
-func (m *PreOpAttr_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m bool = true
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Attributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func (w PreOpAttrWriter) TRUE(v WccAttr) {
+	e := w.e
+	e.Truncate(w.start)
+	e.Bool(true)
+	EncodeWccAttr(e, v)
 }
 
-func (m *PreOpAttr_TRUE) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 24
-	return
-}
-
-type PreOpAttr_FALSE struct{}
-
-func (m *PreOpAttr_FALSE) isPreOpAttr() {}
-
-func (m *PreOpAttr_FALSE) GetAttributesFollow() bool {
-	return false
-}
-
-func (m *PreOpAttr_FALSE) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m bool = false
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *PreOpAttr_FALSE) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	return
+func (w PreOpAttrWriter) FALSE() {
+	e := w.e
+	e.Truncate(w.start)
+	e.Bool(false)
 }
 
 // Type definition "wcc_data".
-
 type WccData struct {
 	Before PreOpAttr
 	After  PostOpAttr
 }
 
-func (m *WccData) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Before
-		var m PreOpAttr
-		m, nField, err = ReadPreOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.After
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeWccData(d *wire.Decoder) (v WccData) {
+	v.Before = DecodePreOpAttr(d)
+	v.After = DecodePostOpAttr(d)
+	return v
 }
 
-func (m *WccData) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Before
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.After
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type WccDataWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *WccData) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Before
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := m.After
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewWccDataWriter(e *wire.Encoder) WccDataWriter {
+	return WccDataWriter{e: e, start: e.Zero(0)}
+}
+
+func (w WccDataWriter) Before() PreOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPreOpAttrWriter(e)
+}
+
+// AfterBefore returns a writer for the fields following Before. It must
+// be called exactly once, after Before has been written.
+func (w WccDataWriter) AfterBefore() WccDataAfterBeforeWriter {
+	return newWccDataAfterBeforeWriter(w.e)
+}
+
+type WccDataAfterBeforeWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newWccDataAfterBeforeWriter(e *wire.Encoder) WccDataAfterBeforeWriter {
+	return WccDataAfterBeforeWriter{e: e, start: e.Zero(0)}
+}
+
+func (w WccDataAfterBeforeWriter) After() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
 }
 
 // Type definition "post_op_fh3".
 
-type PostOpFh3 interface {
-	isPostOpFh3()
-	GetHandleFollows() bool
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type PostOpFh3 struct {
+	discriminant bool
+	arm          []byte
 }
 
-func ReadPostOpFh3(r io.Reader) (m PostOpFh3, nTotal int64, err error) {
-	var nField int64
-	var discriminant bool
-	{
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodePostOpFh3(d *wire.Decoder) (v PostOpFh3) {
+	v.discriminant = d.Bool()
+	b := d.Rest()
+	switch v.discriminant {
 	case true:
-		var mArm PostOpFh3_TRUE
-		{
-			m := &mArm
-			{
-				m := &m.Handle
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v NfsFh3
+		v = DecodeNfsFh3(d)
+		_ = v
 	case false:
-		var mArm PostOpFh3_FALSE
-		{
-			m := &mArm
-			_ = m
-		}
-		m = &mArm
-	default:
-		err = fmt.Errorf("discriminant post_op_fh3.handle_follows has unknown value %d", discriminant)
-		goto done
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readPostOpFh3HandleFollows(r io.Reader) (m bool, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadBool(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v PostOpFh3) GetHandleFollows() bool {
+	return v.discriminant
+}
+
+func (v PostOpFh3) AsTRUE() (a NfsFh3, ok bool) {
+	if v.discriminant != true {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeNfsFh3(d)
+	return a, true
 }
 
-func writePostOpFh3HandleFollows(w io.Writer, m bool) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteBool(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
+// PostOpFh3Visitor can be used to process all possible values of PostOpFh3.
+type PostOpFh3Visitor interface {
+	TRUE(NfsFh3)
+	FALSE()
+}
+
+// Visit calls the method of the visitor that corresponds to the value.
+func (v PostOpFh3) Visit(visitor PostOpFh3Visitor) {
+	switch v.discriminant {
+	case true:
+		a, _ := v.AsTRUE()
+		visitor.TRUE(a)
+	case false:
+		visitor.FALSE()
 	}
-done:
-	return
 }
 
-const postOpFh3HandleFollowsEncodedSizeBytes = 4
-
-type PostOpFh3_TRUE struct {
-	Handle NfsFh3
+// PostOpFh3Writer writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type PostOpFh3Writer struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *PostOpFh3_TRUE) isPostOpFh3() {}
-
-func (m *PostOpFh3_TRUE) GetHandleFollows() bool {
-	return true
+func NewPostOpFh3Writer(e *wire.Encoder) PostOpFh3Writer {
+	return PostOpFh3Writer{e: e, start: e.Len()}
 }
 
-func (m *PostOpFh3_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m bool = true
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Handle
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func (w PostOpFh3Writer) TRUE() NfsFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	e.Bool(true)
+	return NewNfsFh3Writer(e)
 }
 
-func (m *PostOpFh3_TRUE) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Handle
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
-}
-
-type PostOpFh3_FALSE struct{}
-
-func (m *PostOpFh3_FALSE) isPostOpFh3() {}
-
-func (m *PostOpFh3_FALSE) GetHandleFollows() bool {
-	return false
-}
-
-func (m *PostOpFh3_FALSE) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m bool = false
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *PostOpFh3_FALSE) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	return
+func (w PostOpFh3Writer) FALSE() {
+	e := w.e
+	e.Truncate(w.start)
+	e.Bool(false)
 }
 
 // Type definition "time_how".
 
 type TimeHow int32
-
-func (mParent *TimeHow) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	var m TimeHow
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	*mParent = m
-done:
-	return
-}
-
-func (m TimeHow) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
-}
-
-const TimeHowEncodedSizeBytes = 4
 
 const DONT_CHANGE TimeHow = 0
 
@@ -1694,856 +832,477 @@ var TimeHow_name = map[TimeHow]string{
 	1: "SET_TO_SERVER_TIME",
 }
 
+func DecodeTimeHow(d *wire.Decoder) TimeHow {
+	return TimeHow(d.Int32())
+}
+
+func EncodeTimeHow(e *wire.Encoder, v TimeHow) {
+	e.Int32(int32(v))
+}
+
 // Type definition "set_mode3".
 
-type SetMode3 interface {
-	isSetMode3()
-	GetSetIt() bool
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type SetMode3 struct {
+	discriminant bool
+	arm          []byte
 }
 
-func ReadSetMode3(r io.Reader) (m SetMode3, nTotal int64, err error) {
-	var nField int64
-	var discriminant bool
-	{
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeSetMode3(d *wire.Decoder) (v SetMode3) {
+	v.discriminant = d.Bool()
+	b := d.Rest()
+	switch v.discriminant {
 	case true:
-		var mArm SetMode3_TRUE
-		{
-			m := &mArm
-			{
-				mSave := &m.Mode
-				var m uint32
-				m, nField, err = runtime.ReadUnsignedInt(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-				*mSave = m
-			}
-		}
-		m = &mArm
+		var v uint32
+		v = DecodeMode3(d)
+		_ = v
+	}
+	v.arm = d.ConsumedSince(b)
+	return v
+}
+
+func (v SetMode3) GetSetIt() bool {
+	return v.discriminant
+}
+
+func (v SetMode3) AsTRUE() (a uint32, ok bool) {
+	if v.discriminant != true {
+		return a, ok
+	}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeMode3(d)
+	return a, true
+}
+
+// SetMode3Visitor can be used to process all possible values of SetMode3.
+type SetMode3Visitor interface {
+	TRUE(uint32)
+	Default(bool)
+}
+
+// Visit calls the method of the visitor that corresponds to the value.
+func (v SetMode3) Visit(visitor SetMode3Visitor) {
+	switch v.discriminant {
+	case true:
+		a, _ := v.AsTRUE()
+		visitor.TRUE(a)
 	default:
-		var mArm SetMode3_default
-		{
-			m := &mArm
-			m.SetIt = discriminant
-			_ = m
-		}
-		m = &mArm
+		visitor.Default(v.discriminant)
 	}
-done:
-	return
 }
 
-func readSetMode3SetIt(r io.Reader) (m bool, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadBool(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+// SetMode3Writer writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type SetMode3Writer struct {
+	e     *wire.Encoder
+	start int
 }
 
-func writeSetMode3SetIt(w io.Writer, m bool) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteBool(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func NewSetMode3Writer(e *wire.Encoder) SetMode3Writer {
+	return SetMode3Writer{e: e, start: e.Len()}
 }
 
-const setMode3SetItEncodedSizeBytes = 4
-
-type SetMode3_TRUE struct {
-	Mode uint32
+func (w SetMode3Writer) TRUE(v uint32) {
+	e := w.e
+	e.Truncate(w.start)
+	e.Bool(true)
+	EncodeMode3(e, v)
 }
 
-func (m *SetMode3_TRUE) isSetMode3() {}
-
-func (m *SetMode3_TRUE) GetSetIt() bool {
-	return true
-}
-
-func (m *SetMode3_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m bool = true
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Mode
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *SetMode3_TRUE) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 4
-	return
-}
-
-type SetMode3_default struct {
-	SetIt bool
-}
-
-func (m *SetMode3_default) isSetMode3() {}
-
-func (m *SetMode3_default) GetSetIt() bool {
-	return m.SetIt
-}
-
-func (m *SetMode3_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.SetIt
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *SetMode3_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w SetMode3Writer) Default(discriminant bool) {
+	e := w.e
+	e.Truncate(w.start)
+	e.Bool(discriminant)
 }
 
 // Type definition "set_uid3".
 
-type SetUid3 interface {
-	isSetUid3()
-	GetSetIt() bool
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type SetUid3 struct {
+	discriminant bool
+	arm          []byte
 }
 
-func ReadSetUid3(r io.Reader) (m SetUid3, nTotal int64, err error) {
-	var nField int64
-	var discriminant bool
-	{
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeSetUid3(d *wire.Decoder) (v SetUid3) {
+	v.discriminant = d.Bool()
+	b := d.Rest()
+	switch v.discriminant {
 	case true:
-		var mArm SetUid3_TRUE
-		{
-			m := &mArm
-			{
-				mSave := &m.Uid
-				var m uint32
-				m, nField, err = runtime.ReadUnsignedInt(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-				*mSave = m
-			}
-		}
-		m = &mArm
+		var v uint32
+		v = DecodeUid3(d)
+		_ = v
+	}
+	v.arm = d.ConsumedSince(b)
+	return v
+}
+
+func (v SetUid3) GetSetIt() bool {
+	return v.discriminant
+}
+
+func (v SetUid3) AsTRUE() (a uint32, ok bool) {
+	if v.discriminant != true {
+		return a, ok
+	}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeUid3(d)
+	return a, true
+}
+
+// SetUid3Visitor can be used to process all possible values of SetUid3.
+type SetUid3Visitor interface {
+	TRUE(uint32)
+	Default(bool)
+}
+
+// Visit calls the method of the visitor that corresponds to the value.
+func (v SetUid3) Visit(visitor SetUid3Visitor) {
+	switch v.discriminant {
+	case true:
+		a, _ := v.AsTRUE()
+		visitor.TRUE(a)
 	default:
-		var mArm SetUid3_default
-		{
-			m := &mArm
-			m.SetIt = discriminant
-			_ = m
-		}
-		m = &mArm
+		visitor.Default(v.discriminant)
 	}
-done:
-	return
 }
 
-func readSetUid3SetIt(r io.Reader) (m bool, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadBool(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+// SetUid3Writer writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type SetUid3Writer struct {
+	e     *wire.Encoder
+	start int
 }
 
-func writeSetUid3SetIt(w io.Writer, m bool) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteBool(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func NewSetUid3Writer(e *wire.Encoder) SetUid3Writer {
+	return SetUid3Writer{e: e, start: e.Len()}
 }
 
-const setUid3SetItEncodedSizeBytes = 4
-
-type SetUid3_TRUE struct {
-	Uid uint32
+func (w SetUid3Writer) TRUE(v uint32) {
+	e := w.e
+	e.Truncate(w.start)
+	e.Bool(true)
+	EncodeUid3(e, v)
 }
 
-func (m *SetUid3_TRUE) isSetUid3() {}
-
-func (m *SetUid3_TRUE) GetSetIt() bool {
-	return true
-}
-
-func (m *SetUid3_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m bool = true
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Uid
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *SetUid3_TRUE) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 4
-	return
-}
-
-type SetUid3_default struct {
-	SetIt bool
-}
-
-func (m *SetUid3_default) isSetUid3() {}
-
-func (m *SetUid3_default) GetSetIt() bool {
-	return m.SetIt
-}
-
-func (m *SetUid3_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.SetIt
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *SetUid3_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w SetUid3Writer) Default(discriminant bool) {
+	e := w.e
+	e.Truncate(w.start)
+	e.Bool(discriminant)
 }
 
 // Type definition "set_gid3".
 
-type SetGid3 interface {
-	isSetGid3()
-	GetSetIt() bool
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type SetGid3 struct {
+	discriminant bool
+	arm          []byte
 }
 
-func ReadSetGid3(r io.Reader) (m SetGid3, nTotal int64, err error) {
-	var nField int64
-	var discriminant bool
-	{
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeSetGid3(d *wire.Decoder) (v SetGid3) {
+	v.discriminant = d.Bool()
+	b := d.Rest()
+	switch v.discriminant {
 	case true:
-		var mArm SetGid3_TRUE
-		{
-			m := &mArm
-			{
-				mSave := &m.Gid
-				var m uint32
-				m, nField, err = runtime.ReadUnsignedInt(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-				*mSave = m
-			}
-		}
-		m = &mArm
+		var v uint32
+		v = DecodeGid3(d)
+		_ = v
+	}
+	v.arm = d.ConsumedSince(b)
+	return v
+}
+
+func (v SetGid3) GetSetIt() bool {
+	return v.discriminant
+}
+
+func (v SetGid3) AsTRUE() (a uint32, ok bool) {
+	if v.discriminant != true {
+		return a, ok
+	}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeGid3(d)
+	return a, true
+}
+
+// SetGid3Visitor can be used to process all possible values of SetGid3.
+type SetGid3Visitor interface {
+	TRUE(uint32)
+	Default(bool)
+}
+
+// Visit calls the method of the visitor that corresponds to the value.
+func (v SetGid3) Visit(visitor SetGid3Visitor) {
+	switch v.discriminant {
+	case true:
+		a, _ := v.AsTRUE()
+		visitor.TRUE(a)
 	default:
-		var mArm SetGid3_default
-		{
-			m := &mArm
-			m.SetIt = discriminant
-			_ = m
-		}
-		m = &mArm
+		visitor.Default(v.discriminant)
 	}
-done:
-	return
 }
 
-func readSetGid3SetIt(r io.Reader) (m bool, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadBool(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+// SetGid3Writer writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type SetGid3Writer struct {
+	e     *wire.Encoder
+	start int
 }
 
-func writeSetGid3SetIt(w io.Writer, m bool) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteBool(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func NewSetGid3Writer(e *wire.Encoder) SetGid3Writer {
+	return SetGid3Writer{e: e, start: e.Len()}
 }
 
-const setGid3SetItEncodedSizeBytes = 4
-
-type SetGid3_TRUE struct {
-	Gid uint32
+func (w SetGid3Writer) TRUE(v uint32) {
+	e := w.e
+	e.Truncate(w.start)
+	e.Bool(true)
+	EncodeGid3(e, v)
 }
 
-func (m *SetGid3_TRUE) isSetGid3() {}
-
-func (m *SetGid3_TRUE) GetSetIt() bool {
-	return true
-}
-
-func (m *SetGid3_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m bool = true
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Gid
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *SetGid3_TRUE) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 4
-	return
-}
-
-type SetGid3_default struct {
-	SetIt bool
-}
-
-func (m *SetGid3_default) isSetGid3() {}
-
-func (m *SetGid3_default) GetSetIt() bool {
-	return m.SetIt
-}
-
-func (m *SetGid3_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.SetIt
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *SetGid3_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w SetGid3Writer) Default(discriminant bool) {
+	e := w.e
+	e.Truncate(w.start)
+	e.Bool(discriminant)
 }
 
 // Type definition "set_size3".
 
-type SetSize3 interface {
-	isSetSize3()
-	GetSetIt() bool
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type SetSize3 struct {
+	discriminant bool
+	arm          []byte
 }
 
-func ReadSetSize3(r io.Reader) (m SetSize3, nTotal int64, err error) {
-	var nField int64
-	var discriminant bool
-	{
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeSetSize3(d *wire.Decoder) (v SetSize3) {
+	v.discriminant = d.Bool()
+	b := d.Rest()
+	switch v.discriminant {
 	case true:
-		var mArm SetSize3_TRUE
-		{
-			m := &mArm
-			{
-				mSave := &m.Size
-				var m uint64
-				m, nField, err = runtime.ReadUnsignedHyper(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-				*mSave = m
-			}
-		}
-		m = &mArm
+		var v uint64
+		v = DecodeSize3(d)
+		_ = v
+	}
+	v.arm = d.ConsumedSince(b)
+	return v
+}
+
+func (v SetSize3) GetSetIt() bool {
+	return v.discriminant
+}
+
+func (v SetSize3) AsTRUE() (a uint64, ok bool) {
+	if v.discriminant != true {
+		return a, ok
+	}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeSize3(d)
+	return a, true
+}
+
+// SetSize3Visitor can be used to process all possible values of SetSize3.
+type SetSize3Visitor interface {
+	TRUE(uint64)
+	Default(bool)
+}
+
+// Visit calls the method of the visitor that corresponds to the value.
+func (v SetSize3) Visit(visitor SetSize3Visitor) {
+	switch v.discriminant {
+	case true:
+		a, _ := v.AsTRUE()
+		visitor.TRUE(a)
 	default:
-		var mArm SetSize3_default
-		{
-			m := &mArm
-			m.SetIt = discriminant
-			_ = m
-		}
-		m = &mArm
+		visitor.Default(v.discriminant)
 	}
-done:
-	return
 }
 
-func readSetSize3SetIt(r io.Reader) (m bool, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadBool(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+// SetSize3Writer writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type SetSize3Writer struct {
+	e     *wire.Encoder
+	start int
 }
 
-func writeSetSize3SetIt(w io.Writer, m bool) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteBool(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func NewSetSize3Writer(e *wire.Encoder) SetSize3Writer {
+	return SetSize3Writer{e: e, start: e.Len()}
 }
 
-const setSize3SetItEncodedSizeBytes = 4
-
-type SetSize3_TRUE struct {
-	Size uint64
+func (w SetSize3Writer) TRUE(v uint64) {
+	e := w.e
+	e.Truncate(w.start)
+	e.Bool(true)
+	EncodeSize3(e, v)
 }
 
-func (m *SetSize3_TRUE) isSetSize3() {}
-
-func (m *SetSize3_TRUE) GetSetIt() bool {
-	return true
-}
-
-func (m *SetSize3_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m bool = true
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Size
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *SetSize3_TRUE) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 8
-	return
-}
-
-type SetSize3_default struct {
-	SetIt bool
-}
-
-func (m *SetSize3_default) isSetSize3() {}
-
-func (m *SetSize3_default) GetSetIt() bool {
-	return m.SetIt
-}
-
-func (m *SetSize3_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.SetIt
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *SetSize3_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w SetSize3Writer) Default(discriminant bool) {
+	e := w.e
+	e.Truncate(w.start)
+	e.Bool(discriminant)
 }
 
 // Type definition "set_atime".
 
-type SetAtime interface {
-	isSetAtime()
-	GetSetIt() TimeHow
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type SetAtime struct {
+	discriminant TimeHow
+	arm          []byte
 }
 
-func ReadSetAtime(r io.Reader) (m SetAtime, nTotal int64, err error) {
-	var nField int64
-	var discriminant TimeHow
-	{
-		var m TimeHow
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeSetAtime(d *wire.Decoder) (v SetAtime) {
+	v.discriminant = DecodeTimeHow(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 2:
-		var mArm SetAtime_SET_TO_CLIENT_TIME
-		{
-			m := &mArm
-			{
-				m := &m.Atime
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Nfstime3
+		v = DecodeNfstime3(d)
+		_ = v
+	}
+	v.arm = d.ConsumedSince(b)
+	return v
+}
+
+func (v SetAtime) GetSetIt() TimeHow {
+	return v.discriminant
+}
+
+func (v SetAtime) AsSET_TO_CLIENT_TIME() (a Nfstime3, ok bool) {
+	if v.discriminant != 2 {
+		return a, ok
+	}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeNfstime3(d)
+	return a, true
+}
+
+// SetAtimeVisitor can be used to process all possible values of SetAtime.
+type SetAtimeVisitor interface {
+	SET_TO_CLIENT_TIME(Nfstime3)
+	Default(TimeHow)
+}
+
+// Visit calls the method of the visitor that corresponds to the value.
+func (v SetAtime) Visit(visitor SetAtimeVisitor) {
+	switch v.discriminant {
+	case 2:
+		a, _ := v.AsSET_TO_CLIENT_TIME()
+		visitor.SET_TO_CLIENT_TIME(a)
 	default:
-		var mArm SetAtime_default
-		{
-			m := &mArm
-			m.SetIt = discriminant
-			_ = m
-		}
-		m = &mArm
+		visitor.Default(v.discriminant)
 	}
-done:
-	return
 }
 
-func readSetAtimeSetIt(r io.Reader) (m TimeHow, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+// SetAtimeWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type SetAtimeWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func writeSetAtimeSetIt(w io.Writer, m TimeHow) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func NewSetAtimeWriter(e *wire.Encoder) SetAtimeWriter {
+	return SetAtimeWriter{e: e, start: e.Len()}
 }
 
-const setAtimeSetItEncodedSizeBytes = 4
-
-type SetAtime_SET_TO_CLIENT_TIME struct {
-	Atime Nfstime3
+func (w SetAtimeWriter) SET_TO_CLIENT_TIME(v Nfstime3) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeTimeHow(e, 2)
+	EncodeNfstime3(e, v)
 }
 
-func (m *SetAtime_SET_TO_CLIENT_TIME) isSetAtime() {}
-
-func (m *SetAtime_SET_TO_CLIENT_TIME) GetSetIt() TimeHow {
-	return 2
-}
-
-func (m *SetAtime_SET_TO_CLIENT_TIME) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m TimeHow = 2
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Atime
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *SetAtime_SET_TO_CLIENT_TIME) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 8
-	return
-}
-
-type SetAtime_default struct {
-	SetIt TimeHow
-}
-
-func (m *SetAtime_default) isSetAtime() {}
-
-func (m *SetAtime_default) GetSetIt() TimeHow {
-	return m.SetIt
-}
-
-func (m *SetAtime_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.SetIt
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *SetAtime_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w SetAtimeWriter) Default(discriminant TimeHow) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeTimeHow(e, discriminant)
 }
 
 // Type definition "set_mtime".
 
-type SetMtime interface {
-	isSetMtime()
-	GetSetIt() TimeHow
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type SetMtime struct {
+	discriminant TimeHow
+	arm          []byte
 }
 
-func ReadSetMtime(r io.Reader) (m SetMtime, nTotal int64, err error) {
-	var nField int64
-	var discriminant TimeHow
-	{
-		var m TimeHow
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeSetMtime(d *wire.Decoder) (v SetMtime) {
+	v.discriminant = DecodeTimeHow(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 2:
-		var mArm SetMtime_SET_TO_CLIENT_TIME
-		{
-			m := &mArm
-			{
-				m := &m.Mtime
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Nfstime3
+		v = DecodeNfstime3(d)
+		_ = v
+	}
+	v.arm = d.ConsumedSince(b)
+	return v
+}
+
+func (v SetMtime) GetSetIt() TimeHow {
+	return v.discriminant
+}
+
+func (v SetMtime) AsSET_TO_CLIENT_TIME() (a Nfstime3, ok bool) {
+	if v.discriminant != 2 {
+		return a, ok
+	}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeNfstime3(d)
+	return a, true
+}
+
+// SetMtimeVisitor can be used to process all possible values of SetMtime.
+type SetMtimeVisitor interface {
+	SET_TO_CLIENT_TIME(Nfstime3)
+	Default(TimeHow)
+}
+
+// Visit calls the method of the visitor that corresponds to the value.
+func (v SetMtime) Visit(visitor SetMtimeVisitor) {
+	switch v.discriminant {
+	case 2:
+		a, _ := v.AsSET_TO_CLIENT_TIME()
+		visitor.SET_TO_CLIENT_TIME(a)
 	default:
-		var mArm SetMtime_default
-		{
-			m := &mArm
-			m.SetIt = discriminant
-			_ = m
-		}
-		m = &mArm
+		visitor.Default(v.discriminant)
 	}
-done:
-	return
 }
 
-func readSetMtimeSetIt(r io.Reader) (m TimeHow, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+// SetMtimeWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type SetMtimeWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func writeSetMtimeSetIt(w io.Writer, m TimeHow) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func NewSetMtimeWriter(e *wire.Encoder) SetMtimeWriter {
+	return SetMtimeWriter{e: e, start: e.Len()}
 }
 
-const setMtimeSetItEncodedSizeBytes = 4
-
-type SetMtime_SET_TO_CLIENT_TIME struct {
-	Mtime Nfstime3
+func (w SetMtimeWriter) SET_TO_CLIENT_TIME(v Nfstime3) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeTimeHow(e, 2)
+	EncodeNfstime3(e, v)
 }
 
-func (m *SetMtime_SET_TO_CLIENT_TIME) isSetMtime() {}
-
-func (m *SetMtime_SET_TO_CLIENT_TIME) GetSetIt() TimeHow {
-	return 2
-}
-
-func (m *SetMtime_SET_TO_CLIENT_TIME) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m TimeHow = 2
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Mtime
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *SetMtime_SET_TO_CLIENT_TIME) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 8
-	return
-}
-
-type SetMtime_default struct {
-	SetIt TimeHow
-}
-
-func (m *SetMtime_default) isSetMtime() {}
-
-func (m *SetMtime_default) GetSetIt() TimeHow {
-	return m.SetIt
-}
-
-func (m *SetMtime_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.SetIt
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *SetMtime_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w SetMtimeWriter) Default(discriminant TimeHow) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeTimeHow(e, discriminant)
 }
 
 // Type definition "sattr3".
-
 type Sattr3 struct {
 	Mode  SetMode3
 	Uid   SetUid3
@@ -2553,1893 +1312,1372 @@ type Sattr3 struct {
 	Mtime SetMtime
 }
 
-func (m *Sattr3) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Mode
-		var m SetMode3
-		m, nField, err = ReadSetMode3(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Uid
-		var m SetUid3
-		m, nField, err = ReadSetUid3(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Gid
-		var m SetGid3
-		m, nField, err = ReadSetGid3(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Size
-		var m SetSize3
-		m, nField, err = ReadSetSize3(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Atime
-		var m SetAtime
-		m, nField, err = ReadSetAtime(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Mtime
-		var m SetMtime
-		m, nField, err = ReadSetMtime(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeSattr3(d *wire.Decoder) (v Sattr3) {
+	v.Mode = DecodeSetMode3(d)
+	v.Uid = DecodeSetUid3(d)
+	v.Gid = DecodeSetGid3(d)
+	v.Size = DecodeSetSize3(d)
+	v.Atime = DecodeSetAtime(d)
+	v.Mtime = DecodeSetMtime(d)
+	return v
 }
 
-func (m *Sattr3) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Mode
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Uid
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Gid
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Size
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Atime
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Mtime
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Sattr3Writer struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Sattr3) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Mode
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := m.Uid
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := m.Gid
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := m.Size
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := m.Atime
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := m.Mtime
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewSattr3Writer(e *wire.Encoder) Sattr3Writer {
+	return Sattr3Writer{e: e, start: e.Zero(0)}
+}
+
+func (w Sattr3Writer) Mode() SetMode3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewSetMode3Writer(e)
+}
+
+// AfterMode returns a writer for the fields following Mode. It must
+// be called exactly once, after Mode has been written.
+func (w Sattr3Writer) AfterMode() Sattr3AfterModeWriter {
+	return newSattr3AfterModeWriter(w.e)
+}
+
+type Sattr3AfterModeWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newSattr3AfterModeWriter(e *wire.Encoder) Sattr3AfterModeWriter {
+	return Sattr3AfterModeWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Sattr3AfterModeWriter) Uid() SetUid3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewSetUid3Writer(e)
+}
+
+// AfterUid returns a writer for the fields following Uid. It must
+// be called exactly once, after Uid has been written.
+func (w Sattr3AfterModeWriter) AfterUid() Sattr3AfterUidWriter {
+	return newSattr3AfterUidWriter(w.e)
+}
+
+type Sattr3AfterUidWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newSattr3AfterUidWriter(e *wire.Encoder) Sattr3AfterUidWriter {
+	return Sattr3AfterUidWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Sattr3AfterUidWriter) Gid() SetGid3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewSetGid3Writer(e)
+}
+
+// AfterGid returns a writer for the fields following Gid. It must
+// be called exactly once, after Gid has been written.
+func (w Sattr3AfterUidWriter) AfterGid() Sattr3AfterGidWriter {
+	return newSattr3AfterGidWriter(w.e)
+}
+
+type Sattr3AfterGidWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newSattr3AfterGidWriter(e *wire.Encoder) Sattr3AfterGidWriter {
+	return Sattr3AfterGidWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Sattr3AfterGidWriter) Size() SetSize3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewSetSize3Writer(e)
+}
+
+// AfterSize returns a writer for the fields following Size. It must
+// be called exactly once, after Size has been written.
+func (w Sattr3AfterGidWriter) AfterSize() Sattr3AfterSizeWriter {
+	return newSattr3AfterSizeWriter(w.e)
+}
+
+type Sattr3AfterSizeWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newSattr3AfterSizeWriter(e *wire.Encoder) Sattr3AfterSizeWriter {
+	return Sattr3AfterSizeWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Sattr3AfterSizeWriter) Atime() SetAtimeWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewSetAtimeWriter(e)
+}
+
+// AfterAtime returns a writer for the fields following Atime. It must
+// be called exactly once, after Atime has been written.
+func (w Sattr3AfterSizeWriter) AfterAtime() Sattr3AfterAtimeWriter {
+	return newSattr3AfterAtimeWriter(w.e)
+}
+
+type Sattr3AfterAtimeWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newSattr3AfterAtimeWriter(e *wire.Encoder) Sattr3AfterAtimeWriter {
+	return Sattr3AfterAtimeWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Sattr3AfterAtimeWriter) Mtime() SetMtimeWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewSetMtimeWriter(e)
 }
 
 // Type definition "diropargs3".
-
 type Diropargs3 struct {
 	Dir  NfsFh3
-	Name string
+	Name []byte
 }
 
-func (m *Diropargs3) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Dir
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		mSave := &m.Name
-		var m string
-		m, nField, err = runtime.ReadASCIIString(r, 4294967295)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeDiropargs3(d *wire.Decoder) (v Diropargs3) {
+	v.Dir = DecodeNfsFh3(d)
+	v.Name = DecodeFilename3(d)
+	return v
 }
 
-func (m *Diropargs3) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Dir
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Name
-		nField, err = runtime.WriteASCIIString(w, 4294967295, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeDiropargs3(e *wire.Encoder, v Diropargs3) {
+	EncodeNfsFh3(e, v.Dir)
+	EncodeFilename3(e, v.Name)
 }
 
-func (m *Diropargs3) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.Dir
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := m.Name
-		nTotal += (len(m) + 7) &^ 3
-	}
-	return
+type Diropargs3Writer struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewDiropargs3Writer(e *wire.Encoder) Diropargs3Writer {
+	return Diropargs3Writer{e: e, start: e.Zero(0)}
+}
+
+func (w Diropargs3Writer) Dir() NfsFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewNfsFh3Writer(e)
+}
+
+// AfterDir returns a writer for the fields following Dir. It must
+// be called exactly once, after Dir has been written.
+func (w Diropargs3Writer) AfterDir() Diropargs3AfterDirWriter {
+	return newDiropargs3AfterDirWriter(w.e)
+}
+
+type Diropargs3AfterDirWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newDiropargs3AfterDirWriter(e *wire.Encoder) Diropargs3AfterDirWriter {
+	return Diropargs3AfterDirWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Diropargs3AfterDirWriter) Name(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeFilename3(e, v)
+}
+
+// WriteValue writes all fields at once.
+func (w Diropargs3Writer) WriteValue(v Diropargs3) {
+	w.e.Truncate(w.start)
+	EncodeDiropargs3(w.e, v)
 }
 
 const NFS_PROGRAM_PROGRAM_NUMBER uint32 = 100003
 
+// NfsProgram is the interface that needs to be implemented to process calls.
+// Arguments refer to the buffer holding the request, and must be cloned if
+// they need to outlive the call.
 type NfsProgram interface {
 	NfsV3Nfsproc3Null(context.Context) error
-	NfsV3Nfsproc3Getattr(context.Context, *Getattr3args) (Getattr3res, error)
-	NfsV3Nfsproc3Setattr(context.Context, *Setattr3args) (Setattr3res, error)
-	NfsV3Nfsproc3Lookup(context.Context, *Lookup3args) (Lookup3res, error)
-	NfsV3Nfsproc3Access(context.Context, *Access3args) (Access3res, error)
-	NfsV3Nfsproc3Readlink(context.Context, *Readlink3args) (Readlink3res, error)
-	NfsV3Nfsproc3Read(context.Context, *Read3args) (Read3res, error)
-	NfsV3Nfsproc3Write(context.Context, *Write3args) (Write3res, error)
-	NfsV3Nfsproc3Create(context.Context, *Create3args) (Create3res, error)
-	NfsV3Nfsproc3Mkdir(context.Context, *Mkdir3args) (Mkdir3res, error)
-	NfsV3Nfsproc3Symlink(context.Context, *Symlink3args) (Symlink3res, error)
-	NfsV3Nfsproc3Mknod(context.Context, *Mknod3args) (Mknod3res, error)
-	NfsV3Nfsproc3Remove(context.Context, *Remove3args) (Remove3res, error)
-	NfsV3Nfsproc3Rmdir(context.Context, *Rmdir3args) (Rmdir3res, error)
-	NfsV3Nfsproc3Rename(context.Context, *Rename3args) (Rename3res, error)
-	NfsV3Nfsproc3Link(context.Context, *Link3args) (Link3res, error)
-	NfsV3Nfsproc3Readdir(context.Context, *Readdir3args) (Readdir3res, error)
-	NfsV3Nfsproc3Readdirplus(context.Context, *Readdirplus3args) (Readdirplus3res, error)
-	NfsV3Nfsproc3Fsstat(context.Context, *Fsstat3args) (Fsstat3res, error)
-	NfsV3Nfsproc3Fsinfo(context.Context, *Fsinfo3args) (Fsinfo3res, error)
-	NfsV3Nfsproc3Pathconf(context.Context, *Pathconf3args) (Pathconf3res, error)
-	NfsV3Nfsproc3Commit(context.Context, *Commit3args) (Commit3res, error)
+	NfsV3Nfsproc3Getattr(context.Context, Getattr3args, Getattr3resWriter) error
+	NfsV3Nfsproc3Setattr(context.Context, Setattr3args, Setattr3resWriter) error
+	NfsV3Nfsproc3Lookup(context.Context, Lookup3args, Lookup3resWriter) error
+	NfsV3Nfsproc3Access(context.Context, Access3args, Access3resWriter) error
+	NfsV3Nfsproc3Readlink(context.Context, Readlink3args, Readlink3resWriter) error
+	NfsV3Nfsproc3Read(context.Context, Read3args, Read3resWriter) error
+	NfsV3Nfsproc3Write(context.Context, Write3args, Write3resWriter) error
+	NfsV3Nfsproc3Create(context.Context, Create3args, Create3resWriter) error
+	NfsV3Nfsproc3Mkdir(context.Context, Mkdir3args, Mkdir3resWriter) error
+	NfsV3Nfsproc3Symlink(context.Context, Symlink3args, Symlink3resWriter) error
+	NfsV3Nfsproc3Mknod(context.Context, Mknod3args, Mknod3resWriter) error
+	NfsV3Nfsproc3Remove(context.Context, Remove3args, Remove3resWriter) error
+	NfsV3Nfsproc3Rmdir(context.Context, Rmdir3args, Rmdir3resWriter) error
+	NfsV3Nfsproc3Rename(context.Context, Rename3args, Rename3resWriter) error
+	NfsV3Nfsproc3Link(context.Context, Link3args, Link3resWriter) error
+	NfsV3Nfsproc3Readdir(context.Context, Readdir3args, Readdir3resWriter) error
+	NfsV3Nfsproc3Readdirplus(context.Context, Readdirplus3args, Readdirplus3resWriter) error
+	NfsV3Nfsproc3Fsstat(context.Context, Fsstat3args, Fsstat3resWriter) error
+	NfsV3Nfsproc3Fsinfo(context.Context, Fsinfo3args, Fsinfo3resWriter) error
+	NfsV3Nfsproc3Pathconf(context.Context, Pathconf3args, Pathconf3resWriter) error
+	NfsV3Nfsproc3Commit(context.Context, Commit3args, Commit3resWriter) error
 }
 
-func NewNfsProgramService(p NfsProgram) func(context.Context, uint32, uint32, io.ReadCloser, func(int) io.Writer) (rpcv2.AcceptedReplyData, error) {
-	return func(ctx context.Context, vers, proc uint32, r io.ReadCloser, newReturnValue func(int) io.Writer) (rpcv2.AcceptedReplyData, error) {
-		var err error
+// NewNfsProgramService creates a service that decodes arguments, calls into the
+// program, and ensures that it wrote a well-formed return value. The
+// service appends reply data to the encoder, including its status.
+func NewNfsProgramService(p NfsProgram) func(context.Context, uint32, uint32, []byte, *wire.Encoder) error {
+	return func(ctx context.Context, vers, proc uint32, parameters []byte, e *wire.Encoder) error {
+		reply := rpcv2.NewAcceptedReplyDataWriter(e)
 		switch vers {
 		case 3:
 			switch proc {
 			case 0:
-				r.Close()
-				r = nil
-				errProc := p.NfsV3Nfsproc3Null(ctx)
-				if errProc != nil {
-					return nil, errProc
+				reply.SUCCESS([0]byte{})
+				if err := p.NfsV3Nfsproc3Null(ctx); err != nil {
+					return err
 				}
 			case 1:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Getattr3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeGetattr3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Getattr(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Getattr(ctx, a0, NewGetattr3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Getattr3res
+					v = DecodeGetattr3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 2:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Setattr3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeSetattr3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Setattr(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Setattr(ctx, a0, NewSetattr3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Setattr3res
+					v = DecodeSetattr3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 3:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Lookup3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeLookup3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Lookup(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Lookup(ctx, a0, NewLookup3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Lookup3res
+					v = DecodeLookup3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 4:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Access3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeAccess3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Access(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Access(ctx, a0, NewAccess3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Access3res
+					v = DecodeAccess3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 5:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Readlink3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeReadlink3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Readlink(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Readlink(ctx, a0, NewReadlink3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Readlink3res
+					v = DecodeReadlink3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 6:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Read3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeRead3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Read(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Read(ctx, a0, NewRead3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Read3res
+					v = DecodeRead3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 7:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Write3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeWrite3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Write(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Write(ctx, a0, NewWrite3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Write3res
+					v = DecodeWrite3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 8:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Create3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeCreate3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Create(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Create(ctx, a0, NewCreate3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Create3res
+					v = DecodeCreate3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 9:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Mkdir3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeMkdir3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Mkdir(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Mkdir(ctx, a0, NewMkdir3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Mkdir3res
+					v = DecodeMkdir3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 10:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Symlink3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeSymlink3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Symlink(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Symlink(ctx, a0, NewSymlink3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Symlink3res
+					v = DecodeSymlink3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 11:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Mknod3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeMknod3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Mknod(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Mknod(ctx, a0, NewMknod3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Mknod3res
+					v = DecodeMknod3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 12:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Remove3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeRemove3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Remove(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Remove(ctx, a0, NewRemove3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Remove3res
+					v = DecodeRemove3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 13:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Rmdir3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeRmdir3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Rmdir(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Rmdir(ctx, a0, NewRmdir3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Rmdir3res
+					v = DecodeRmdir3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 14:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Rename3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeRename3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Rename(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Rename(ctx, a0, NewRename3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Rename3res
+					v = DecodeRename3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 15:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Link3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeLink3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Link(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Link(ctx, a0, NewLink3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Link3res
+					v = DecodeLink3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 16:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Readdir3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeReaddir3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Readdir(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Readdir(ctx, a0, NewReaddir3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Readdir3res
+					v = DecodeReaddir3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 17:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Readdirplus3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeReaddirplus3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Readdirplus(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Readdirplus(ctx, a0, NewReaddirplus3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Readdirplus3res
+					v = DecodeReaddirplus3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 18:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Fsstat3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeFsstat3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Fsstat(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Fsstat(ctx, a0, NewFsstat3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Fsstat3res
+					v = DecodeFsstat3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 19:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Fsinfo3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeFsinfo3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Fsinfo(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Fsinfo(ctx, a0, NewFsinfo3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Fsinfo3res
+					v = DecodeFsinfo3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 20:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Pathconf3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodePathconf3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Pathconf(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Pathconf(ctx, a0, NewPathconf3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Pathconf3res
+					v = DecodePathconf3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 21:
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
 				var a0 Commit3args
-				{
-					m := &a0
-					var nField, nTotal int64
-					nField, err = m.ReadFrom(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
+				a0 = DecodeCommit3args(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.NfsV3Nfsproc3Commit(ctx, &a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.NfsV3Nfsproc3Commit(ctx, a0, NewCommit3resWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Commit3res
+					v = DecodeCommit3res(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			default:
-				r.Close()
-				return &rpcv2.AcceptedReplyData_default{Stat: rpcv2.PROC_UNAVAIL}, nil
+				reply.Default(rpcv2.PROC_UNAVAIL)
 			}
 		default:
-			r.Close()
-			var replyData rpcv2.AcceptedReplyData_PROG_MISMATCH
-			replyData.MismatchInfo.Low = 3
-			replyData.MismatchInfo.High = 3
-			return &replyData, nil
+			reply.PROG_MISMATCH(rpcv2.AcceptedReplyDataMismatchInfo{Low: 3, High: 3})
 		}
-		return &rpcv2.AcceptedReplyData_SUCCESS{}, nil
-	done:
-		if r != nil {
-			r.Close()
-		}
-		return nil, err
+		return nil
 	}
 }
 
 // Type definition "GETATTR3args".
-
 type Getattr3args struct {
 	Object NfsFh3
 }
 
-func (m *Getattr3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Object
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeGetattr3args(d *wire.Decoder) (v Getattr3args) {
+	v.Object = DecodeNfsFh3(d)
+	return v
 }
 
-func (m *Getattr3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Object
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeGetattr3args(e *wire.Encoder, v Getattr3args) {
+	EncodeNfsFh3(e, v.Object)
 }
 
-func (m *Getattr3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.Object
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+type Getattr3argsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewGetattr3argsWriter(e *wire.Encoder) Getattr3argsWriter {
+	return Getattr3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Getattr3argsWriter) Object() NfsFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewNfsFh3Writer(e)
+}
+
+// WriteValue writes all fields at once.
+func (w Getattr3argsWriter) WriteValue(v Getattr3args) {
+	w.e.Truncate(w.start)
+	EncodeGetattr3args(w.e, v)
 }
 
 // Type definition "GETATTR3resok".
-
 type Getattr3resok struct {
 	ObjAttributes Fattr3
 }
 
-func (m *Getattr3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.ObjAttributes
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeGetattr3resok(d *wire.Decoder) (v Getattr3resok) {
+	v.ObjAttributes = DecodeFattr3(d)
+	return v
 }
 
-func (m *Getattr3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.ObjAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeGetattr3resok(e *wire.Encoder, v Getattr3resok) {
+	EncodeFattr3(e, v.ObjAttributes)
 }
-
-const Getattr3resokEncodedSizeBytes = 84
 
 // Type definition "GETATTR3res".
 
-type Getattr3res interface {
-	isGetattr3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Getattr3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadGetattr3res(r io.Reader) (m Getattr3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeGetattr3res(d *wire.Decoder) (v Getattr3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Getattr3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Getattr3resok
+		v = DecodeGetattr3resok(d)
+		_ = v
+	}
+	v.arm = d.ConsumedSince(b)
+	return v
+}
+
+func (v Getattr3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Getattr3res) AsNFS3_OK() (a Getattr3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
+	}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeGetattr3resok(d)
+	return a, true
+}
+
+// Getattr3resVisitor can be used to process all possible values of Getattr3res.
+type Getattr3resVisitor interface {
+	NFS3_OK(Getattr3resok)
+	Default(Nfsstat3)
+}
+
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Getattr3res) Visit(visitor Getattr3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
 	default:
-		var mArm Getattr3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			_ = m
-		}
-		m = &mArm
+		visitor.Default(v.discriminant)
 	}
-done:
-	return
 }
 
-func readGetattr3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+// Getattr3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Getattr3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func writeGetattr3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func NewGetattr3resWriter(e *wire.Encoder) Getattr3resWriter {
+	return Getattr3resWriter{e: e, start: e.Len()}
 }
 
-const getattr3resStatusEncodedSizeBytes = 4
-
-type Getattr3res_NFS3_OK struct {
-	Resok Getattr3resok
+func (w Getattr3resWriter) NFS3_OK(v Getattr3resok) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	EncodeGetattr3resok(e, v)
 }
 
-func (m *Getattr3res_NFS3_OK) isGetattr3res() {}
-
-func (m *Getattr3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Getattr3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Getattr3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 84
-	return
-}
-
-type Getattr3res_default struct {
-	Status Nfsstat3
-}
-
-func (m *Getattr3res_default) isGetattr3res() {}
-
-func (m *Getattr3res_default) GetStatus() Nfsstat3 {
-	return m.Status
-}
-
-func (m *Getattr3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Getattr3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Getattr3resWriter) Default(discriminant Nfsstat3) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
 }
 
 // Type definition "sattrguard3".
 
-type Sattrguard3 interface {
-	isSattrguard3()
-	GetCheck() bool
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Sattrguard3 struct {
+	discriminant bool
+	arm          []byte
 }
 
-func ReadSattrguard3(r io.Reader) (m Sattrguard3, nTotal int64, err error) {
-	var nField int64
-	var discriminant bool
-	{
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeSattrguard3(d *wire.Decoder) (v Sattrguard3) {
+	v.discriminant = d.Bool()
+	b := d.Rest()
+	switch v.discriminant {
 	case true:
-		var mArm Sattrguard3_TRUE
-		{
-			m := &mArm
-			{
-				m := &m.ObjCtime
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Nfstime3
+		v = DecodeNfstime3(d)
+		_ = v
 	case false:
-		var mArm Sattrguard3_FALSE
-		{
-			m := &mArm
-			_ = m
-		}
-		m = &mArm
-	default:
-		err = fmt.Errorf("discriminant sattrguard3.check has unknown value %d", discriminant)
-		goto done
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readSattrguard3Check(r io.Reader) (m bool, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadBool(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Sattrguard3) GetCheck() bool {
+	return v.discriminant
+}
+
+func (v Sattrguard3) AsTRUE() (a Nfstime3, ok bool) {
+	if v.discriminant != true {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeNfstime3(d)
+	return a, true
 }
 
-func writeSattrguard3Check(w io.Writer, m bool) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteBool(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
+// Sattrguard3Visitor can be used to process all possible values of Sattrguard3.
+type Sattrguard3Visitor interface {
+	TRUE(Nfstime3)
+	FALSE()
+}
+
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Sattrguard3) Visit(visitor Sattrguard3Visitor) {
+	switch v.discriminant {
+	case true:
+		a, _ := v.AsTRUE()
+		visitor.TRUE(a)
+	case false:
+		visitor.FALSE()
 	}
-done:
-	return
 }
 
-const sattrguard3CheckEncodedSizeBytes = 4
-
-type Sattrguard3_TRUE struct {
-	ObjCtime Nfstime3
+// Sattrguard3Writer writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Sattrguard3Writer struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Sattrguard3_TRUE) isSattrguard3() {}
-
-func (m *Sattrguard3_TRUE) GetCheck() bool {
-	return true
+func NewSattrguard3Writer(e *wire.Encoder) Sattrguard3Writer {
+	return Sattrguard3Writer{e: e, start: e.Len()}
 }
 
-func (m *Sattrguard3_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m bool = true
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.ObjCtime
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func (w Sattrguard3Writer) TRUE(v Nfstime3) {
+	e := w.e
+	e.Truncate(w.start)
+	e.Bool(true)
+	EncodeNfstime3(e, v)
 }
 
-func (m *Sattrguard3_TRUE) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 8
-	return
-}
-
-type Sattrguard3_FALSE struct{}
-
-func (m *Sattrguard3_FALSE) isSattrguard3() {}
-
-func (m *Sattrguard3_FALSE) GetCheck() bool {
-	return false
-}
-
-func (m *Sattrguard3_FALSE) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m bool = false
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Sattrguard3_FALSE) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	return
+func (w Sattrguard3Writer) FALSE() {
+	e := w.e
+	e.Truncate(w.start)
+	e.Bool(false)
 }
 
 // Type definition "SETATTR3args".
-
 type Setattr3args struct {
 	Object        NfsFh3
 	NewAttributes Sattr3
 	Guard         Sattrguard3
 }
 
-func (m *Setattr3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Object
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.NewAttributes
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		mSave := &m.Guard
-		var m Sattrguard3
-		m, nField, err = ReadSattrguard3(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeSetattr3args(d *wire.Decoder) (v Setattr3args) {
+	v.Object = DecodeNfsFh3(d)
+	v.NewAttributes = DecodeSattr3(d)
+	v.Guard = DecodeSattrguard3(d)
+	return v
 }
 
-func (m *Setattr3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Object
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.NewAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Guard
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Setattr3argsWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Setattr3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.Object
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := &m.NewAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := m.Guard
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewSetattr3argsWriter(e *wire.Encoder) Setattr3argsWriter {
+	return Setattr3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Setattr3argsWriter) Object() NfsFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewNfsFh3Writer(e)
+}
+
+// AfterObject returns a writer for the fields following Object. It must
+// be called exactly once, after Object has been written.
+func (w Setattr3argsWriter) AfterObject() Setattr3argsAfterObjectWriter {
+	return newSetattr3argsAfterObjectWriter(w.e)
+}
+
+type Setattr3argsAfterObjectWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newSetattr3argsAfterObjectWriter(e *wire.Encoder) Setattr3argsAfterObjectWriter {
+	return Setattr3argsAfterObjectWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Setattr3argsAfterObjectWriter) NewAttributes() Sattr3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewSattr3Writer(e)
+}
+
+// AfterNewAttributes returns a writer for the fields following NewAttributes. It must
+// be called exactly once, after NewAttributes has been written.
+func (w Setattr3argsAfterObjectWriter) AfterNewAttributes() Setattr3argsAfterNewAttributesWriter {
+	return newSetattr3argsAfterNewAttributesWriter(w.e)
+}
+
+type Setattr3argsAfterNewAttributesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newSetattr3argsAfterNewAttributesWriter(e *wire.Encoder) Setattr3argsAfterNewAttributesWriter {
+	return Setattr3argsAfterNewAttributesWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Setattr3argsAfterNewAttributesWriter) Guard() Sattrguard3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewSattrguard3Writer(e)
 }
 
 // Type definition "SETATTR3resok".
-
 type Setattr3resok struct {
 	ObjWcc WccData
 }
 
-func (m *Setattr3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.ObjWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeSetattr3resok(d *wire.Decoder) (v Setattr3resok) {
+	v.ObjWcc = DecodeWccData(d)
+	return v
 }
 
-func (m *Setattr3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.ObjWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Setattr3resokWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Setattr3resok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.ObjWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewSetattr3resokWriter(e *wire.Encoder) Setattr3resokWriter {
+	return Setattr3resokWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Setattr3resokWriter) ObjWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
 }
 
 // Type definition "SETATTR3resfail".
-
 type Setattr3resfail struct {
 	ObjWcc WccData
 }
 
-func (m *Setattr3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.ObjWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeSetattr3resfail(d *wire.Decoder) (v Setattr3resfail) {
+	v.ObjWcc = DecodeWccData(d)
+	return v
 }
 
-func (m *Setattr3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.ObjWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Setattr3resfailWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Setattr3resfail) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.ObjWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewSetattr3resfailWriter(e *wire.Encoder) Setattr3resfailWriter {
+	return Setattr3resfailWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Setattr3resfailWriter) ObjWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
 }
 
 // Type definition "SETATTR3res".
 
-type Setattr3res interface {
-	isSetattr3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Setattr3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadSetattr3res(r io.Reader) (m Setattr3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeSetattr3res(d *wire.Decoder) (v Setattr3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Setattr3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Setattr3resok
+		v = DecodeSetattr3resok(d)
+		_ = v
 	default:
-		var mArm Setattr3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			{
-				m := &m.Resfail
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Setattr3resfail
+		v = DecodeSetattr3resfail(d)
+		_ = v
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readSetattr3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Setattr3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Setattr3res) AsNFS3_OK() (a Setattr3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeSetattr3resok(d)
+	return a, true
 }
 
-func writeSetattr3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Setattr3res) AsDefault() (a Setattr3resfail, ok bool) {
+	switch v.discriminant {
+	case 0:
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeSetattr3resfail(d)
+	return a, true
 }
 
-const setattr3resStatusEncodedSizeBytes = 4
-
-type Setattr3res_NFS3_OK struct {
-	Resok Setattr3resok
+// Setattr3resVisitor can be used to process all possible values of Setattr3res.
+type Setattr3resVisitor interface {
+	NFS3_OK(Setattr3resok)
+	Default(Nfsstat3, Setattr3resfail)
 }
 
-func (m *Setattr3res_NFS3_OK) isSetattr3res() {}
-
-func (m *Setattr3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Setattr3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Setattr3res) Visit(visitor Setattr3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
+	default:
+		a, _ := v.AsDefault()
+		visitor.Default(v.discriminant, a)
 	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *Setattr3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resok
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Setattr3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Setattr3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Setattr3res_default struct {
-	Status  Nfsstat3
-	Resfail Setattr3resfail
+func NewSetattr3resWriter(e *wire.Encoder) Setattr3resWriter {
+	return Setattr3resWriter{e: e, start: e.Len()}
 }
 
-func (m *Setattr3res_default) isSetattr3res() {}
-
-func (m *Setattr3res_default) GetStatus() Nfsstat3 {
-	return m.Status
+func (w Setattr3resWriter) NFS3_OK() Setattr3resokWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	return NewSetattr3resokWriter(e)
 }
 
-func (m *Setattr3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resfail
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Setattr3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resfail
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Setattr3resWriter) Default(discriminant Nfsstat3) Setattr3resfailWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
+	return NewSetattr3resfailWriter(e)
 }
 
 // Type definition "LOOKUP3args".
-
 type Lookup3args struct {
 	What Diropargs3
 }
 
-func (m *Lookup3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.What
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeLookup3args(d *wire.Decoder) (v Lookup3args) {
+	v.What = DecodeDiropargs3(d)
+	return v
 }
 
-func (m *Lookup3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.What
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeLookup3args(e *wire.Encoder, v Lookup3args) {
+	EncodeDiropargs3(e, v.What)
 }
 
-func (m *Lookup3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.What
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+type Lookup3argsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewLookup3argsWriter(e *wire.Encoder) Lookup3argsWriter {
+	return Lookup3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Lookup3argsWriter) What() Diropargs3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewDiropargs3Writer(e)
+}
+
+// WriteValue writes all fields at once.
+func (w Lookup3argsWriter) WriteValue(v Lookup3args) {
+	w.e.Truncate(w.start)
+	EncodeLookup3args(w.e, v)
 }
 
 // Type definition "LOOKUP3resok".
-
 type Lookup3resok struct {
 	Object        NfsFh3
 	ObjAttributes PostOpAttr
 	DirAttributes PostOpAttr
 }
 
-func (m *Lookup3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Object
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		mSave := &m.ObjAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.DirAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeLookup3resok(d *wire.Decoder) (v Lookup3resok) {
+	v.Object = DecodeNfsFh3(d)
+	v.ObjAttributes = DecodePostOpAttr(d)
+	v.DirAttributes = DecodePostOpAttr(d)
+	return v
 }
 
-func (m *Lookup3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Object
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.ObjAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.DirAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Lookup3resokWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Lookup3resok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.Object
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := m.ObjAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := m.DirAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewLookup3resokWriter(e *wire.Encoder) Lookup3resokWriter {
+	return Lookup3resokWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Lookup3resokWriter) Object() NfsFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewNfsFh3Writer(e)
+}
+
+// AfterObject returns a writer for the fields following Object. It must
+// be called exactly once, after Object has been written.
+func (w Lookup3resokWriter) AfterObject() Lookup3resokAfterObjectWriter {
+	return newLookup3resokAfterObjectWriter(w.e)
+}
+
+type Lookup3resokAfterObjectWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newLookup3resokAfterObjectWriter(e *wire.Encoder) Lookup3resokAfterObjectWriter {
+	return Lookup3resokAfterObjectWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Lookup3resokAfterObjectWriter) ObjAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
+}
+
+// AfterObjAttributes returns a writer for the fields following ObjAttributes. It must
+// be called exactly once, after ObjAttributes has been written.
+func (w Lookup3resokAfterObjectWriter) AfterObjAttributes() Lookup3resokAfterObjAttributesWriter {
+	return newLookup3resokAfterObjAttributesWriter(w.e)
+}
+
+type Lookup3resokAfterObjAttributesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newLookup3resokAfterObjAttributesWriter(e *wire.Encoder) Lookup3resokAfterObjAttributesWriter {
+	return Lookup3resokAfterObjAttributesWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Lookup3resokAfterObjAttributesWriter) DirAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
 }
 
 // Type definition "LOOKUP3resfail".
-
 type Lookup3resfail struct {
 	DirAttributes PostOpAttr
 }
 
-func (m *Lookup3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.DirAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeLookup3resfail(d *wire.Decoder) (v Lookup3resfail) {
+	v.DirAttributes = DecodePostOpAttr(d)
+	return v
 }
 
-func (m *Lookup3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.DirAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Lookup3resfailWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Lookup3resfail) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.DirAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewLookup3resfailWriter(e *wire.Encoder) Lookup3resfailWriter {
+	return Lookup3resfailWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Lookup3resfailWriter) DirAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
 }
 
 // Type definition "LOOKUP3res".
 
-type Lookup3res interface {
-	isLookup3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Lookup3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadLookup3res(r io.Reader) (m Lookup3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeLookup3res(d *wire.Decoder) (v Lookup3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Lookup3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Lookup3resok
+		v = DecodeLookup3resok(d)
+		_ = v
 	default:
-		var mArm Lookup3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			{
-				m := &m.Resfail
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Lookup3resfail
+		v = DecodeLookup3resfail(d)
+		_ = v
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readLookup3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Lookup3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Lookup3res) AsNFS3_OK() (a Lookup3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeLookup3resok(d)
+	return a, true
 }
 
-func writeLookup3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Lookup3res) AsDefault() (a Lookup3resfail, ok bool) {
+	switch v.discriminant {
+	case 0:
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeLookup3resfail(d)
+	return a, true
 }
 
-const lookup3resStatusEncodedSizeBytes = 4
-
-type Lookup3res_NFS3_OK struct {
-	Resok Lookup3resok
+// Lookup3resVisitor can be used to process all possible values of Lookup3res.
+type Lookup3resVisitor interface {
+	NFS3_OK(Lookup3resok)
+	Default(Nfsstat3, Lookup3resfail)
 }
 
-func (m *Lookup3res_NFS3_OK) isLookup3res() {}
-
-func (m *Lookup3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Lookup3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Lookup3res) Visit(visitor Lookup3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
+	default:
+		a, _ := v.AsDefault()
+		visitor.Default(v.discriminant, a)
 	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *Lookup3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resok
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Lookup3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Lookup3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Lookup3res_default struct {
-	Status  Nfsstat3
-	Resfail Lookup3resfail
+func NewLookup3resWriter(e *wire.Encoder) Lookup3resWriter {
+	return Lookup3resWriter{e: e, start: e.Len()}
 }
 
-func (m *Lookup3res_default) isLookup3res() {}
-
-func (m *Lookup3res_default) GetStatus() Nfsstat3 {
-	return m.Status
+func (w Lookup3resWriter) NFS3_OK() Lookup3resokWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	return NewLookup3resokWriter(e)
 }
 
-func (m *Lookup3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resfail
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Lookup3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resfail
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Lookup3resWriter) Default(discriminant Nfsstat3) Lookup3resfailWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
+	return NewLookup3resfailWriter(e)
 }
 
 const ACCESS3_READ = 1
@@ -4455,738 +2693,502 @@ const ACCESS3_DELETE = 16
 const ACCESS3_EXECUTE = 32
 
 // Type definition "ACCESS3args".
-
 type Access3args struct {
 	Object NfsFh3
 	Access uint32
 }
 
-func (m *Access3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Object
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		mSave := &m.Access
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeAccess3args(d *wire.Decoder) (v Access3args) {
+	v.Object = DecodeNfsFh3(d)
+	v.Access = DecodeUint32(d)
+	return v
 }
 
-func (m *Access3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Object
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Access
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeAccess3args(e *wire.Encoder, v Access3args) {
+	EncodeNfsFh3(e, v.Object)
+	EncodeUint32(e, v.Access)
 }
 
-func (m *Access3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.Object
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	nTotal += 4
-	return
+type Access3argsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewAccess3argsWriter(e *wire.Encoder) Access3argsWriter {
+	return Access3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Access3argsWriter) Object() NfsFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewNfsFh3Writer(e)
+}
+
+// AfterObject returns a writer for the fields following Object. It must
+// be called exactly once, after Object has been written.
+func (w Access3argsWriter) AfterObject() Access3argsAfterObjectWriter {
+	return newAccess3argsAfterObjectWriter(w.e)
+}
+
+type Access3argsAfterObjectWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newAccess3argsAfterObjectWriter(e *wire.Encoder) Access3argsAfterObjectWriter {
+	return Access3argsAfterObjectWriter{e: e, start: e.Zero(4)}
+}
+
+func (w Access3argsAfterObjectWriter) SetAccess(v uint32) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	EncodeUint32(e, v)
+}
+
+// WriteValue writes all fields at once.
+func (w Access3argsWriter) WriteValue(v Access3args) {
+	w.e.Truncate(w.start)
+	EncodeAccess3args(w.e, v)
 }
 
 // Type definition "ACCESS3resok".
-
 type Access3resok struct {
 	ObjAttributes PostOpAttr
 	Access        uint32
 }
 
-func (m *Access3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.ObjAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Access
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeAccess3resok(d *wire.Decoder) (v Access3resok) {
+	v.ObjAttributes = DecodePostOpAttr(d)
+	v.Access = DecodeUint32(d)
+	return v
 }
 
-func (m *Access3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.ObjAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Access
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Access3resokWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Access3resok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.ObjAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	nTotal += 4
-	return
+func NewAccess3resokWriter(e *wire.Encoder) Access3resokWriter {
+	return Access3resokWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Access3resokWriter) ObjAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
+}
+
+// AfterObjAttributes returns a writer for the fields following ObjAttributes. It must
+// be called exactly once, after ObjAttributes has been written.
+func (w Access3resokWriter) AfterObjAttributes() Access3resokAfterObjAttributesWriter {
+	return newAccess3resokAfterObjAttributesWriter(w.e)
+}
+
+type Access3resokAfterObjAttributesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newAccess3resokAfterObjAttributesWriter(e *wire.Encoder) Access3resokAfterObjAttributesWriter {
+	return Access3resokAfterObjAttributesWriter{e: e, start: e.Zero(4)}
+}
+
+func (w Access3resokAfterObjAttributesWriter) SetAccess(v uint32) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	EncodeUint32(e, v)
 }
 
 // Type definition "ACCESS3resfail".
-
 type Access3resfail struct {
 	ObjAttributes PostOpAttr
 }
 
-func (m *Access3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.ObjAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeAccess3resfail(d *wire.Decoder) (v Access3resfail) {
+	v.ObjAttributes = DecodePostOpAttr(d)
+	return v
 }
 
-func (m *Access3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.ObjAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Access3resfailWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Access3resfail) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.ObjAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewAccess3resfailWriter(e *wire.Encoder) Access3resfailWriter {
+	return Access3resfailWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Access3resfailWriter) ObjAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
 }
 
 // Type definition "ACCESS3res".
 
-type Access3res interface {
-	isAccess3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Access3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadAccess3res(r io.Reader) (m Access3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeAccess3res(d *wire.Decoder) (v Access3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Access3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Access3resok
+		v = DecodeAccess3resok(d)
+		_ = v
 	default:
-		var mArm Access3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			{
-				m := &m.Resfail
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Access3resfail
+		v = DecodeAccess3resfail(d)
+		_ = v
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readAccess3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Access3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Access3res) AsNFS3_OK() (a Access3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeAccess3resok(d)
+	return a, true
 }
 
-func writeAccess3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Access3res) AsDefault() (a Access3resfail, ok bool) {
+	switch v.discriminant {
+	case 0:
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeAccess3resfail(d)
+	return a, true
 }
 
-const access3resStatusEncodedSizeBytes = 4
-
-type Access3res_NFS3_OK struct {
-	Resok Access3resok
+// Access3resVisitor can be used to process all possible values of Access3res.
+type Access3resVisitor interface {
+	NFS3_OK(Access3resok)
+	Default(Nfsstat3, Access3resfail)
 }
 
-func (m *Access3res_NFS3_OK) isAccess3res() {}
-
-func (m *Access3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Access3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Access3res) Visit(visitor Access3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
+	default:
+		a, _ := v.AsDefault()
+		visitor.Default(v.discriminant, a)
 	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *Access3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resok
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Access3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Access3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Access3res_default struct {
-	Status  Nfsstat3
-	Resfail Access3resfail
+func NewAccess3resWriter(e *wire.Encoder) Access3resWriter {
+	return Access3resWriter{e: e, start: e.Len()}
 }
 
-func (m *Access3res_default) isAccess3res() {}
-
-func (m *Access3res_default) GetStatus() Nfsstat3 {
-	return m.Status
+func (w Access3resWriter) NFS3_OK() Access3resokWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	return NewAccess3resokWriter(e)
 }
 
-func (m *Access3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resfail
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Access3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resfail
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Access3resWriter) Default(discriminant Nfsstat3) Access3resfailWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
+	return NewAccess3resfailWriter(e)
 }
 
 // Type definition "READLINK3args".
-
 type Readlink3args struct {
 	Symlink NfsFh3
 }
 
-func (m *Readlink3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Symlink
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeReadlink3args(d *wire.Decoder) (v Readlink3args) {
+	v.Symlink = DecodeNfsFh3(d)
+	return v
 }
 
-func (m *Readlink3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Symlink
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeReadlink3args(e *wire.Encoder, v Readlink3args) {
+	EncodeNfsFh3(e, v.Symlink)
 }
 
-func (m *Readlink3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.Symlink
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+type Readlink3argsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewReadlink3argsWriter(e *wire.Encoder) Readlink3argsWriter {
+	return Readlink3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Readlink3argsWriter) Symlink() NfsFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewNfsFh3Writer(e)
+}
+
+// WriteValue writes all fields at once.
+func (w Readlink3argsWriter) WriteValue(v Readlink3args) {
+	w.e.Truncate(w.start)
+	EncodeReadlink3args(w.e, v)
 }
 
 // Type definition "READLINK3resok".
-
 type Readlink3resok struct {
 	SymlinkAttributes PostOpAttr
-	Data              string
+	Data              []byte
 }
 
-func (m *Readlink3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.SymlinkAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Data
-		var m string
-		m, nField, err = runtime.ReadASCIIString(r, 4294967295)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeReadlink3resok(d *wire.Decoder) (v Readlink3resok) {
+	v.SymlinkAttributes = DecodePostOpAttr(d)
+	v.Data = DecodeNfspath3(d)
+	return v
 }
 
-func (m *Readlink3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.SymlinkAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Data
-		nField, err = runtime.WriteASCIIString(w, 4294967295, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Readlink3resokWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Readlink3resok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.SymlinkAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := m.Data
-		nTotal += (len(m) + 7) &^ 3
-	}
-	return
+func NewReadlink3resokWriter(e *wire.Encoder) Readlink3resokWriter {
+	return Readlink3resokWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Readlink3resokWriter) SymlinkAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
+}
+
+// AfterSymlinkAttributes returns a writer for the fields following SymlinkAttributes. It must
+// be called exactly once, after SymlinkAttributes has been written.
+func (w Readlink3resokWriter) AfterSymlinkAttributes() Readlink3resokAfterSymlinkAttributesWriter {
+	return newReadlink3resokAfterSymlinkAttributesWriter(w.e)
+}
+
+type Readlink3resokAfterSymlinkAttributesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newReadlink3resokAfterSymlinkAttributesWriter(e *wire.Encoder) Readlink3resokAfterSymlinkAttributesWriter {
+	return Readlink3resokAfterSymlinkAttributesWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Readlink3resokAfterSymlinkAttributesWriter) Data(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfspath3(e, v)
 }
 
 // Type definition "READLINK3resfail".
-
 type Readlink3resfail struct {
 	SymlinkAttributes PostOpAttr
 }
 
-func (m *Readlink3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.SymlinkAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeReadlink3resfail(d *wire.Decoder) (v Readlink3resfail) {
+	v.SymlinkAttributes = DecodePostOpAttr(d)
+	return v
 }
 
-func (m *Readlink3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.SymlinkAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Readlink3resfailWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Readlink3resfail) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.SymlinkAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewReadlink3resfailWriter(e *wire.Encoder) Readlink3resfailWriter {
+	return Readlink3resfailWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Readlink3resfailWriter) SymlinkAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
 }
 
 // Type definition "READLINK3res".
 
-type Readlink3res interface {
-	isReadlink3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Readlink3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadReadlink3res(r io.Reader) (m Readlink3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeReadlink3res(d *wire.Decoder) (v Readlink3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Readlink3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Readlink3resok
+		v = DecodeReadlink3resok(d)
+		_ = v
 	default:
-		var mArm Readlink3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			{
-				m := &m.Resfail
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Readlink3resfail
+		v = DecodeReadlink3resfail(d)
+		_ = v
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readReadlink3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Readlink3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Readlink3res) AsNFS3_OK() (a Readlink3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeReadlink3resok(d)
+	return a, true
 }
 
-func writeReadlink3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Readlink3res) AsDefault() (a Readlink3resfail, ok bool) {
+	switch v.discriminant {
+	case 0:
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeReadlink3resfail(d)
+	return a, true
 }
 
-const readlink3resStatusEncodedSizeBytes = 4
-
-type Readlink3res_NFS3_OK struct {
-	Resok Readlink3resok
+// Readlink3resVisitor can be used to process all possible values of Readlink3res.
+type Readlink3resVisitor interface {
+	NFS3_OK(Readlink3resok)
+	Default(Nfsstat3, Readlink3resfail)
 }
 
-func (m *Readlink3res_NFS3_OK) isReadlink3res() {}
-
-func (m *Readlink3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Readlink3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Readlink3res) Visit(visitor Readlink3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
+	default:
+		a, _ := v.AsDefault()
+		visitor.Default(v.discriminant, a)
 	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *Readlink3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resok
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Readlink3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Readlink3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Readlink3res_default struct {
-	Status  Nfsstat3
-	Resfail Readlink3resfail
+func NewReadlink3resWriter(e *wire.Encoder) Readlink3resWriter {
+	return Readlink3resWriter{e: e, start: e.Len()}
 }
 
-func (m *Readlink3res_default) isReadlink3res() {}
-
-func (m *Readlink3res_default) GetStatus() Nfsstat3 {
-	return m.Status
+func (w Readlink3resWriter) NFS3_OK() Readlink3resokWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	return NewReadlink3resokWriter(e)
 }
 
-func (m *Readlink3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resfail
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Readlink3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resfail
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Readlink3resWriter) Default(discriminant Nfsstat3) Readlink3resfailWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
+	return NewReadlink3resfailWriter(e)
 }
 
 // Type definition "READ3args".
-
 type Read3args struct {
 	File   NfsFh3
 	Offset uint64
 	Count  uint32
 }
 
-func (m *Read3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.File
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		mSave := &m.Offset
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Count
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeRead3args(d *wire.Decoder) (v Read3args) {
+	v.File = DecodeNfsFh3(d)
+	v.Offset = DecodeOffset3(d)
+	v.Count = DecodeCount3(d)
+	return v
 }
 
-func (m *Read3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.File
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Offset
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Count
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeRead3args(e *wire.Encoder, v Read3args) {
+	EncodeNfsFh3(e, v.File)
+	EncodeOffset3(e, v.Offset)
+	EncodeCount3(e, v.Count)
 }
 
-func (m *Read3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.File
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	nTotal += 8
-	nTotal += 4
-	return
+type Read3argsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewRead3argsWriter(e *wire.Encoder) Read3argsWriter {
+	return Read3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Read3argsWriter) File() NfsFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewNfsFh3Writer(e)
+}
+
+// AfterFile returns a writer for the fields following File. It must
+// be called exactly once, after File has been written.
+func (w Read3argsWriter) AfterFile() Read3argsAfterFileWriter {
+	return newRead3argsAfterFileWriter(w.e)
+}
+
+type Read3argsAfterFileWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newRead3argsAfterFileWriter(e *wire.Encoder) Read3argsAfterFileWriter {
+	return Read3argsAfterFileWriter{e: e, start: e.Zero(12)}
+}
+
+func (w Read3argsAfterFileWriter) SetOffset(v uint64) {
+	p := w.e.Patch(w.start, 8)
+	e := &p
+	EncodeOffset3(e, v)
+}
+
+func (w Read3argsAfterFileWriter) SetCount(v uint32) {
+	p := w.e.Patch(w.start+8, 4)
+	e := &p
+	EncodeCount3(e, v)
+}
+
+// WriteValue writes all fields at once.
+func (w Read3argsWriter) WriteValue(v Read3args) {
+	w.e.Truncate(w.start)
+	EncodeRead3args(w.e, v)
 }
 
 // Type definition "READ3resok".
-
 type Read3resok struct {
 	FileAttributes PostOpAttr
 	Count          uint32
@@ -5194,340 +3196,210 @@ type Read3resok struct {
 	Data           []byte
 }
 
-func (m *Read3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.FileAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Count
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Eof
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Data
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 4294967295)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeRead3resok(d *wire.Decoder) (v Read3resok) {
+	v.FileAttributes = DecodePostOpAttr(d)
+	v.Count = DecodeCount3(d)
+	v.Eof = d.Bool()
+	v.Data = d.VariableLengthOpaque(4294967295)
+	return v
 }
 
-func (m *Read3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.FileAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Count
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Eof
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Data
-		nField, err = runtime.WriteVariableLengthOpaque(w, 4294967295, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Read3resokWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Read3resok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.FileAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	nTotal += 4
-	nTotal += 4
-	{
-		m := m.Data
-		nTotal += (len(m) + 7) &^ 3
-	}
-	return
+func NewRead3resokWriter(e *wire.Encoder) Read3resokWriter {
+	return Read3resokWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Read3resokWriter) FileAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
+}
+
+// AfterFileAttributes returns a writer for the fields following FileAttributes. It must
+// be called exactly once, after FileAttributes has been written.
+func (w Read3resokWriter) AfterFileAttributes() Read3resokAfterFileAttributesWriter {
+	return newRead3resokAfterFileAttributesWriter(w.e)
+}
+
+type Read3resokAfterFileAttributesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newRead3resokAfterFileAttributesWriter(e *wire.Encoder) Read3resokAfterFileAttributesWriter {
+	return Read3resokAfterFileAttributesWriter{e: e, start: e.Zero(8)}
+}
+
+func (w Read3resokAfterFileAttributesWriter) SetCount(v uint32) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	EncodeCount3(e, v)
+}
+
+func (w Read3resokAfterFileAttributesWriter) SetEof(v bool) {
+	p := w.e.Patch(w.start+4, 4)
+	e := &p
+	e.Bool(v)
+}
+
+func (w Read3resokAfterFileAttributesWriter) Data(v []byte) {
+	e := w.e
+	e.Truncate(w.start + 8)
+	e.VariableLengthOpaque(v)
+}
+
+// DataBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitData(). Its initial contents
+// are unspecified.
+func (w Read3resokAfterFileAttributesWriter) DataBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start + 8)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitData sets the actual size of the data written into the buffer.
+func (w Read3resokAfterFileAttributesWriter) CommitData(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start+8, sizeBytes)
+}
+
+// BeginData returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndData().
+func (w Read3resokAfterFileAttributesWriter) BeginData() *wire.Encoder {
+	w.e.Truncate(w.start + 8)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w Read3resokAfterFileAttributesWriter) EndData() {
+	w.e.CommitVariableLengthOpaque(w.start+8, w.e.Len()-(w.start+8+4))
 }
 
 // Type definition "READ3resfail".
-
 type Read3resfail struct {
 	FileAttributes PostOpAttr
 }
 
-func (m *Read3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.FileAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeRead3resfail(d *wire.Decoder) (v Read3resfail) {
+	v.FileAttributes = DecodePostOpAttr(d)
+	return v
 }
 
-func (m *Read3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.FileAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Read3resfailWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Read3resfail) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.FileAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewRead3resfailWriter(e *wire.Encoder) Read3resfailWriter {
+	return Read3resfailWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Read3resfailWriter) FileAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
 }
 
 // Type definition "READ3res".
 
-type Read3res interface {
-	isRead3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Read3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadRead3res(r io.Reader) (m Read3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeRead3res(d *wire.Decoder) (v Read3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Read3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Read3resok
+		v = DecodeRead3resok(d)
+		_ = v
 	default:
-		var mArm Read3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			{
-				m := &m.Resfail
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Read3resfail
+		v = DecodeRead3resfail(d)
+		_ = v
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readRead3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Read3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Read3res) AsNFS3_OK() (a Read3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeRead3resok(d)
+	return a, true
 }
 
-func writeRead3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Read3res) AsDefault() (a Read3resfail, ok bool) {
+	switch v.discriminant {
+	case 0:
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeRead3resfail(d)
+	return a, true
 }
 
-const read3resStatusEncodedSizeBytes = 4
-
-type Read3res_NFS3_OK struct {
-	Resok Read3resok
+// Read3resVisitor can be used to process all possible values of Read3res.
+type Read3resVisitor interface {
+	NFS3_OK(Read3resok)
+	Default(Nfsstat3, Read3resfail)
 }
 
-func (m *Read3res_NFS3_OK) isRead3res() {}
-
-func (m *Read3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Read3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Read3res) Visit(visitor Read3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
+	default:
+		a, _ := v.AsDefault()
+		visitor.Default(v.discriminant, a)
 	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *Read3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resok
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Read3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Read3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Read3res_default struct {
-	Status  Nfsstat3
-	Resfail Read3resfail
+func NewRead3resWriter(e *wire.Encoder) Read3resWriter {
+	return Read3resWriter{e: e, start: e.Len()}
 }
 
-func (m *Read3res_default) isRead3res() {}
-
-func (m *Read3res_default) GetStatus() Nfsstat3 {
-	return m.Status
+func (w Read3resWriter) NFS3_OK() Read3resokWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	return NewRead3resokWriter(e)
 }
 
-func (m *Read3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resfail
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Read3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resfail
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Read3resWriter) Default(discriminant Nfsstat3) Read3resfailWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
+	return NewRead3resfailWriter(e)
 }
 
 // Type definition "stable_how".
 
 type StableHow int32
-
-func (mParent *StableHow) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	var m StableHow
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	*mParent = m
-done:
-	return
-}
-
-func (m StableHow) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
-}
-
-const StableHowEncodedSizeBytes = 4
 
 const DATA_SYNC StableHow = 1
 
@@ -5541,8 +3413,15 @@ var StableHow_name = map[StableHow]string{
 	0: "UNSTABLE",
 }
 
-// Type definition "WRITE3args".
+func DecodeStableHow(d *wire.Decoder) StableHow {
+	return StableHow(d.Int32())
+}
 
+func EncodeStableHow(e *wire.Encoder, v StableHow) {
+	e.Int32(int32(v))
+}
+
+// Type definition "WRITE3args".
 type Write3args struct {
 	File   NfsFh3
 	Offset uint64
@@ -5551,123 +3430,110 @@ type Write3args struct {
 	Data   []byte
 }
 
-func (m *Write3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.File
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		mSave := &m.Offset
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Count
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Stable
-		var m StableHow
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Data
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 4294967295)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeWrite3args(d *wire.Decoder) (v Write3args) {
+	v.File = DecodeNfsFh3(d)
+	v.Offset = DecodeOffset3(d)
+	v.Count = DecodeCount3(d)
+	v.Stable = DecodeStableHow(d)
+	v.Data = d.VariableLengthOpaque(4294967295)
+	return v
 }
 
-func (m *Write3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.File
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Offset
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Count
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Stable
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Data
-		nField, err = runtime.WriteVariableLengthOpaque(w, 4294967295, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeWrite3args(e *wire.Encoder, v Write3args) {
+	EncodeNfsFh3(e, v.File)
+	EncodeOffset3(e, v.Offset)
+	EncodeCount3(e, v.Count)
+	EncodeStableHow(e, v.Stable)
+	e.VariableLengthOpaque(v.Data)
 }
 
-func (m *Write3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.File
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	nTotal += 8
-	nTotal += 4
-	nTotal += 4
-	{
-		m := m.Data
-		nTotal += (len(m) + 7) &^ 3
-	}
-	return
+type Write3argsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewWrite3argsWriter(e *wire.Encoder) Write3argsWriter {
+	return Write3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Write3argsWriter) File() NfsFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewNfsFh3Writer(e)
+}
+
+// AfterFile returns a writer for the fields following File. It must
+// be called exactly once, after File has been written.
+func (w Write3argsWriter) AfterFile() Write3argsAfterFileWriter {
+	return newWrite3argsAfterFileWriter(w.e)
+}
+
+type Write3argsAfterFileWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newWrite3argsAfterFileWriter(e *wire.Encoder) Write3argsAfterFileWriter {
+	return Write3argsAfterFileWriter{e: e, start: e.Zero(16)}
+}
+
+func (w Write3argsAfterFileWriter) SetOffset(v uint64) {
+	p := w.e.Patch(w.start, 8)
+	e := &p
+	EncodeOffset3(e, v)
+}
+
+func (w Write3argsAfterFileWriter) SetCount(v uint32) {
+	p := w.e.Patch(w.start+8, 4)
+	e := &p
+	EncodeCount3(e, v)
+}
+
+func (w Write3argsAfterFileWriter) SetStable(v StableHow) {
+	p := w.e.Patch(w.start+12, 4)
+	e := &p
+	EncodeStableHow(e, v)
+}
+
+func (w Write3argsAfterFileWriter) Data(v []byte) {
+	e := w.e
+	e.Truncate(w.start + 16)
+	e.VariableLengthOpaque(v)
+}
+
+// DataBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitData(). Its initial contents
+// are unspecified.
+func (w Write3argsAfterFileWriter) DataBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start + 16)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitData sets the actual size of the data written into the buffer.
+func (w Write3argsAfterFileWriter) CommitData(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start+16, sizeBytes)
+}
+
+// BeginData returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndData().
+func (w Write3argsAfterFileWriter) BeginData() *wire.Encoder {
+	w.e.Truncate(w.start + 16)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w Write3argsAfterFileWriter) EndData() {
+	w.e.CommitVariableLengthOpaque(w.start+16, w.e.Len()-(w.start+16+4))
+}
+
+// WriteValue writes all fields at once.
+func (w Write3argsWriter) WriteValue(v Write3args) {
+	w.e.Truncate(w.start)
+	EncodeWrite3args(w.e, v)
 }
 
 // Type definition "WRITE3resok".
-
 type Write3resok struct {
 	FileWcc   WccData
 	Count     uint32
@@ -5675,331 +3541,184 @@ type Write3resok struct {
 	Verf      [8]byte
 }
 
-func (m *Write3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.FileWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		mSave := &m.Count
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Committed
-		var m StableHow
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.Verf
-		nField, err = runtime.ReadFixedLengthOpaque(r, m[:])
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeWrite3resok(d *wire.Decoder) (v Write3resok) {
+	v.FileWcc = DecodeWccData(d)
+	v.Count = DecodeCount3(d)
+	v.Committed = DecodeStableHow(d)
+	v.Verf = DecodeWriteverf3(d)
+	return v
 }
 
-func (m *Write3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.FileWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Count
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Committed
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Verf
-		nField, err = runtime.WriteFixedLengthOpaque(w, m[:])
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Write3resokWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Write3resok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.FileWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	nTotal += 4
-	nTotal += 4
-	nTotal += 8
-	return
+func NewWrite3resokWriter(e *wire.Encoder) Write3resokWriter {
+	return Write3resokWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Write3resokWriter) FileWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
+}
+
+// AfterFileWcc returns a writer for the fields following FileWcc. It must
+// be called exactly once, after FileWcc has been written.
+func (w Write3resokWriter) AfterFileWcc() Write3resokAfterFileWccWriter {
+	return newWrite3resokAfterFileWccWriter(w.e)
+}
+
+type Write3resokAfterFileWccWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newWrite3resokAfterFileWccWriter(e *wire.Encoder) Write3resokAfterFileWccWriter {
+	return Write3resokAfterFileWccWriter{e: e, start: e.Zero(16)}
+}
+
+func (w Write3resokAfterFileWccWriter) SetCount(v uint32) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	EncodeCount3(e, v)
+}
+
+func (w Write3resokAfterFileWccWriter) SetCommitted(v StableHow) {
+	p := w.e.Patch(w.start+4, 4)
+	e := &p
+	EncodeStableHow(e, v)
+}
+
+func (w Write3resokAfterFileWccWriter) SetVerf(v [8]byte) {
+	p := w.e.Patch(w.start+8, 8)
+	e := &p
+	EncodeWriteverf3(e, v)
 }
 
 // Type definition "WRITE3resfail".
-
 type Write3resfail struct {
 	FileWcc WccData
 }
 
-func (m *Write3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.FileWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeWrite3resfail(d *wire.Decoder) (v Write3resfail) {
+	v.FileWcc = DecodeWccData(d)
+	return v
 }
 
-func (m *Write3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.FileWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Write3resfailWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Write3resfail) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.FileWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewWrite3resfailWriter(e *wire.Encoder) Write3resfailWriter {
+	return Write3resfailWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Write3resfailWriter) FileWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
 }
 
 // Type definition "WRITE3res".
 
-type Write3res interface {
-	isWrite3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Write3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadWrite3res(r io.Reader) (m Write3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeWrite3res(d *wire.Decoder) (v Write3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Write3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Write3resok
+		v = DecodeWrite3resok(d)
+		_ = v
 	default:
-		var mArm Write3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			{
-				m := &m.Resfail
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Write3resfail
+		v = DecodeWrite3resfail(d)
+		_ = v
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readWrite3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Write3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Write3res) AsNFS3_OK() (a Write3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeWrite3resok(d)
+	return a, true
 }
 
-func writeWrite3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Write3res) AsDefault() (a Write3resfail, ok bool) {
+	switch v.discriminant {
+	case 0:
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeWrite3resfail(d)
+	return a, true
 }
 
-const write3resStatusEncodedSizeBytes = 4
-
-type Write3res_NFS3_OK struct {
-	Resok Write3resok
+// Write3resVisitor can be used to process all possible values of Write3res.
+type Write3resVisitor interface {
+	NFS3_OK(Write3resok)
+	Default(Nfsstat3, Write3resfail)
 }
 
-func (m *Write3res_NFS3_OK) isWrite3res() {}
-
-func (m *Write3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Write3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Write3res) Visit(visitor Write3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
+	default:
+		a, _ := v.AsDefault()
+		visitor.Default(v.discriminant, a)
 	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *Write3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resok
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Write3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Write3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Write3res_default struct {
-	Status  Nfsstat3
-	Resfail Write3resfail
+func NewWrite3resWriter(e *wire.Encoder) Write3resWriter {
+	return Write3resWriter{e: e, start: e.Len()}
 }
 
-func (m *Write3res_default) isWrite3res() {}
-
-func (m *Write3res_default) GetStatus() Nfsstat3 {
-	return m.Status
+func (w Write3resWriter) NFS3_OK() Write3resokWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	return NewWrite3resokWriter(e)
 }
 
-func (m *Write3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resfail
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Write3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resfail
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Write3resWriter) Default(discriminant Nfsstat3) Write3resfailWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
+	return NewWrite3resfailWriter(e)
 }
 
 // Type definition "createmode3".
 
 type Createmode3 int32
-
-func (mParent *Createmode3) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	var m Createmode3
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	*mParent = m
-done:
-	return
-}
-
-func (m Createmode3) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
-}
-
-const Createmode3EncodedSizeBytes = 4
 
 const EXCLUSIVE Createmode3 = 2
 
@@ -6013,3371 +3732,2177 @@ var Createmode3_name = map[Createmode3]string{
 	0: "UNCHECKED",
 }
 
+func DecodeCreatemode3(d *wire.Decoder) Createmode3 {
+	return Createmode3(d.Int32())
+}
+
+func EncodeCreatemode3(e *wire.Encoder, v Createmode3) {
+	e.Int32(int32(v))
+}
+
 // Type definition "createhow3".
 
-type Createhow3 interface {
-	isCreatehow3()
-	GetMode() Createmode3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Createhow3 struct {
+	discriminant Createmode3
+	arm          []byte
 }
 
-func ReadCreatehow3(r io.Reader) (m Createhow3, nTotal int64, err error) {
-	var nField int64
-	var discriminant Createmode3
-	{
-		var m Createmode3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
-	case 0:
-		var mArm Createhow3_UNCHECKED
-		{
-			m := &mArm
-			{
-				m := &m.ObjAttributes
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
-	case 1:
-		var mArm Createhow3_GUARDED
-		{
-			m := &mArm
-			{
-				m := &m.ObjAttributes
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+func DecodeCreatehow3(d *wire.Decoder) (v Createhow3) {
+	v.discriminant = DecodeCreatemode3(d)
+	b := d.Rest()
+	switch v.discriminant {
+	case 0, 1:
+		var v Sattr3
+		v = DecodeSattr3(d)
+		_ = v
 	case 2:
-		var mArm Createhow3_EXCLUSIVE
-		{
-			m := &mArm
-			{
-				m := &m.Verf
-				nField, err = runtime.ReadFixedLengthOpaque(r, m[:])
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v [8]byte
+		v = DecodeCreateverf3(d)
+		_ = v
 	default:
-		err = fmt.Errorf("discriminant createhow3.mode has unknown value %d", discriminant)
-		goto done
+		d.FailUnknownDiscriminant("createhow3", int64(v.discriminant))
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readCreatehow3Mode(r io.Reader) (m Createmode3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Createhow3) GetMode() Createmode3 {
+	return v.discriminant
+}
+
+func (v Createhow3) AsUNCHECKED() (a Sattr3, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeSattr3(d)
+	return a, true
 }
 
-func writeCreatehow3Mode(w io.Writer, m Createmode3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Createhow3) AsGUARDED() (a Sattr3, ok bool) {
+	if v.discriminant != 1 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeSattr3(d)
+	return a, true
 }
 
-const createhow3ModeEncodedSizeBytes = 4
-
-type Createhow3_UNCHECKED struct {
-	ObjAttributes Sattr3
-}
-
-func (m *Createhow3_UNCHECKED) isCreatehow3() {}
-
-func (m *Createhow3_UNCHECKED) GetMode() Createmode3 {
-	return 0
-}
-
-func (m *Createhow3_UNCHECKED) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Createmode3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+func (v Createhow3) AsEXCLUSIVE() (a [8]byte, ok bool) {
+	if v.discriminant != 2 {
+		return a, ok
 	}
-	{
-		m := &m.ObjAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeCreateverf3(d)
+	return a, true
+}
+
+// Createhow3Visitor can be used to process all possible values of Createhow3.
+type Createhow3Visitor interface {
+	UNCHECKED(Sattr3)
+	GUARDED(Sattr3)
+	EXCLUSIVE([8]byte)
+}
+
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Createhow3) Visit(visitor Createhow3Visitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsUNCHECKED()
+		visitor.UNCHECKED(a)
+	case 1:
+		a, _ := v.AsGUARDED()
+		visitor.GUARDED(a)
+	case 2:
+		a, _ := v.AsEXCLUSIVE()
+		visitor.EXCLUSIVE(a)
 	}
-done:
-	return
 }
 
-func (m *Createhow3_UNCHECKED) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.ObjAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Createhow3Writer writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Createhow3Writer struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Createhow3_GUARDED struct {
-	ObjAttributes Sattr3
+func NewCreatehow3Writer(e *wire.Encoder) Createhow3Writer {
+	return Createhow3Writer{e: e, start: e.Len()}
 }
 
-func (m *Createhow3_GUARDED) isCreatehow3() {}
-
-func (m *Createhow3_GUARDED) GetMode() Createmode3 {
-	return 1
+func (w Createhow3Writer) UNCHECKED() Sattr3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeCreatemode3(e, 0)
+	return NewSattr3Writer(e)
 }
 
-func (m *Createhow3_GUARDED) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Createmode3 = 1
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.ObjAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func (w Createhow3Writer) GUARDED() Sattr3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeCreatemode3(e, 1)
+	return NewSattr3Writer(e)
 }
 
-func (m *Createhow3_GUARDED) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.ObjAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
-}
-
-type Createhow3_EXCLUSIVE struct {
-	Verf [8]byte
-}
-
-func (m *Createhow3_EXCLUSIVE) isCreatehow3() {}
-
-func (m *Createhow3_EXCLUSIVE) GetMode() Createmode3 {
-	return 2
-}
-
-func (m *Createhow3_EXCLUSIVE) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Createmode3 = 2
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Verf
-		nField, err = runtime.WriteFixedLengthOpaque(w, m[:])
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Createhow3_EXCLUSIVE) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 8
-	return
+func (w Createhow3Writer) EXCLUSIVE(v [8]byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeCreatemode3(e, 2)
+	EncodeCreateverf3(e, v)
 }
 
 // Type definition "CREATE3args".
-
 type Create3args struct {
 	Where Diropargs3
 	How   Createhow3
 }
 
-func (m *Create3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Where
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		mSave := &m.How
-		var m Createhow3
-		m, nField, err = ReadCreatehow3(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeCreate3args(d *wire.Decoder) (v Create3args) {
+	v.Where = DecodeDiropargs3(d)
+	v.How = DecodeCreatehow3(d)
+	return v
 }
 
-func (m *Create3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Where
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.How
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Create3argsWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Create3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.Where
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := m.How
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewCreate3argsWriter(e *wire.Encoder) Create3argsWriter {
+	return Create3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Create3argsWriter) Where() Diropargs3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewDiropargs3Writer(e)
+}
+
+// AfterWhere returns a writer for the fields following Where. It must
+// be called exactly once, after Where has been written.
+func (w Create3argsWriter) AfterWhere() Create3argsAfterWhereWriter {
+	return newCreate3argsAfterWhereWriter(w.e)
+}
+
+type Create3argsAfterWhereWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newCreate3argsAfterWhereWriter(e *wire.Encoder) Create3argsAfterWhereWriter {
+	return Create3argsAfterWhereWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Create3argsAfterWhereWriter) How() Createhow3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewCreatehow3Writer(e)
 }
 
 // Type definition "CREATE3resok".
-
 type Create3resok struct {
 	Obj           PostOpFh3
 	ObjAttributes PostOpAttr
 	DirWcc        WccData
 }
 
-func (m *Create3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Obj
-		var m PostOpFh3
-		m, nField, err = ReadPostOpFh3(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.ObjAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.DirWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeCreate3resok(d *wire.Decoder) (v Create3resok) {
+	v.Obj = DecodePostOpFh3(d)
+	v.ObjAttributes = DecodePostOpAttr(d)
+	v.DirWcc = DecodeWccData(d)
+	return v
 }
 
-func (m *Create3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Obj
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.ObjAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.DirWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Create3resokWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Create3resok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Obj
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := m.ObjAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := &m.DirWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewCreate3resokWriter(e *wire.Encoder) Create3resokWriter {
+	return Create3resokWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Create3resokWriter) Obj() PostOpFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpFh3Writer(e)
+}
+
+// AfterObj returns a writer for the fields following Obj. It must
+// be called exactly once, after Obj has been written.
+func (w Create3resokWriter) AfterObj() Create3resokAfterObjWriter {
+	return newCreate3resokAfterObjWriter(w.e)
+}
+
+type Create3resokAfterObjWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newCreate3resokAfterObjWriter(e *wire.Encoder) Create3resokAfterObjWriter {
+	return Create3resokAfterObjWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Create3resokAfterObjWriter) ObjAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
+}
+
+// AfterObjAttributes returns a writer for the fields following ObjAttributes. It must
+// be called exactly once, after ObjAttributes has been written.
+func (w Create3resokAfterObjWriter) AfterObjAttributes() Create3resokAfterObjAttributesWriter {
+	return newCreate3resokAfterObjAttributesWriter(w.e)
+}
+
+type Create3resokAfterObjAttributesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newCreate3resokAfterObjAttributesWriter(e *wire.Encoder) Create3resokAfterObjAttributesWriter {
+	return Create3resokAfterObjAttributesWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Create3resokAfterObjAttributesWriter) DirWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
 }
 
 // Type definition "CREATE3resfail".
-
 type Create3resfail struct {
 	DirWcc WccData
 }
 
-func (m *Create3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.DirWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeCreate3resfail(d *wire.Decoder) (v Create3resfail) {
+	v.DirWcc = DecodeWccData(d)
+	return v
 }
 
-func (m *Create3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.DirWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Create3resfailWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Create3resfail) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.DirWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewCreate3resfailWriter(e *wire.Encoder) Create3resfailWriter {
+	return Create3resfailWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Create3resfailWriter) DirWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
 }
 
 // Type definition "CREATE3res".
 
-type Create3res interface {
-	isCreate3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Create3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadCreate3res(r io.Reader) (m Create3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeCreate3res(d *wire.Decoder) (v Create3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Create3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Create3resok
+		v = DecodeCreate3resok(d)
+		_ = v
 	default:
-		var mArm Create3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			{
-				m := &m.Resfail
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Create3resfail
+		v = DecodeCreate3resfail(d)
+		_ = v
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readCreate3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Create3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Create3res) AsNFS3_OK() (a Create3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeCreate3resok(d)
+	return a, true
 }
 
-func writeCreate3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Create3res) AsDefault() (a Create3resfail, ok bool) {
+	switch v.discriminant {
+	case 0:
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeCreate3resfail(d)
+	return a, true
 }
 
-const create3resStatusEncodedSizeBytes = 4
-
-type Create3res_NFS3_OK struct {
-	Resok Create3resok
+// Create3resVisitor can be used to process all possible values of Create3res.
+type Create3resVisitor interface {
+	NFS3_OK(Create3resok)
+	Default(Nfsstat3, Create3resfail)
 }
 
-func (m *Create3res_NFS3_OK) isCreate3res() {}
-
-func (m *Create3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Create3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Create3res) Visit(visitor Create3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
+	default:
+		a, _ := v.AsDefault()
+		visitor.Default(v.discriminant, a)
 	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *Create3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resok
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Create3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Create3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Create3res_default struct {
-	Status  Nfsstat3
-	Resfail Create3resfail
+func NewCreate3resWriter(e *wire.Encoder) Create3resWriter {
+	return Create3resWriter{e: e, start: e.Len()}
 }
 
-func (m *Create3res_default) isCreate3res() {}
-
-func (m *Create3res_default) GetStatus() Nfsstat3 {
-	return m.Status
+func (w Create3resWriter) NFS3_OK() Create3resokWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	return NewCreate3resokWriter(e)
 }
 
-func (m *Create3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resfail
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Create3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resfail
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Create3resWriter) Default(discriminant Nfsstat3) Create3resfailWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
+	return NewCreate3resfailWriter(e)
 }
 
 // Type definition "MKDIR3args".
-
 type Mkdir3args struct {
 	Where      Diropargs3
 	Attributes Sattr3
 }
 
-func (m *Mkdir3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Where
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Attributes
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeMkdir3args(d *wire.Decoder) (v Mkdir3args) {
+	v.Where = DecodeDiropargs3(d)
+	v.Attributes = DecodeSattr3(d)
+	return v
 }
 
-func (m *Mkdir3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Where
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Attributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Mkdir3argsWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Mkdir3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.Where
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := &m.Attributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewMkdir3argsWriter(e *wire.Encoder) Mkdir3argsWriter {
+	return Mkdir3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Mkdir3argsWriter) Where() Diropargs3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewDiropargs3Writer(e)
+}
+
+// AfterWhere returns a writer for the fields following Where. It must
+// be called exactly once, after Where has been written.
+func (w Mkdir3argsWriter) AfterWhere() Mkdir3argsAfterWhereWriter {
+	return newMkdir3argsAfterWhereWriter(w.e)
+}
+
+type Mkdir3argsAfterWhereWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newMkdir3argsAfterWhereWriter(e *wire.Encoder) Mkdir3argsAfterWhereWriter {
+	return Mkdir3argsAfterWhereWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Mkdir3argsAfterWhereWriter) Attributes() Sattr3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewSattr3Writer(e)
 }
 
 // Type definition "MKDIR3resok".
-
 type Mkdir3resok struct {
 	Obj           PostOpFh3
 	ObjAttributes PostOpAttr
 	DirWcc        WccData
 }
 
-func (m *Mkdir3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Obj
-		var m PostOpFh3
-		m, nField, err = ReadPostOpFh3(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.ObjAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.DirWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeMkdir3resok(d *wire.Decoder) (v Mkdir3resok) {
+	v.Obj = DecodePostOpFh3(d)
+	v.ObjAttributes = DecodePostOpAttr(d)
+	v.DirWcc = DecodeWccData(d)
+	return v
 }
 
-func (m *Mkdir3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Obj
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.ObjAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.DirWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Mkdir3resokWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Mkdir3resok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Obj
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := m.ObjAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := &m.DirWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewMkdir3resokWriter(e *wire.Encoder) Mkdir3resokWriter {
+	return Mkdir3resokWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Mkdir3resokWriter) Obj() PostOpFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpFh3Writer(e)
+}
+
+// AfterObj returns a writer for the fields following Obj. It must
+// be called exactly once, after Obj has been written.
+func (w Mkdir3resokWriter) AfterObj() Mkdir3resokAfterObjWriter {
+	return newMkdir3resokAfterObjWriter(w.e)
+}
+
+type Mkdir3resokAfterObjWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newMkdir3resokAfterObjWriter(e *wire.Encoder) Mkdir3resokAfterObjWriter {
+	return Mkdir3resokAfterObjWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Mkdir3resokAfterObjWriter) ObjAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
+}
+
+// AfterObjAttributes returns a writer for the fields following ObjAttributes. It must
+// be called exactly once, after ObjAttributes has been written.
+func (w Mkdir3resokAfterObjWriter) AfterObjAttributes() Mkdir3resokAfterObjAttributesWriter {
+	return newMkdir3resokAfterObjAttributesWriter(w.e)
+}
+
+type Mkdir3resokAfterObjAttributesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newMkdir3resokAfterObjAttributesWriter(e *wire.Encoder) Mkdir3resokAfterObjAttributesWriter {
+	return Mkdir3resokAfterObjAttributesWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Mkdir3resokAfterObjAttributesWriter) DirWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
 }
 
 // Type definition "MKDIR3resfail".
-
 type Mkdir3resfail struct {
 	DirWcc WccData
 }
 
-func (m *Mkdir3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.DirWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeMkdir3resfail(d *wire.Decoder) (v Mkdir3resfail) {
+	v.DirWcc = DecodeWccData(d)
+	return v
 }
 
-func (m *Mkdir3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.DirWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Mkdir3resfailWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Mkdir3resfail) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.DirWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewMkdir3resfailWriter(e *wire.Encoder) Mkdir3resfailWriter {
+	return Mkdir3resfailWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Mkdir3resfailWriter) DirWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
 }
 
 // Type definition "MKDIR3res".
 
-type Mkdir3res interface {
-	isMkdir3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Mkdir3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadMkdir3res(r io.Reader) (m Mkdir3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeMkdir3res(d *wire.Decoder) (v Mkdir3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Mkdir3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Mkdir3resok
+		v = DecodeMkdir3resok(d)
+		_ = v
 	default:
-		var mArm Mkdir3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			{
-				m := &m.Resfail
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Mkdir3resfail
+		v = DecodeMkdir3resfail(d)
+		_ = v
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readMkdir3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Mkdir3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Mkdir3res) AsNFS3_OK() (a Mkdir3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeMkdir3resok(d)
+	return a, true
 }
 
-func writeMkdir3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Mkdir3res) AsDefault() (a Mkdir3resfail, ok bool) {
+	switch v.discriminant {
+	case 0:
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeMkdir3resfail(d)
+	return a, true
 }
 
-const mkdir3resStatusEncodedSizeBytes = 4
-
-type Mkdir3res_NFS3_OK struct {
-	Resok Mkdir3resok
+// Mkdir3resVisitor can be used to process all possible values of Mkdir3res.
+type Mkdir3resVisitor interface {
+	NFS3_OK(Mkdir3resok)
+	Default(Nfsstat3, Mkdir3resfail)
 }
 
-func (m *Mkdir3res_NFS3_OK) isMkdir3res() {}
-
-func (m *Mkdir3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Mkdir3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Mkdir3res) Visit(visitor Mkdir3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
+	default:
+		a, _ := v.AsDefault()
+		visitor.Default(v.discriminant, a)
 	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *Mkdir3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resok
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Mkdir3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Mkdir3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Mkdir3res_default struct {
-	Status  Nfsstat3
-	Resfail Mkdir3resfail
+func NewMkdir3resWriter(e *wire.Encoder) Mkdir3resWriter {
+	return Mkdir3resWriter{e: e, start: e.Len()}
 }
 
-func (m *Mkdir3res_default) isMkdir3res() {}
-
-func (m *Mkdir3res_default) GetStatus() Nfsstat3 {
-	return m.Status
+func (w Mkdir3resWriter) NFS3_OK() Mkdir3resokWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	return NewMkdir3resokWriter(e)
 }
 
-func (m *Mkdir3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resfail
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Mkdir3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resfail
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Mkdir3resWriter) Default(discriminant Nfsstat3) Mkdir3resfailWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
+	return NewMkdir3resfailWriter(e)
 }
 
 // Type definition "symlinkdata3".
-
 type Symlinkdata3 struct {
 	SymlinkAttributes Sattr3
-	SymlinkData       string
+	SymlinkData       []byte
 }
 
-func (m *Symlinkdata3) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.SymlinkAttributes
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		mSave := &m.SymlinkData
-		var m string
-		m, nField, err = runtime.ReadASCIIString(r, 4294967295)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeSymlinkdata3(d *wire.Decoder) (v Symlinkdata3) {
+	v.SymlinkAttributes = DecodeSattr3(d)
+	v.SymlinkData = DecodeNfspath3(d)
+	return v
 }
 
-func (m *Symlinkdata3) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.SymlinkAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.SymlinkData
-		nField, err = runtime.WriteASCIIString(w, 4294967295, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Symlinkdata3Writer struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Symlinkdata3) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.SymlinkAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := m.SymlinkData
-		nTotal += (len(m) + 7) &^ 3
-	}
-	return
+func NewSymlinkdata3Writer(e *wire.Encoder) Symlinkdata3Writer {
+	return Symlinkdata3Writer{e: e, start: e.Zero(0)}
+}
+
+func (w Symlinkdata3Writer) SymlinkAttributes() Sattr3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewSattr3Writer(e)
+}
+
+// AfterSymlinkAttributes returns a writer for the fields following SymlinkAttributes. It must
+// be called exactly once, after SymlinkAttributes has been written.
+func (w Symlinkdata3Writer) AfterSymlinkAttributes() Symlinkdata3AfterSymlinkAttributesWriter {
+	return newSymlinkdata3AfterSymlinkAttributesWriter(w.e)
+}
+
+type Symlinkdata3AfterSymlinkAttributesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newSymlinkdata3AfterSymlinkAttributesWriter(e *wire.Encoder) Symlinkdata3AfterSymlinkAttributesWriter {
+	return Symlinkdata3AfterSymlinkAttributesWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Symlinkdata3AfterSymlinkAttributesWriter) SymlinkData(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfspath3(e, v)
 }
 
 // Type definition "SYMLINK3args".
-
 type Symlink3args struct {
 	Where   Diropargs3
 	Symlink Symlinkdata3
 }
 
-func (m *Symlink3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Where
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Symlink
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeSymlink3args(d *wire.Decoder) (v Symlink3args) {
+	v.Where = DecodeDiropargs3(d)
+	v.Symlink = DecodeSymlinkdata3(d)
+	return v
 }
 
-func (m *Symlink3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Where
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Symlink
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Symlink3argsWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Symlink3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.Where
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := &m.Symlink
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewSymlink3argsWriter(e *wire.Encoder) Symlink3argsWriter {
+	return Symlink3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Symlink3argsWriter) Where() Diropargs3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewDiropargs3Writer(e)
+}
+
+// AfterWhere returns a writer for the fields following Where. It must
+// be called exactly once, after Where has been written.
+func (w Symlink3argsWriter) AfterWhere() Symlink3argsAfterWhereWriter {
+	return newSymlink3argsAfterWhereWriter(w.e)
+}
+
+type Symlink3argsAfterWhereWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newSymlink3argsAfterWhereWriter(e *wire.Encoder) Symlink3argsAfterWhereWriter {
+	return Symlink3argsAfterWhereWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Symlink3argsAfterWhereWriter) Symlink() Symlinkdata3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewSymlinkdata3Writer(e)
 }
 
 // Type definition "SYMLINK3resok".
-
 type Symlink3resok struct {
 	Obj           PostOpFh3
 	ObjAttributes PostOpAttr
 	DirWcc        WccData
 }
 
-func (m *Symlink3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Obj
-		var m PostOpFh3
-		m, nField, err = ReadPostOpFh3(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.ObjAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.DirWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeSymlink3resok(d *wire.Decoder) (v Symlink3resok) {
+	v.Obj = DecodePostOpFh3(d)
+	v.ObjAttributes = DecodePostOpAttr(d)
+	v.DirWcc = DecodeWccData(d)
+	return v
 }
 
-func (m *Symlink3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Obj
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.ObjAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.DirWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Symlink3resokWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Symlink3resok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Obj
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := m.ObjAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := &m.DirWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewSymlink3resokWriter(e *wire.Encoder) Symlink3resokWriter {
+	return Symlink3resokWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Symlink3resokWriter) Obj() PostOpFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpFh3Writer(e)
+}
+
+// AfterObj returns a writer for the fields following Obj. It must
+// be called exactly once, after Obj has been written.
+func (w Symlink3resokWriter) AfterObj() Symlink3resokAfterObjWriter {
+	return newSymlink3resokAfterObjWriter(w.e)
+}
+
+type Symlink3resokAfterObjWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newSymlink3resokAfterObjWriter(e *wire.Encoder) Symlink3resokAfterObjWriter {
+	return Symlink3resokAfterObjWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Symlink3resokAfterObjWriter) ObjAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
+}
+
+// AfterObjAttributes returns a writer for the fields following ObjAttributes. It must
+// be called exactly once, after ObjAttributes has been written.
+func (w Symlink3resokAfterObjWriter) AfterObjAttributes() Symlink3resokAfterObjAttributesWriter {
+	return newSymlink3resokAfterObjAttributesWriter(w.e)
+}
+
+type Symlink3resokAfterObjAttributesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newSymlink3resokAfterObjAttributesWriter(e *wire.Encoder) Symlink3resokAfterObjAttributesWriter {
+	return Symlink3resokAfterObjAttributesWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Symlink3resokAfterObjAttributesWriter) DirWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
 }
 
 // Type definition "SYMLINK3resfail".
-
 type Symlink3resfail struct {
 	DirWcc WccData
 }
 
-func (m *Symlink3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.DirWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeSymlink3resfail(d *wire.Decoder) (v Symlink3resfail) {
+	v.DirWcc = DecodeWccData(d)
+	return v
 }
 
-func (m *Symlink3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.DirWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Symlink3resfailWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Symlink3resfail) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.DirWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewSymlink3resfailWriter(e *wire.Encoder) Symlink3resfailWriter {
+	return Symlink3resfailWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Symlink3resfailWriter) DirWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
 }
 
 // Type definition "SYMLINK3res".
 
-type Symlink3res interface {
-	isSymlink3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Symlink3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadSymlink3res(r io.Reader) (m Symlink3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeSymlink3res(d *wire.Decoder) (v Symlink3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Symlink3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Symlink3resok
+		v = DecodeSymlink3resok(d)
+		_ = v
 	default:
-		var mArm Symlink3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			{
-				m := &m.Resfail
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Symlink3resfail
+		v = DecodeSymlink3resfail(d)
+		_ = v
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readSymlink3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Symlink3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Symlink3res) AsNFS3_OK() (a Symlink3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeSymlink3resok(d)
+	return a, true
 }
 
-func writeSymlink3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Symlink3res) AsDefault() (a Symlink3resfail, ok bool) {
+	switch v.discriminant {
+	case 0:
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeSymlink3resfail(d)
+	return a, true
 }
 
-const symlink3resStatusEncodedSizeBytes = 4
-
-type Symlink3res_NFS3_OK struct {
-	Resok Symlink3resok
+// Symlink3resVisitor can be used to process all possible values of Symlink3res.
+type Symlink3resVisitor interface {
+	NFS3_OK(Symlink3resok)
+	Default(Nfsstat3, Symlink3resfail)
 }
 
-func (m *Symlink3res_NFS3_OK) isSymlink3res() {}
-
-func (m *Symlink3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Symlink3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Symlink3res) Visit(visitor Symlink3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
+	default:
+		a, _ := v.AsDefault()
+		visitor.Default(v.discriminant, a)
 	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *Symlink3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resok
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Symlink3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Symlink3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Symlink3res_default struct {
-	Status  Nfsstat3
-	Resfail Symlink3resfail
+func NewSymlink3resWriter(e *wire.Encoder) Symlink3resWriter {
+	return Symlink3resWriter{e: e, start: e.Len()}
 }
 
-func (m *Symlink3res_default) isSymlink3res() {}
-
-func (m *Symlink3res_default) GetStatus() Nfsstat3 {
-	return m.Status
+func (w Symlink3resWriter) NFS3_OK() Symlink3resokWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	return NewSymlink3resokWriter(e)
 }
 
-func (m *Symlink3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resfail
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Symlink3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resfail
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Symlink3resWriter) Default(discriminant Nfsstat3) Symlink3resfailWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
+	return NewSymlink3resfailWriter(e)
 }
 
 // Type definition "devicedata3".
-
 type Devicedata3 struct {
 	DevAttributes Sattr3
 	Spec          Specdata3
 }
 
-func (m *Devicedata3) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.DevAttributes
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Spec
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeDevicedata3(d *wire.Decoder) (v Devicedata3) {
+	v.DevAttributes = DecodeSattr3(d)
+	v.Spec = DecodeSpecdata3(d)
+	return v
 }
 
-func (m *Devicedata3) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.DevAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Spec
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Devicedata3Writer struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Devicedata3) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.DevAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	nTotal += 8
-	return
+func NewDevicedata3Writer(e *wire.Encoder) Devicedata3Writer {
+	return Devicedata3Writer{e: e, start: e.Zero(0)}
+}
+
+func (w Devicedata3Writer) DevAttributes() Sattr3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewSattr3Writer(e)
+}
+
+// AfterDevAttributes returns a writer for the fields following DevAttributes. It must
+// be called exactly once, after DevAttributes has been written.
+func (w Devicedata3Writer) AfterDevAttributes() Devicedata3AfterDevAttributesWriter {
+	return newDevicedata3AfterDevAttributesWriter(w.e)
+}
+
+type Devicedata3AfterDevAttributesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newDevicedata3AfterDevAttributesWriter(e *wire.Encoder) Devicedata3AfterDevAttributesWriter {
+	return Devicedata3AfterDevAttributesWriter{e: e, start: e.Zero(8)}
+}
+
+func (w Devicedata3AfterDevAttributesWriter) SetSpec(v Specdata3) {
+	p := w.e.Patch(w.start, 8)
+	e := &p
+	EncodeSpecdata3(e, v)
 }
 
 // Type definition "mknoddata3".
 
-type Mknoddata3 interface {
-	isMknoddata3()
-	GetType() Ftype3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Mknoddata3 struct {
+	discriminant Ftype3
+	arm          []byte
 }
 
-func ReadMknoddata3(r io.Reader) (m Mknoddata3, nTotal int64, err error) {
-	var nField int64
-	var discriminant Ftype3
-	{
-		var m Ftype3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
+func DecodeMknoddata3(d *wire.Decoder) (v Mknoddata3) {
+	v.discriminant = DecodeFtype3(d)
+	b := d.Rest()
+	switch v.discriminant {
+	case 4, 3:
+		var v Devicedata3
+		v = DecodeDevicedata3(d)
+		_ = v
+	case 6, 7:
+		var v Sattr3
+		v = DecodeSattr3(d)
+		_ = v
 	}
-	switch discriminant {
+	v.arm = d.ConsumedSince(b)
+	return v
+}
+
+func (v Mknoddata3) GetType() Ftype3 {
+	return v.discriminant
+}
+
+func (v Mknoddata3) AsNF3CHR() (a Devicedata3, ok bool) {
+	if v.discriminant != 4 {
+		return a, ok
+	}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeDevicedata3(d)
+	return a, true
+}
+
+func (v Mknoddata3) AsNF3BLK() (a Devicedata3, ok bool) {
+	if v.discriminant != 3 {
+		return a, ok
+	}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeDevicedata3(d)
+	return a, true
+}
+
+func (v Mknoddata3) AsNF3SOCK() (a Sattr3, ok bool) {
+	if v.discriminant != 6 {
+		return a, ok
+	}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeSattr3(d)
+	return a, true
+}
+
+func (v Mknoddata3) AsNF3FIFO() (a Sattr3, ok bool) {
+	if v.discriminant != 7 {
+		return a, ok
+	}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeSattr3(d)
+	return a, true
+}
+
+// Mknoddata3Visitor can be used to process all possible values of Mknoddata3.
+type Mknoddata3Visitor interface {
+	NF3CHR(Devicedata3)
+	NF3BLK(Devicedata3)
+	NF3SOCK(Sattr3)
+	NF3FIFO(Sattr3)
+	Default(Ftype3)
+}
+
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Mknoddata3) Visit(visitor Mknoddata3Visitor) {
+	switch v.discriminant {
 	case 4:
-		var mArm Mknoddata3_NF3CHR
-		{
-			m := &mArm
-			{
-				m := &m.Device
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		a, _ := v.AsNF3CHR()
+		visitor.NF3CHR(a)
 	case 3:
-		var mArm Mknoddata3_NF3BLK
-		{
-			m := &mArm
-			{
-				m := &m.Device
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		a, _ := v.AsNF3BLK()
+		visitor.NF3BLK(a)
 	case 6:
-		var mArm Mknoddata3_NF3SOCK
-		{
-			m := &mArm
-			{
-				m := &m.PipeAttributes
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		a, _ := v.AsNF3SOCK()
+		visitor.NF3SOCK(a)
 	case 7:
-		var mArm Mknoddata3_NF3FIFO
-		{
-			m := &mArm
-			{
-				m := &m.PipeAttributes
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		a, _ := v.AsNF3FIFO()
+		visitor.NF3FIFO(a)
 	default:
-		var mArm Mknoddata3_default
-		{
-			m := &mArm
-			m.Type = discriminant
-			_ = m
-		}
-		m = &mArm
+		visitor.Default(v.discriminant)
 	}
-done:
-	return
 }
 
-func readMknoddata3Type(r io.Reader) (m Ftype3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+// Mknoddata3Writer writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Mknoddata3Writer struct {
+	e     *wire.Encoder
+	start int
 }
 
-func writeMknoddata3Type(w io.Writer, m Ftype3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return
+func NewMknoddata3Writer(e *wire.Encoder) Mknoddata3Writer {
+	return Mknoddata3Writer{e: e, start: e.Len()}
 }
 
-const mknoddata3TypeEncodedSizeBytes = 4
-
-type Mknoddata3_NF3CHR struct {
-	Device Devicedata3
+func (w Mknoddata3Writer) NF3CHR() Devicedata3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeFtype3(e, 4)
+	return NewDevicedata3Writer(e)
 }
 
-func (m *Mknoddata3_NF3CHR) isMknoddata3() {}
-
-func (m *Mknoddata3_NF3CHR) GetType() Ftype3 {
-	return 4
+func (w Mknoddata3Writer) NF3BLK() Devicedata3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeFtype3(e, 3)
+	return NewDevicedata3Writer(e)
 }
 
-func (m *Mknoddata3_NF3CHR) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Ftype3 = 4
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Device
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func (w Mknoddata3Writer) NF3SOCK() Sattr3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeFtype3(e, 6)
+	return NewSattr3Writer(e)
 }
 
-func (m *Mknoddata3_NF3CHR) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Device
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func (w Mknoddata3Writer) NF3FIFO() Sattr3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeFtype3(e, 7)
+	return NewSattr3Writer(e)
 }
 
-type Mknoddata3_NF3BLK struct {
-	Device Devicedata3
-}
-
-func (m *Mknoddata3_NF3BLK) isMknoddata3() {}
-
-func (m *Mknoddata3_NF3BLK) GetType() Ftype3 {
-	return 3
-}
-
-func (m *Mknoddata3_NF3BLK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Ftype3 = 3
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Device
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Mknoddata3_NF3BLK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Device
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
-}
-
-type Mknoddata3_NF3SOCK struct {
-	PipeAttributes Sattr3
-}
-
-func (m *Mknoddata3_NF3SOCK) isMknoddata3() {}
-
-func (m *Mknoddata3_NF3SOCK) GetType() Ftype3 {
-	return 6
-}
-
-func (m *Mknoddata3_NF3SOCK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Ftype3 = 6
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.PipeAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Mknoddata3_NF3SOCK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.PipeAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
-}
-
-type Mknoddata3_NF3FIFO struct {
-	PipeAttributes Sattr3
-}
-
-func (m *Mknoddata3_NF3FIFO) isMknoddata3() {}
-
-func (m *Mknoddata3_NF3FIFO) GetType() Ftype3 {
-	return 7
-}
-
-func (m *Mknoddata3_NF3FIFO) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Ftype3 = 7
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.PipeAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Mknoddata3_NF3FIFO) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.PipeAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
-}
-
-type Mknoddata3_default struct {
-	Type Ftype3
-}
-
-func (m *Mknoddata3_default) isMknoddata3() {}
-
-func (m *Mknoddata3_default) GetType() Ftype3 {
-	return m.Type
-}
-
-func (m *Mknoddata3_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Type
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Mknoddata3_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Mknoddata3Writer) Default(discriminant Ftype3) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeFtype3(e, discriminant)
 }
 
 // Type definition "MKNOD3args".
-
 type Mknod3args struct {
 	Where Diropargs3
 	What  Mknoddata3
 }
 
-func (m *Mknod3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Where
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		mSave := &m.What
-		var m Mknoddata3
-		m, nField, err = ReadMknoddata3(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeMknod3args(d *wire.Decoder) (v Mknod3args) {
+	v.Where = DecodeDiropargs3(d)
+	v.What = DecodeMknoddata3(d)
+	return v
 }
 
-func (m *Mknod3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Where
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.What
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Mknod3argsWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Mknod3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.Where
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := m.What
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewMknod3argsWriter(e *wire.Encoder) Mknod3argsWriter {
+	return Mknod3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Mknod3argsWriter) Where() Diropargs3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewDiropargs3Writer(e)
+}
+
+// AfterWhere returns a writer for the fields following Where. It must
+// be called exactly once, after Where has been written.
+func (w Mknod3argsWriter) AfterWhere() Mknod3argsAfterWhereWriter {
+	return newMknod3argsAfterWhereWriter(w.e)
+}
+
+type Mknod3argsAfterWhereWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newMknod3argsAfterWhereWriter(e *wire.Encoder) Mknod3argsAfterWhereWriter {
+	return Mknod3argsAfterWhereWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Mknod3argsAfterWhereWriter) What() Mknoddata3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewMknoddata3Writer(e)
 }
 
 // Type definition "MKNOD3resok".
-
 type Mknod3resok struct {
 	Obj           PostOpFh3
 	ObjAttributes PostOpAttr
 	DirWcc        WccData
 }
 
-func (m *Mknod3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Obj
-		var m PostOpFh3
-		m, nField, err = ReadPostOpFh3(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.ObjAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.DirWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeMknod3resok(d *wire.Decoder) (v Mknod3resok) {
+	v.Obj = DecodePostOpFh3(d)
+	v.ObjAttributes = DecodePostOpAttr(d)
+	v.DirWcc = DecodeWccData(d)
+	return v
 }
 
-func (m *Mknod3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Obj
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.ObjAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.DirWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Mknod3resokWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Mknod3resok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Obj
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := m.ObjAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := &m.DirWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewMknod3resokWriter(e *wire.Encoder) Mknod3resokWriter {
+	return Mknod3resokWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Mknod3resokWriter) Obj() PostOpFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpFh3Writer(e)
+}
+
+// AfterObj returns a writer for the fields following Obj. It must
+// be called exactly once, after Obj has been written.
+func (w Mknod3resokWriter) AfterObj() Mknod3resokAfterObjWriter {
+	return newMknod3resokAfterObjWriter(w.e)
+}
+
+type Mknod3resokAfterObjWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newMknod3resokAfterObjWriter(e *wire.Encoder) Mknod3resokAfterObjWriter {
+	return Mknod3resokAfterObjWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Mknod3resokAfterObjWriter) ObjAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
+}
+
+// AfterObjAttributes returns a writer for the fields following ObjAttributes. It must
+// be called exactly once, after ObjAttributes has been written.
+func (w Mknod3resokAfterObjWriter) AfterObjAttributes() Mknod3resokAfterObjAttributesWriter {
+	return newMknod3resokAfterObjAttributesWriter(w.e)
+}
+
+type Mknod3resokAfterObjAttributesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newMknod3resokAfterObjAttributesWriter(e *wire.Encoder) Mknod3resokAfterObjAttributesWriter {
+	return Mknod3resokAfterObjAttributesWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Mknod3resokAfterObjAttributesWriter) DirWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
 }
 
 // Type definition "MKNOD3resfail".
-
 type Mknod3resfail struct {
 	DirWcc WccData
 }
 
-func (m *Mknod3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.DirWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeMknod3resfail(d *wire.Decoder) (v Mknod3resfail) {
+	v.DirWcc = DecodeWccData(d)
+	return v
 }
 
-func (m *Mknod3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.DirWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Mknod3resfailWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Mknod3resfail) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.DirWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewMknod3resfailWriter(e *wire.Encoder) Mknod3resfailWriter {
+	return Mknod3resfailWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Mknod3resfailWriter) DirWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
 }
 
 // Type definition "MKNOD3res".
 
-type Mknod3res interface {
-	isMknod3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Mknod3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadMknod3res(r io.Reader) (m Mknod3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeMknod3res(d *wire.Decoder) (v Mknod3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Mknod3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Mknod3resok
+		v = DecodeMknod3resok(d)
+		_ = v
 	default:
-		var mArm Mknod3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			{
-				m := &m.Resfail
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Mknod3resfail
+		v = DecodeMknod3resfail(d)
+		_ = v
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readMknod3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Mknod3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Mknod3res) AsNFS3_OK() (a Mknod3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeMknod3resok(d)
+	return a, true
 }
 
-func writeMknod3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Mknod3res) AsDefault() (a Mknod3resfail, ok bool) {
+	switch v.discriminant {
+	case 0:
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeMknod3resfail(d)
+	return a, true
 }
 
-const mknod3resStatusEncodedSizeBytes = 4
-
-type Mknod3res_NFS3_OK struct {
-	Resok Mknod3resok
+// Mknod3resVisitor can be used to process all possible values of Mknod3res.
+type Mknod3resVisitor interface {
+	NFS3_OK(Mknod3resok)
+	Default(Nfsstat3, Mknod3resfail)
 }
 
-func (m *Mknod3res_NFS3_OK) isMknod3res() {}
-
-func (m *Mknod3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Mknod3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Mknod3res) Visit(visitor Mknod3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
+	default:
+		a, _ := v.AsDefault()
+		visitor.Default(v.discriminant, a)
 	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *Mknod3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resok
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Mknod3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Mknod3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Mknod3res_default struct {
-	Status  Nfsstat3
-	Resfail Mknod3resfail
+func NewMknod3resWriter(e *wire.Encoder) Mknod3resWriter {
+	return Mknod3resWriter{e: e, start: e.Len()}
 }
 
-func (m *Mknod3res_default) isMknod3res() {}
-
-func (m *Mknod3res_default) GetStatus() Nfsstat3 {
-	return m.Status
+func (w Mknod3resWriter) NFS3_OK() Mknod3resokWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	return NewMknod3resokWriter(e)
 }
 
-func (m *Mknod3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resfail
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Mknod3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resfail
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Mknod3resWriter) Default(discriminant Nfsstat3) Mknod3resfailWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
+	return NewMknod3resfailWriter(e)
 }
 
 // Type definition "REMOVE3args".
-
 type Remove3args struct {
 	Object Diropargs3
 }
 
-func (m *Remove3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Object
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeRemove3args(d *wire.Decoder) (v Remove3args) {
+	v.Object = DecodeDiropargs3(d)
+	return v
 }
 
-func (m *Remove3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Object
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeRemove3args(e *wire.Encoder, v Remove3args) {
+	EncodeDiropargs3(e, v.Object)
 }
 
-func (m *Remove3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.Object
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+type Remove3argsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewRemove3argsWriter(e *wire.Encoder) Remove3argsWriter {
+	return Remove3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Remove3argsWriter) Object() Diropargs3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewDiropargs3Writer(e)
+}
+
+// WriteValue writes all fields at once.
+func (w Remove3argsWriter) WriteValue(v Remove3args) {
+	w.e.Truncate(w.start)
+	EncodeRemove3args(w.e, v)
 }
 
 // Type definition "REMOVE3resok".
-
 type Remove3resok struct {
 	DirWcc WccData
 }
 
-func (m *Remove3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.DirWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeRemove3resok(d *wire.Decoder) (v Remove3resok) {
+	v.DirWcc = DecodeWccData(d)
+	return v
 }
 
-func (m *Remove3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.DirWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Remove3resokWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Remove3resok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.DirWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewRemove3resokWriter(e *wire.Encoder) Remove3resokWriter {
+	return Remove3resokWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Remove3resokWriter) DirWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
 }
 
 // Type definition "REMOVE3resfail".
-
 type Remove3resfail struct {
 	DirWcc WccData
 }
 
-func (m *Remove3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.DirWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeRemove3resfail(d *wire.Decoder) (v Remove3resfail) {
+	v.DirWcc = DecodeWccData(d)
+	return v
 }
 
-func (m *Remove3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.DirWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Remove3resfailWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Remove3resfail) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.DirWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewRemove3resfailWriter(e *wire.Encoder) Remove3resfailWriter {
+	return Remove3resfailWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Remove3resfailWriter) DirWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
 }
 
 // Type definition "REMOVE3res".
 
-type Remove3res interface {
-	isRemove3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Remove3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadRemove3res(r io.Reader) (m Remove3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeRemove3res(d *wire.Decoder) (v Remove3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Remove3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Remove3resok
+		v = DecodeRemove3resok(d)
+		_ = v
 	default:
-		var mArm Remove3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			{
-				m := &m.Resfail
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Remove3resfail
+		v = DecodeRemove3resfail(d)
+		_ = v
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readRemove3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Remove3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Remove3res) AsNFS3_OK() (a Remove3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeRemove3resok(d)
+	return a, true
 }
 
-func writeRemove3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Remove3res) AsDefault() (a Remove3resfail, ok bool) {
+	switch v.discriminant {
+	case 0:
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeRemove3resfail(d)
+	return a, true
 }
 
-const remove3resStatusEncodedSizeBytes = 4
-
-type Remove3res_NFS3_OK struct {
-	Resok Remove3resok
+// Remove3resVisitor can be used to process all possible values of Remove3res.
+type Remove3resVisitor interface {
+	NFS3_OK(Remove3resok)
+	Default(Nfsstat3, Remove3resfail)
 }
 
-func (m *Remove3res_NFS3_OK) isRemove3res() {}
-
-func (m *Remove3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Remove3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Remove3res) Visit(visitor Remove3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
+	default:
+		a, _ := v.AsDefault()
+		visitor.Default(v.discriminant, a)
 	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *Remove3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resok
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Remove3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Remove3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Remove3res_default struct {
-	Status  Nfsstat3
-	Resfail Remove3resfail
+func NewRemove3resWriter(e *wire.Encoder) Remove3resWriter {
+	return Remove3resWriter{e: e, start: e.Len()}
 }
 
-func (m *Remove3res_default) isRemove3res() {}
-
-func (m *Remove3res_default) GetStatus() Nfsstat3 {
-	return m.Status
+func (w Remove3resWriter) NFS3_OK() Remove3resokWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	return NewRemove3resokWriter(e)
 }
 
-func (m *Remove3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resfail
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Remove3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resfail
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Remove3resWriter) Default(discriminant Nfsstat3) Remove3resfailWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
+	return NewRemove3resfailWriter(e)
 }
 
 // Type definition "RMDIR3args".
-
 type Rmdir3args struct {
 	Object Diropargs3
 }
 
-func (m *Rmdir3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Object
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeRmdir3args(d *wire.Decoder) (v Rmdir3args) {
+	v.Object = DecodeDiropargs3(d)
+	return v
 }
 
-func (m *Rmdir3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Object
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeRmdir3args(e *wire.Encoder, v Rmdir3args) {
+	EncodeDiropargs3(e, v.Object)
 }
 
-func (m *Rmdir3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.Object
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+type Rmdir3argsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewRmdir3argsWriter(e *wire.Encoder) Rmdir3argsWriter {
+	return Rmdir3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Rmdir3argsWriter) Object() Diropargs3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewDiropargs3Writer(e)
+}
+
+// WriteValue writes all fields at once.
+func (w Rmdir3argsWriter) WriteValue(v Rmdir3args) {
+	w.e.Truncate(w.start)
+	EncodeRmdir3args(w.e, v)
 }
 
 // Type definition "RMDIR3resok".
-
 type Rmdir3resok struct {
 	DirWcc WccData
 }
 
-func (m *Rmdir3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.DirWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeRmdir3resok(d *wire.Decoder) (v Rmdir3resok) {
+	v.DirWcc = DecodeWccData(d)
+	return v
 }
 
-func (m *Rmdir3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.DirWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Rmdir3resokWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Rmdir3resok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.DirWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewRmdir3resokWriter(e *wire.Encoder) Rmdir3resokWriter {
+	return Rmdir3resokWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Rmdir3resokWriter) DirWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
 }
 
 // Type definition "RMDIR3resfail".
-
 type Rmdir3resfail struct {
 	DirWcc WccData
 }
 
-func (m *Rmdir3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.DirWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeRmdir3resfail(d *wire.Decoder) (v Rmdir3resfail) {
+	v.DirWcc = DecodeWccData(d)
+	return v
 }
 
-func (m *Rmdir3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.DirWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Rmdir3resfailWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Rmdir3resfail) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.DirWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewRmdir3resfailWriter(e *wire.Encoder) Rmdir3resfailWriter {
+	return Rmdir3resfailWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Rmdir3resfailWriter) DirWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
 }
 
 // Type definition "RMDIR3res".
 
-type Rmdir3res interface {
-	isRmdir3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Rmdir3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadRmdir3res(r io.Reader) (m Rmdir3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeRmdir3res(d *wire.Decoder) (v Rmdir3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Rmdir3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Rmdir3resok
+		v = DecodeRmdir3resok(d)
+		_ = v
 	default:
-		var mArm Rmdir3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			{
-				m := &m.Resfail
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Rmdir3resfail
+		v = DecodeRmdir3resfail(d)
+		_ = v
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readRmdir3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Rmdir3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Rmdir3res) AsNFS3_OK() (a Rmdir3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeRmdir3resok(d)
+	return a, true
 }
 
-func writeRmdir3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Rmdir3res) AsDefault() (a Rmdir3resfail, ok bool) {
+	switch v.discriminant {
+	case 0:
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeRmdir3resfail(d)
+	return a, true
 }
 
-const rmdir3resStatusEncodedSizeBytes = 4
-
-type Rmdir3res_NFS3_OK struct {
-	Resok Rmdir3resok
+// Rmdir3resVisitor can be used to process all possible values of Rmdir3res.
+type Rmdir3resVisitor interface {
+	NFS3_OK(Rmdir3resok)
+	Default(Nfsstat3, Rmdir3resfail)
 }
 
-func (m *Rmdir3res_NFS3_OK) isRmdir3res() {}
-
-func (m *Rmdir3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Rmdir3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Rmdir3res) Visit(visitor Rmdir3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
+	default:
+		a, _ := v.AsDefault()
+		visitor.Default(v.discriminant, a)
 	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *Rmdir3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resok
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Rmdir3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Rmdir3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Rmdir3res_default struct {
-	Status  Nfsstat3
-	Resfail Rmdir3resfail
+func NewRmdir3resWriter(e *wire.Encoder) Rmdir3resWriter {
+	return Rmdir3resWriter{e: e, start: e.Len()}
 }
 
-func (m *Rmdir3res_default) isRmdir3res() {}
-
-func (m *Rmdir3res_default) GetStatus() Nfsstat3 {
-	return m.Status
+func (w Rmdir3resWriter) NFS3_OK() Rmdir3resokWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	return NewRmdir3resokWriter(e)
 }
 
-func (m *Rmdir3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resfail
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Rmdir3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resfail
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Rmdir3resWriter) Default(discriminant Nfsstat3) Rmdir3resfailWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
+	return NewRmdir3resfailWriter(e)
 }
 
 // Type definition "RENAME3args".
-
 type Rename3args struct {
 	From Diropargs3
 	To   Diropargs3
 }
 
-func (m *Rename3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.From
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.To
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeRename3args(d *wire.Decoder) (v Rename3args) {
+	v.From = DecodeDiropargs3(d)
+	v.To = DecodeDiropargs3(d)
+	return v
 }
 
-func (m *Rename3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.From
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.To
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeRename3args(e *wire.Encoder, v Rename3args) {
+	EncodeDiropargs3(e, v.From)
+	EncodeDiropargs3(e, v.To)
 }
 
-func (m *Rename3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.From
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := &m.To
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+type Rename3argsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewRename3argsWriter(e *wire.Encoder) Rename3argsWriter {
+	return Rename3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Rename3argsWriter) From() Diropargs3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewDiropargs3Writer(e)
+}
+
+// AfterFrom returns a writer for the fields following From. It must
+// be called exactly once, after From has been written.
+func (w Rename3argsWriter) AfterFrom() Rename3argsAfterFromWriter {
+	return newRename3argsAfterFromWriter(w.e)
+}
+
+type Rename3argsAfterFromWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newRename3argsAfterFromWriter(e *wire.Encoder) Rename3argsAfterFromWriter {
+	return Rename3argsAfterFromWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Rename3argsAfterFromWriter) To() Diropargs3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewDiropargs3Writer(e)
+}
+
+// WriteValue writes all fields at once.
+func (w Rename3argsWriter) WriteValue(v Rename3args) {
+	w.e.Truncate(w.start)
+	EncodeRename3args(w.e, v)
 }
 
 // Type definition "RENAME3resok".
-
 type Rename3resok struct {
 	FromdirWcc WccData
 	TodirWcc   WccData
 }
 
-func (m *Rename3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.FromdirWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.TodirWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeRename3resok(d *wire.Decoder) (v Rename3resok) {
+	v.FromdirWcc = DecodeWccData(d)
+	v.TodirWcc = DecodeWccData(d)
+	return v
 }
 
-func (m *Rename3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.FromdirWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.TodirWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Rename3resokWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Rename3resok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.FromdirWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := &m.TodirWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewRename3resokWriter(e *wire.Encoder) Rename3resokWriter {
+	return Rename3resokWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Rename3resokWriter) FromdirWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
+}
+
+// AfterFromdirWcc returns a writer for the fields following FromdirWcc. It must
+// be called exactly once, after FromdirWcc has been written.
+func (w Rename3resokWriter) AfterFromdirWcc() Rename3resokAfterFromdirWccWriter {
+	return newRename3resokAfterFromdirWccWriter(w.e)
+}
+
+type Rename3resokAfterFromdirWccWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newRename3resokAfterFromdirWccWriter(e *wire.Encoder) Rename3resokAfterFromdirWccWriter {
+	return Rename3resokAfterFromdirWccWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Rename3resokAfterFromdirWccWriter) TodirWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
 }
 
 // Type definition "RENAME3resfail".
-
 type Rename3resfail struct {
 	FromdirWcc WccData
 	TodirWcc   WccData
 }
 
-func (m *Rename3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.FromdirWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.TodirWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeRename3resfail(d *wire.Decoder) (v Rename3resfail) {
+	v.FromdirWcc = DecodeWccData(d)
+	v.TodirWcc = DecodeWccData(d)
+	return v
 }
 
-func (m *Rename3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.FromdirWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.TodirWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Rename3resfailWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Rename3resfail) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.FromdirWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := &m.TodirWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewRename3resfailWriter(e *wire.Encoder) Rename3resfailWriter {
+	return Rename3resfailWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Rename3resfailWriter) FromdirWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
+}
+
+// AfterFromdirWcc returns a writer for the fields following FromdirWcc. It must
+// be called exactly once, after FromdirWcc has been written.
+func (w Rename3resfailWriter) AfterFromdirWcc() Rename3resfailAfterFromdirWccWriter {
+	return newRename3resfailAfterFromdirWccWriter(w.e)
+}
+
+type Rename3resfailAfterFromdirWccWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newRename3resfailAfterFromdirWccWriter(e *wire.Encoder) Rename3resfailAfterFromdirWccWriter {
+	return Rename3resfailAfterFromdirWccWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Rename3resfailAfterFromdirWccWriter) TodirWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
 }
 
 // Type definition "RENAME3res".
 
-type Rename3res interface {
-	isRename3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Rename3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadRename3res(r io.Reader) (m Rename3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeRename3res(d *wire.Decoder) (v Rename3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Rename3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Rename3resok
+		v = DecodeRename3resok(d)
+		_ = v
 	default:
-		var mArm Rename3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			{
-				m := &m.Resfail
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Rename3resfail
+		v = DecodeRename3resfail(d)
+		_ = v
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readRename3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Rename3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Rename3res) AsNFS3_OK() (a Rename3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeRename3resok(d)
+	return a, true
 }
 
-func writeRename3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Rename3res) AsDefault() (a Rename3resfail, ok bool) {
+	switch v.discriminant {
+	case 0:
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeRename3resfail(d)
+	return a, true
 }
 
-const rename3resStatusEncodedSizeBytes = 4
-
-type Rename3res_NFS3_OK struct {
-	Resok Rename3resok
+// Rename3resVisitor can be used to process all possible values of Rename3res.
+type Rename3resVisitor interface {
+	NFS3_OK(Rename3resok)
+	Default(Nfsstat3, Rename3resfail)
 }
 
-func (m *Rename3res_NFS3_OK) isRename3res() {}
-
-func (m *Rename3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Rename3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Rename3res) Visit(visitor Rename3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
+	default:
+		a, _ := v.AsDefault()
+		visitor.Default(v.discriminant, a)
 	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *Rename3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resok
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Rename3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Rename3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Rename3res_default struct {
-	Status  Nfsstat3
-	Resfail Rename3resfail
+func NewRename3resWriter(e *wire.Encoder) Rename3resWriter {
+	return Rename3resWriter{e: e, start: e.Len()}
 }
 
-func (m *Rename3res_default) isRename3res() {}
-
-func (m *Rename3res_default) GetStatus() Nfsstat3 {
-	return m.Status
+func (w Rename3resWriter) NFS3_OK() Rename3resokWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	return NewRename3resokWriter(e)
 }
 
-func (m *Rename3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resfail
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Rename3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resfail
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Rename3resWriter) Default(discriminant Nfsstat3) Rename3resfailWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
+	return NewRename3resfailWriter(e)
 }
 
 // Type definition "LINK3args".
-
 type Link3args struct {
 	File NfsFh3
 	Link Diropargs3
 }
 
-func (m *Link3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.File
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Link
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeLink3args(d *wire.Decoder) (v Link3args) {
+	v.File = DecodeNfsFh3(d)
+	v.Link = DecodeDiropargs3(d)
+	return v
 }
 
-func (m *Link3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.File
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Link
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeLink3args(e *wire.Encoder, v Link3args) {
+	EncodeNfsFh3(e, v.File)
+	EncodeDiropargs3(e, v.Link)
 }
 
-func (m *Link3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.File
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := &m.Link
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+type Link3argsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewLink3argsWriter(e *wire.Encoder) Link3argsWriter {
+	return Link3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Link3argsWriter) File() NfsFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewNfsFh3Writer(e)
+}
+
+// AfterFile returns a writer for the fields following File. It must
+// be called exactly once, after File has been written.
+func (w Link3argsWriter) AfterFile() Link3argsAfterFileWriter {
+	return newLink3argsAfterFileWriter(w.e)
+}
+
+type Link3argsAfterFileWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newLink3argsAfterFileWriter(e *wire.Encoder) Link3argsAfterFileWriter {
+	return Link3argsAfterFileWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Link3argsAfterFileWriter) Link() Diropargs3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewDiropargs3Writer(e)
+}
+
+// WriteValue writes all fields at once.
+func (w Link3argsWriter) WriteValue(v Link3args) {
+	w.e.Truncate(w.start)
+	EncodeLink3args(w.e, v)
 }
 
 // Type definition "LINK3resok".
-
 type Link3resok struct {
 	FileAttributes PostOpAttr
 	LinkdirWcc     WccData
 }
 
-func (m *Link3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.FileAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.LinkdirWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeLink3resok(d *wire.Decoder) (v Link3resok) {
+	v.FileAttributes = DecodePostOpAttr(d)
+	v.LinkdirWcc = DecodeWccData(d)
+	return v
 }
 
-func (m *Link3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.FileAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.LinkdirWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Link3resokWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Link3resok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.FileAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := &m.LinkdirWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewLink3resokWriter(e *wire.Encoder) Link3resokWriter {
+	return Link3resokWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Link3resokWriter) FileAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
+}
+
+// AfterFileAttributes returns a writer for the fields following FileAttributes. It must
+// be called exactly once, after FileAttributes has been written.
+func (w Link3resokWriter) AfterFileAttributes() Link3resokAfterFileAttributesWriter {
+	return newLink3resokAfterFileAttributesWriter(w.e)
+}
+
+type Link3resokAfterFileAttributesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newLink3resokAfterFileAttributesWriter(e *wire.Encoder) Link3resokAfterFileAttributesWriter {
+	return Link3resokAfterFileAttributesWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Link3resokAfterFileAttributesWriter) LinkdirWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
 }
 
 // Type definition "LINK3resfail".
-
 type Link3resfail struct {
 	FileAttributes PostOpAttr
 	LinkdirWcc     WccData
 }
 
-func (m *Link3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.FileAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.LinkdirWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeLink3resfail(d *wire.Decoder) (v Link3resfail) {
+	v.FileAttributes = DecodePostOpAttr(d)
+	v.LinkdirWcc = DecodeWccData(d)
+	return v
 }
 
-func (m *Link3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.FileAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.LinkdirWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Link3resfailWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Link3resfail) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.FileAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := &m.LinkdirWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewLink3resfailWriter(e *wire.Encoder) Link3resfailWriter {
+	return Link3resfailWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Link3resfailWriter) FileAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
+}
+
+// AfterFileAttributes returns a writer for the fields following FileAttributes. It must
+// be called exactly once, after FileAttributes has been written.
+func (w Link3resfailWriter) AfterFileAttributes() Link3resfailAfterFileAttributesWriter {
+	return newLink3resfailAfterFileAttributesWriter(w.e)
+}
+
+type Link3resfailAfterFileAttributesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newLink3resfailAfterFileAttributesWriter(e *wire.Encoder) Link3resfailAfterFileAttributesWriter {
+	return Link3resfailAfterFileAttributesWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Link3resfailAfterFileAttributesWriter) LinkdirWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
 }
 
 // Type definition "LINK3res".
 
-type Link3res interface {
-	isLink3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Link3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadLink3res(r io.Reader) (m Link3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeLink3res(d *wire.Decoder) (v Link3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Link3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Link3resok
+		v = DecodeLink3resok(d)
+		_ = v
 	default:
-		var mArm Link3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			{
-				m := &m.Resfail
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Link3resfail
+		v = DecodeLink3resfail(d)
+		_ = v
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readLink3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Link3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Link3res) AsNFS3_OK() (a Link3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeLink3resok(d)
+	return a, true
 }
 
-func writeLink3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Link3res) AsDefault() (a Link3resfail, ok bool) {
+	switch v.discriminant {
+	case 0:
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeLink3resfail(d)
+	return a, true
 }
 
-const link3resStatusEncodedSizeBytes = 4
-
-type Link3res_NFS3_OK struct {
-	Resok Link3resok
+// Link3resVisitor can be used to process all possible values of Link3res.
+type Link3resVisitor interface {
+	NFS3_OK(Link3resok)
+	Default(Nfsstat3, Link3resfail)
 }
 
-func (m *Link3res_NFS3_OK) isLink3res() {}
-
-func (m *Link3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Link3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Link3res) Visit(visitor Link3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
+	default:
+		a, _ := v.AsDefault()
+		visitor.Default(v.discriminant, a)
 	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *Link3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resok
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Link3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Link3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Link3res_default struct {
-	Status  Nfsstat3
-	Resfail Link3resfail
+func NewLink3resWriter(e *wire.Encoder) Link3resWriter {
+	return Link3resWriter{e: e, start: e.Len()}
 }
 
-func (m *Link3res_default) isLink3res() {}
-
-func (m *Link3res_default) GetStatus() Nfsstat3 {
-	return m.Status
+func (w Link3resWriter) NFS3_OK() Link3resokWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	return NewLink3resokWriter(e)
 }
 
-func (m *Link3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resfail
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Link3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resfail
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Link3resWriter) Default(discriminant Nfsstat3) Link3resfailWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
+	return NewLink3resfailWriter(e)
 }
 
 // Type definition "READDIR3args".
-
 type Readdir3args struct {
 	Dir        NfsFh3
 	Cookie     uint64
@@ -9385,618 +5910,487 @@ type Readdir3args struct {
 	Count      uint32
 }
 
-func (m *Readdir3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Dir
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		mSave := &m.Cookie
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.Cookieverf
-		nField, err = runtime.ReadFixedLengthOpaque(r, m[:])
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		mSave := &m.Count
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeReaddir3args(d *wire.Decoder) (v Readdir3args) {
+	v.Dir = DecodeNfsFh3(d)
+	v.Cookie = DecodeCookie3(d)
+	v.Cookieverf = DecodeCookieverf3(d)
+	v.Count = DecodeCount3(d)
+	return v
 }
 
-func (m *Readdir3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Dir
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Cookie
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Cookieverf
-		nField, err = runtime.WriteFixedLengthOpaque(w, m[:])
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Count
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeReaddir3args(e *wire.Encoder, v Readdir3args) {
+	EncodeNfsFh3(e, v.Dir)
+	EncodeCookie3(e, v.Cookie)
+	EncodeCookieverf3(e, v.Cookieverf)
+	EncodeCount3(e, v.Count)
 }
 
-func (m *Readdir3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.Dir
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	nTotal += 8
-	nTotal += 8
-	nTotal += 4
-	return
+type Readdir3argsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewReaddir3argsWriter(e *wire.Encoder) Readdir3argsWriter {
+	return Readdir3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Readdir3argsWriter) Dir() NfsFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewNfsFh3Writer(e)
+}
+
+// AfterDir returns a writer for the fields following Dir. It must
+// be called exactly once, after Dir has been written.
+func (w Readdir3argsWriter) AfterDir() Readdir3argsAfterDirWriter {
+	return newReaddir3argsAfterDirWriter(w.e)
+}
+
+type Readdir3argsAfterDirWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newReaddir3argsAfterDirWriter(e *wire.Encoder) Readdir3argsAfterDirWriter {
+	return Readdir3argsAfterDirWriter{e: e, start: e.Zero(20)}
+}
+
+func (w Readdir3argsAfterDirWriter) SetCookie(v uint64) {
+	p := w.e.Patch(w.start, 8)
+	e := &p
+	EncodeCookie3(e, v)
+}
+
+func (w Readdir3argsAfterDirWriter) SetCookieverf(v [8]byte) {
+	p := w.e.Patch(w.start+8, 8)
+	e := &p
+	EncodeCookieverf3(e, v)
+}
+
+func (w Readdir3argsAfterDirWriter) SetCount(v uint32) {
+	p := w.e.Patch(w.start+16, 4)
+	e := &p
+	EncodeCount3(e, v)
+}
+
+// WriteValue writes all fields at once.
+func (w Readdir3argsWriter) WriteValue(v Readdir3args) {
+	w.e.Truncate(w.start)
+	EncodeReaddir3args(w.e, v)
 }
 
 // Type definition "entry3".
-
 type Entry3 struct {
 	Fileid    uint64
-	Name      string
+	Name      []byte
 	Cookie    uint64
-	Nextentry *Entry3
+	Nextentry Entry3List
 }
 
-func (m *Entry3) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Fileid
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Name
-		var m string
-		m, nField, err = runtime.ReadASCIIString(r, 4294967295)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Cookie
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Nextentry
-		var m *Entry3
-		var isSet bool
-		isSet, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if isSet {
-			mParent := &m
-			var m Entry3
-			nField, err = m.ReadFrom(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			*mParent = &m
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeEntry3(d *wire.Decoder) (v Entry3) {
+	v.Fileid = DecodeFileid3(d)
+	v.Name = DecodeFilename3(d)
+	v.Cookie = DecodeCookie3(d)
+	v.Nextentry = DecodeEntry3List(d)
+	return v
 }
 
-func (m *Entry3) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Fileid
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Name
-		nField, err = runtime.WriteASCIIString(w, 4294967295, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Cookie
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Nextentry
-		if m == nil {
-			nField, err = runtime.WriteBool(w, false)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		} else {
-			nField, err = runtime.WriteBool(w, true)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			{
-				nField, err = m.WriteTo(w)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-	}
-done:
-	return
+type Entry3Writer struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Entry3) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 8
-	{
-		m := m.Name
-		nTotal += (len(m) + 7) &^ 3
+func NewEntry3Writer(e *wire.Encoder) Entry3Writer {
+	return Entry3Writer{e: e, start: e.Zero(8)}
+}
+
+func (w Entry3Writer) SetFileid(v uint64) {
+	p := w.e.Patch(w.start, 8)
+	e := &p
+	EncodeFileid3(e, v)
+}
+
+func (w Entry3Writer) Name(v []byte) {
+	e := w.e
+	e.Truncate(w.start + 8)
+	EncodeFilename3(e, v)
+}
+
+// AfterName returns a writer for the fields following Name. It must
+// be called exactly once, after Name has been written.
+func (w Entry3Writer) AfterName() Entry3AfterNameWriter {
+	return newEntry3AfterNameWriter(w.e)
+}
+
+type Entry3AfterNameWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newEntry3AfterNameWriter(e *wire.Encoder) Entry3AfterNameWriter {
+	return Entry3AfterNameWriter{e: e, start: e.Zero(8)}
+}
+
+func (w Entry3AfterNameWriter) SetCookie(v uint64) {
+	p := w.e.Patch(w.start, 8)
+	e := &p
+	EncodeCookie3(e, v)
+}
+
+func (w Entry3AfterNameWriter) Nextentry() Entry3ListWriter {
+	e := w.e
+	e.Truncate(w.start + 8)
+	return NewEntry3ListWriter(e)
+}
+
+// Entry3Element contains the fields of an element of Entry3List. It lacks
+// Nextentry, as successive elements are obtained through the list.
+type Entry3Element struct {
+	Fileid uint64
+	Name   []byte
+	Cookie uint64
+}
+
+func DecodeEntry3Element(d *wire.Decoder) (v Entry3Element) {
+	v.Fileid = DecodeFileid3(d)
+	v.Name = DecodeFilename3(d)
+	v.Cookie = DecodeCookie3(d)
+	return v
+}
+
+func EncodeEntry3Element(e *wire.Encoder, v Entry3Element) {
+	EncodeFileid3(e, v.Fileid)
+	EncodeFilename3(e, v.Name)
+	EncodeCookie3(e, v.Cookie)
+}
+
+type Entry3ElementWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewEntry3ElementWriter(e *wire.Encoder) Entry3ElementWriter {
+	return Entry3ElementWriter{e: e, start: e.Zero(8)}
+}
+
+func (w Entry3ElementWriter) SetFileid(v uint64) {
+	p := w.e.Patch(w.start, 8)
+	e := &p
+	EncodeFileid3(e, v)
+}
+
+func (w Entry3ElementWriter) Name(v []byte) {
+	e := w.e
+	e.Truncate(w.start + 8)
+	EncodeFilename3(e, v)
+}
+
+// AfterName returns a writer for the fields following Name. It must
+// be called exactly once, after Name has been written.
+func (w Entry3ElementWriter) AfterName() Entry3ElementAfterNameWriter {
+	return newEntry3ElementAfterNameWriter(w.e)
+}
+
+type Entry3ElementAfterNameWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newEntry3ElementAfterNameWriter(e *wire.Encoder) Entry3ElementAfterNameWriter {
+	return Entry3ElementAfterNameWriter{e: e, start: e.Zero(8)}
+}
+
+func (w Entry3ElementAfterNameWriter) SetCookie(v uint64) {
+	p := w.e.Patch(w.start, 8)
+	e := &p
+	EncodeCookie3(e, v)
+}
+
+// WriteValue writes all fields at once.
+func (w Entry3ElementWriter) WriteValue(v Entry3Element) {
+	w.e.Truncate(w.start)
+	EncodeEntry3Element(w.e, v)
+}
+
+// Entry3List is a linked list of zero or more elements.
+type Entry3List struct {
+	b []byte
+}
+
+func DecodeEntry3List(d *wire.Decoder) Entry3List {
+	b := d.Rest()
+	for d.Bool() {
+		DecodeEntry3Element(d)
 	}
-	nTotal += 8
-	{
-		m := m.Nextentry
-		nTotal += 4
-		if m != nil {
-			nTotal += m.GetEncodedSizeBytes()
-		}
+	return Entry3List{b: d.ConsumedSince(b)}
+}
+
+// Next removes the first element from the list and returns it.
+func (l *Entry3List) Next() (v Entry3Element, ok bool) {
+	dec := wire.NewDecoder(l.b)
+	d := &dec
+	if !d.Bool() {
+		return v, ok
 	}
-	return
+	v = DecodeEntry3Element(d)
+	l.b = d.Rest()
+	return v, true
+}
+
+// Entry3ListWriter writes a linked list. End() must be called after all
+// elements have been written.
+type Entry3ListWriter struct {
+	e *wire.Encoder
+}
+
+func NewEntry3ListWriter(e *wire.Encoder) Entry3ListWriter {
+	return Entry3ListWriter{e: e}
+}
+
+func (w Entry3ListWriter) Add() Entry3ElementWriter {
+	w.e.Bool(true)
+	return NewEntry3ElementWriter(w.e)
+}
+
+// Mark returns the current position. The difference between two positions
+// is the encoded size of the elements written in between.
+func (w Entry3ListWriter) Mark() int {
+	return w.e.Len()
+}
+
+// Rewind removes all elements added after a call to Mark().
+func (w Entry3ListWriter) Rewind(mark int) {
+	w.e.Truncate(mark)
+}
+
+func (w Entry3ListWriter) End() {
+	w.e.Bool(false)
 }
 
 // Type definition "dirlist3".
-
 type Dirlist3 struct {
-	Entries *Entry3
+	Entries Entry3List
 	Eof     bool
 }
 
-func (m *Dirlist3) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Entries
-		var m *Entry3
-		var isSet bool
-		isSet, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if isSet {
-			mParent := &m
-			var m Entry3
-			nField, err = m.ReadFrom(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			*mParent = &m
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Eof
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeDirlist3(d *wire.Decoder) (v Dirlist3) {
+	v.Entries = DecodeEntry3List(d)
+	v.Eof = d.Bool()
+	return v
 }
 
-func (m *Dirlist3) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Entries
-		if m == nil {
-			nField, err = runtime.WriteBool(w, false)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		} else {
-			nField, err = runtime.WriteBool(w, true)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			{
-				nField, err = m.WriteTo(w)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-	}
-	{
-		m := m.Eof
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Dirlist3Writer struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Dirlist3) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Entries
-		nTotal += 4
-		if m != nil {
-			nTotal += m.GetEncodedSizeBytes()
-		}
-	}
-	nTotal += 4
-	return
+func NewDirlist3Writer(e *wire.Encoder) Dirlist3Writer {
+	return Dirlist3Writer{e: e, start: e.Zero(0)}
+}
+
+func (w Dirlist3Writer) Entries() Entry3ListWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewEntry3ListWriter(e)
+}
+
+// AfterEntries returns a writer for the fields following Entries. It must
+// be called exactly once, after Entries has been written.
+func (w Dirlist3Writer) AfterEntries() Dirlist3AfterEntriesWriter {
+	return newDirlist3AfterEntriesWriter(w.e)
+}
+
+type Dirlist3AfterEntriesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newDirlist3AfterEntriesWriter(e *wire.Encoder) Dirlist3AfterEntriesWriter {
+	return Dirlist3AfterEntriesWriter{e: e, start: e.Zero(4)}
+}
+
+func (w Dirlist3AfterEntriesWriter) SetEof(v bool) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	e.Bool(v)
 }
 
 // Type definition "READDIR3resok".
-
 type Readdir3resok struct {
 	DirAttributes PostOpAttr
 	Cookieverf    [8]byte
 	Reply         Dirlist3
 }
 
-func (m *Readdir3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.DirAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.Cookieverf
-		nField, err = runtime.ReadFixedLengthOpaque(r, m[:])
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Reply
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeReaddir3resok(d *wire.Decoder) (v Readdir3resok) {
+	v.DirAttributes = DecodePostOpAttr(d)
+	v.Cookieverf = DecodeCookieverf3(d)
+	v.Reply = DecodeDirlist3(d)
+	return v
 }
 
-func (m *Readdir3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.DirAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Cookieverf
-		nField, err = runtime.WriteFixedLengthOpaque(w, m[:])
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Reply
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Readdir3resokWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Readdir3resok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.DirAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	nTotal += 8
-	{
-		m := &m.Reply
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewReaddir3resokWriter(e *wire.Encoder) Readdir3resokWriter {
+	return Readdir3resokWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Readdir3resokWriter) DirAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
+}
+
+// AfterDirAttributes returns a writer for the fields following DirAttributes. It must
+// be called exactly once, after DirAttributes has been written.
+func (w Readdir3resokWriter) AfterDirAttributes() Readdir3resokAfterDirAttributesWriter {
+	return newReaddir3resokAfterDirAttributesWriter(w.e)
+}
+
+type Readdir3resokAfterDirAttributesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newReaddir3resokAfterDirAttributesWriter(e *wire.Encoder) Readdir3resokAfterDirAttributesWriter {
+	return Readdir3resokAfterDirAttributesWriter{e: e, start: e.Zero(8)}
+}
+
+func (w Readdir3resokAfterDirAttributesWriter) SetCookieverf(v [8]byte) {
+	p := w.e.Patch(w.start, 8)
+	e := &p
+	EncodeCookieverf3(e, v)
+}
+
+func (w Readdir3resokAfterDirAttributesWriter) Reply() Dirlist3Writer {
+	e := w.e
+	e.Truncate(w.start + 8)
+	return NewDirlist3Writer(e)
 }
 
 // Type definition "READDIR3resfail".
-
 type Readdir3resfail struct {
 	DirAttributes PostOpAttr
 }
 
-func (m *Readdir3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.DirAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeReaddir3resfail(d *wire.Decoder) (v Readdir3resfail) {
+	v.DirAttributes = DecodePostOpAttr(d)
+	return v
 }
 
-func (m *Readdir3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.DirAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Readdir3resfailWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Readdir3resfail) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.DirAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewReaddir3resfailWriter(e *wire.Encoder) Readdir3resfailWriter {
+	return Readdir3resfailWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Readdir3resfailWriter) DirAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
 }
 
 // Type definition "READDIR3res".
 
-type Readdir3res interface {
-	isReaddir3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Readdir3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadReaddir3res(r io.Reader) (m Readdir3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeReaddir3res(d *wire.Decoder) (v Readdir3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Readdir3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Readdir3resok
+		v = DecodeReaddir3resok(d)
+		_ = v
 	default:
-		var mArm Readdir3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			{
-				m := &m.Resfail
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Readdir3resfail
+		v = DecodeReaddir3resfail(d)
+		_ = v
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readReaddir3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Readdir3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Readdir3res) AsNFS3_OK() (a Readdir3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeReaddir3resok(d)
+	return a, true
 }
 
-func writeReaddir3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Readdir3res) AsDefault() (a Readdir3resfail, ok bool) {
+	switch v.discriminant {
+	case 0:
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeReaddir3resfail(d)
+	return a, true
 }
 
-const readdir3resStatusEncodedSizeBytes = 4
-
-type Readdir3res_NFS3_OK struct {
-	Resok Readdir3resok
+// Readdir3resVisitor can be used to process all possible values of Readdir3res.
+type Readdir3resVisitor interface {
+	NFS3_OK(Readdir3resok)
+	Default(Nfsstat3, Readdir3resfail)
 }
 
-func (m *Readdir3res_NFS3_OK) isReaddir3res() {}
-
-func (m *Readdir3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Readdir3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Readdir3res) Visit(visitor Readdir3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
+	default:
+		a, _ := v.AsDefault()
+		visitor.Default(v.discriminant, a)
 	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *Readdir3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resok
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Readdir3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Readdir3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Readdir3res_default struct {
-	Status  Nfsstat3
-	Resfail Readdir3resfail
+func NewReaddir3resWriter(e *wire.Encoder) Readdir3resWriter {
+	return Readdir3resWriter{e: e, start: e.Len()}
 }
 
-func (m *Readdir3res_default) isReaddir3res() {}
-
-func (m *Readdir3res_default) GetStatus() Nfsstat3 {
-	return m.Status
+func (w Readdir3resWriter) NFS3_OK() Readdir3resokWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	return NewReaddir3resokWriter(e)
 }
 
-func (m *Readdir3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resfail
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Readdir3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resfail
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Readdir3resWriter) Default(discriminant Nfsstat3) Readdir3resfailWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
+	return NewReaddir3resfailWriter(e)
 }
 
 // Type definition "READDIRPLUS3args".
-
 type Readdirplus3args struct {
 	Dir        NfsFh3
 	Cookie     uint64
@@ -10005,725 +6399,595 @@ type Readdirplus3args struct {
 	Maxcount   uint32
 }
 
-func (m *Readdirplus3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Dir
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		mSave := &m.Cookie
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.Cookieverf
-		nField, err = runtime.ReadFixedLengthOpaque(r, m[:])
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		mSave := &m.Dircount
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Maxcount
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeReaddirplus3args(d *wire.Decoder) (v Readdirplus3args) {
+	v.Dir = DecodeNfsFh3(d)
+	v.Cookie = DecodeCookie3(d)
+	v.Cookieverf = DecodeCookieverf3(d)
+	v.Dircount = DecodeCount3(d)
+	v.Maxcount = DecodeCount3(d)
+	return v
 }
 
-func (m *Readdirplus3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Dir
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Cookie
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Cookieverf
-		nField, err = runtime.WriteFixedLengthOpaque(w, m[:])
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Dircount
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Maxcount
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeReaddirplus3args(e *wire.Encoder, v Readdirplus3args) {
+	EncodeNfsFh3(e, v.Dir)
+	EncodeCookie3(e, v.Cookie)
+	EncodeCookieverf3(e, v.Cookieverf)
+	EncodeCount3(e, v.Dircount)
+	EncodeCount3(e, v.Maxcount)
 }
 
-func (m *Readdirplus3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.Dir
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	nTotal += 8
-	nTotal += 8
-	nTotal += 4
-	nTotal += 4
-	return
+type Readdirplus3argsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewReaddirplus3argsWriter(e *wire.Encoder) Readdirplus3argsWriter {
+	return Readdirplus3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Readdirplus3argsWriter) Dir() NfsFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewNfsFh3Writer(e)
+}
+
+// AfterDir returns a writer for the fields following Dir. It must
+// be called exactly once, after Dir has been written.
+func (w Readdirplus3argsWriter) AfterDir() Readdirplus3argsAfterDirWriter {
+	return newReaddirplus3argsAfterDirWriter(w.e)
+}
+
+type Readdirplus3argsAfterDirWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newReaddirplus3argsAfterDirWriter(e *wire.Encoder) Readdirplus3argsAfterDirWriter {
+	return Readdirplus3argsAfterDirWriter{e: e, start: e.Zero(24)}
+}
+
+func (w Readdirplus3argsAfterDirWriter) SetCookie(v uint64) {
+	p := w.e.Patch(w.start, 8)
+	e := &p
+	EncodeCookie3(e, v)
+}
+
+func (w Readdirplus3argsAfterDirWriter) SetCookieverf(v [8]byte) {
+	p := w.e.Patch(w.start+8, 8)
+	e := &p
+	EncodeCookieverf3(e, v)
+}
+
+func (w Readdirplus3argsAfterDirWriter) SetDircount(v uint32) {
+	p := w.e.Patch(w.start+16, 4)
+	e := &p
+	EncodeCount3(e, v)
+}
+
+func (w Readdirplus3argsAfterDirWriter) SetMaxcount(v uint32) {
+	p := w.e.Patch(w.start+20, 4)
+	e := &p
+	EncodeCount3(e, v)
+}
+
+// WriteValue writes all fields at once.
+func (w Readdirplus3argsWriter) WriteValue(v Readdirplus3args) {
+	w.e.Truncate(w.start)
+	EncodeReaddirplus3args(w.e, v)
 }
 
 // Type definition "entryplus3".
-
 type Entryplus3 struct {
 	Fileid         uint64
-	Name           string
+	Name           []byte
 	Cookie         uint64
 	NameAttributes PostOpAttr
 	NameHandle     PostOpFh3
-	Nextentry      *Entryplus3
+	Nextentry      Entryplus3List
 }
 
-func (m *Entryplus3) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Fileid
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Name
-		var m string
-		m, nField, err = runtime.ReadASCIIString(r, 4294967295)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Cookie
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.NameAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.NameHandle
-		var m PostOpFh3
-		m, nField, err = ReadPostOpFh3(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Nextentry
-		var m *Entryplus3
-		var isSet bool
-		isSet, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if isSet {
-			mParent := &m
-			var m Entryplus3
-			nField, err = m.ReadFrom(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			*mParent = &m
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeEntryplus3(d *wire.Decoder) (v Entryplus3) {
+	v.Fileid = DecodeFileid3(d)
+	v.Name = DecodeFilename3(d)
+	v.Cookie = DecodeCookie3(d)
+	v.NameAttributes = DecodePostOpAttr(d)
+	v.NameHandle = DecodePostOpFh3(d)
+	v.Nextentry = DecodeEntryplus3List(d)
+	return v
 }
 
-func (m *Entryplus3) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Fileid
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Name
-		nField, err = runtime.WriteASCIIString(w, 4294967295, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Cookie
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.NameAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.NameHandle
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Nextentry
-		if m == nil {
-			nField, err = runtime.WriteBool(w, false)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		} else {
-			nField, err = runtime.WriteBool(w, true)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			{
-				nField, err = m.WriteTo(w)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-	}
-done:
-	return
+type Entryplus3Writer struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Entryplus3) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 8
-	{
-		m := m.Name
-		nTotal += (len(m) + 7) &^ 3
+func NewEntryplus3Writer(e *wire.Encoder) Entryplus3Writer {
+	return Entryplus3Writer{e: e, start: e.Zero(8)}
+}
+
+func (w Entryplus3Writer) SetFileid(v uint64) {
+	p := w.e.Patch(w.start, 8)
+	e := &p
+	EncodeFileid3(e, v)
+}
+
+func (w Entryplus3Writer) Name(v []byte) {
+	e := w.e
+	e.Truncate(w.start + 8)
+	EncodeFilename3(e, v)
+}
+
+// AfterName returns a writer for the fields following Name. It must
+// be called exactly once, after Name has been written.
+func (w Entryplus3Writer) AfterName() Entryplus3AfterNameWriter {
+	return newEntryplus3AfterNameWriter(w.e)
+}
+
+type Entryplus3AfterNameWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newEntryplus3AfterNameWriter(e *wire.Encoder) Entryplus3AfterNameWriter {
+	return Entryplus3AfterNameWriter{e: e, start: e.Zero(8)}
+}
+
+func (w Entryplus3AfterNameWriter) SetCookie(v uint64) {
+	p := w.e.Patch(w.start, 8)
+	e := &p
+	EncodeCookie3(e, v)
+}
+
+func (w Entryplus3AfterNameWriter) NameAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start + 8)
+	return NewPostOpAttrWriter(e)
+}
+
+// AfterNameAttributes returns a writer for the fields following NameAttributes. It must
+// be called exactly once, after NameAttributes has been written.
+func (w Entryplus3AfterNameWriter) AfterNameAttributes() Entryplus3AfterNameAttributesWriter {
+	return newEntryplus3AfterNameAttributesWriter(w.e)
+}
+
+type Entryplus3AfterNameAttributesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newEntryplus3AfterNameAttributesWriter(e *wire.Encoder) Entryplus3AfterNameAttributesWriter {
+	return Entryplus3AfterNameAttributesWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Entryplus3AfterNameAttributesWriter) NameHandle() PostOpFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpFh3Writer(e)
+}
+
+// AfterNameHandle returns a writer for the fields following NameHandle. It must
+// be called exactly once, after NameHandle has been written.
+func (w Entryplus3AfterNameAttributesWriter) AfterNameHandle() Entryplus3AfterNameHandleWriter {
+	return newEntryplus3AfterNameHandleWriter(w.e)
+}
+
+type Entryplus3AfterNameHandleWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newEntryplus3AfterNameHandleWriter(e *wire.Encoder) Entryplus3AfterNameHandleWriter {
+	return Entryplus3AfterNameHandleWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Entryplus3AfterNameHandleWriter) Nextentry() Entryplus3ListWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewEntryplus3ListWriter(e)
+}
+
+// Entryplus3Element contains the fields of an element of Entryplus3List. It lacks
+// Nextentry, as successive elements are obtained through the list.
+type Entryplus3Element struct {
+	Fileid         uint64
+	Name           []byte
+	Cookie         uint64
+	NameAttributes PostOpAttr
+	NameHandle     PostOpFh3
+}
+
+func DecodeEntryplus3Element(d *wire.Decoder) (v Entryplus3Element) {
+	v.Fileid = DecodeFileid3(d)
+	v.Name = DecodeFilename3(d)
+	v.Cookie = DecodeCookie3(d)
+	v.NameAttributes = DecodePostOpAttr(d)
+	v.NameHandle = DecodePostOpFh3(d)
+	return v
+}
+
+type Entryplus3ElementWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewEntryplus3ElementWriter(e *wire.Encoder) Entryplus3ElementWriter {
+	return Entryplus3ElementWriter{e: e, start: e.Zero(8)}
+}
+
+func (w Entryplus3ElementWriter) SetFileid(v uint64) {
+	p := w.e.Patch(w.start, 8)
+	e := &p
+	EncodeFileid3(e, v)
+}
+
+func (w Entryplus3ElementWriter) Name(v []byte) {
+	e := w.e
+	e.Truncate(w.start + 8)
+	EncodeFilename3(e, v)
+}
+
+// AfterName returns a writer for the fields following Name. It must
+// be called exactly once, after Name has been written.
+func (w Entryplus3ElementWriter) AfterName() Entryplus3ElementAfterNameWriter {
+	return newEntryplus3ElementAfterNameWriter(w.e)
+}
+
+type Entryplus3ElementAfterNameWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newEntryplus3ElementAfterNameWriter(e *wire.Encoder) Entryplus3ElementAfterNameWriter {
+	return Entryplus3ElementAfterNameWriter{e: e, start: e.Zero(8)}
+}
+
+func (w Entryplus3ElementAfterNameWriter) SetCookie(v uint64) {
+	p := w.e.Patch(w.start, 8)
+	e := &p
+	EncodeCookie3(e, v)
+}
+
+func (w Entryplus3ElementAfterNameWriter) NameAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start + 8)
+	return NewPostOpAttrWriter(e)
+}
+
+// AfterNameAttributes returns a writer for the fields following NameAttributes. It must
+// be called exactly once, after NameAttributes has been written.
+func (w Entryplus3ElementAfterNameWriter) AfterNameAttributes() Entryplus3ElementAfterNameAttributesWriter {
+	return newEntryplus3ElementAfterNameAttributesWriter(w.e)
+}
+
+type Entryplus3ElementAfterNameAttributesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newEntryplus3ElementAfterNameAttributesWriter(e *wire.Encoder) Entryplus3ElementAfterNameAttributesWriter {
+	return Entryplus3ElementAfterNameAttributesWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Entryplus3ElementAfterNameAttributesWriter) NameHandle() PostOpFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpFh3Writer(e)
+}
+
+// Entryplus3List is a linked list of zero or more elements.
+type Entryplus3List struct {
+	b []byte
+}
+
+func DecodeEntryplus3List(d *wire.Decoder) Entryplus3List {
+	b := d.Rest()
+	for d.Bool() {
+		DecodeEntryplus3Element(d)
 	}
-	nTotal += 8
-	{
-		m := m.NameAttributes
-		nTotal += m.GetEncodedSizeBytes()
+	return Entryplus3List{b: d.ConsumedSince(b)}
+}
+
+// Next removes the first element from the list and returns it.
+func (l *Entryplus3List) Next() (v Entryplus3Element, ok bool) {
+	dec := wire.NewDecoder(l.b)
+	d := &dec
+	if !d.Bool() {
+		return v, ok
 	}
-	{
-		m := m.NameHandle
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	{
-		m := m.Nextentry
-		nTotal += 4
-		if m != nil {
-			nTotal += m.GetEncodedSizeBytes()
-		}
-	}
-	return
+	v = DecodeEntryplus3Element(d)
+	l.b = d.Rest()
+	return v, true
+}
+
+// Entryplus3ListWriter writes a linked list. End() must be called after all
+// elements have been written.
+type Entryplus3ListWriter struct {
+	e *wire.Encoder
+}
+
+func NewEntryplus3ListWriter(e *wire.Encoder) Entryplus3ListWriter {
+	return Entryplus3ListWriter{e: e}
+}
+
+func (w Entryplus3ListWriter) Add() Entryplus3ElementWriter {
+	w.e.Bool(true)
+	return NewEntryplus3ElementWriter(w.e)
+}
+
+// Mark returns the current position. The difference between two positions
+// is the encoded size of the elements written in between.
+func (w Entryplus3ListWriter) Mark() int {
+	return w.e.Len()
+}
+
+// Rewind removes all elements added after a call to Mark().
+func (w Entryplus3ListWriter) Rewind(mark int) {
+	w.e.Truncate(mark)
+}
+
+func (w Entryplus3ListWriter) End() {
+	w.e.Bool(false)
 }
 
 // Type definition "dirlistplus3".
-
 type Dirlistplus3 struct {
-	Entries *Entryplus3
+	Entries Entryplus3List
 	Eof     bool
 }
 
-func (m *Dirlistplus3) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Entries
-		var m *Entryplus3
-		var isSet bool
-		isSet, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if isSet {
-			mParent := &m
-			var m Entryplus3
-			nField, err = m.ReadFrom(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			*mParent = &m
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Eof
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeDirlistplus3(d *wire.Decoder) (v Dirlistplus3) {
+	v.Entries = DecodeEntryplus3List(d)
+	v.Eof = d.Bool()
+	return v
 }
 
-func (m *Dirlistplus3) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Entries
-		if m == nil {
-			nField, err = runtime.WriteBool(w, false)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		} else {
-			nField, err = runtime.WriteBool(w, true)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			{
-				nField, err = m.WriteTo(w)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-	}
-	{
-		m := m.Eof
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Dirlistplus3Writer struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Dirlistplus3) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Entries
-		nTotal += 4
-		if m != nil {
-			nTotal += m.GetEncodedSizeBytes()
-		}
-	}
-	nTotal += 4
-	return
+func NewDirlistplus3Writer(e *wire.Encoder) Dirlistplus3Writer {
+	return Dirlistplus3Writer{e: e, start: e.Zero(0)}
+}
+
+func (w Dirlistplus3Writer) Entries() Entryplus3ListWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewEntryplus3ListWriter(e)
+}
+
+// AfterEntries returns a writer for the fields following Entries. It must
+// be called exactly once, after Entries has been written.
+func (w Dirlistplus3Writer) AfterEntries() Dirlistplus3AfterEntriesWriter {
+	return newDirlistplus3AfterEntriesWriter(w.e)
+}
+
+type Dirlistplus3AfterEntriesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newDirlistplus3AfterEntriesWriter(e *wire.Encoder) Dirlistplus3AfterEntriesWriter {
+	return Dirlistplus3AfterEntriesWriter{e: e, start: e.Zero(4)}
+}
+
+func (w Dirlistplus3AfterEntriesWriter) SetEof(v bool) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	e.Bool(v)
 }
 
 // Type definition "READDIRPLUS3resok".
-
 type Readdirplus3resok struct {
 	DirAttributes PostOpAttr
 	Cookieverf    [8]byte
 	Reply         Dirlistplus3
 }
 
-func (m *Readdirplus3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.DirAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.Cookieverf
-		nField, err = runtime.ReadFixedLengthOpaque(r, m[:])
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Reply
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeReaddirplus3resok(d *wire.Decoder) (v Readdirplus3resok) {
+	v.DirAttributes = DecodePostOpAttr(d)
+	v.Cookieverf = DecodeCookieverf3(d)
+	v.Reply = DecodeDirlistplus3(d)
+	return v
 }
 
-func (m *Readdirplus3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.DirAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Cookieverf
-		nField, err = runtime.WriteFixedLengthOpaque(w, m[:])
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Reply
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Readdirplus3resokWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Readdirplus3resok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.DirAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	nTotal += 8
-	{
-		m := &m.Reply
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewReaddirplus3resokWriter(e *wire.Encoder) Readdirplus3resokWriter {
+	return Readdirplus3resokWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Readdirplus3resokWriter) DirAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
+}
+
+// AfterDirAttributes returns a writer for the fields following DirAttributes. It must
+// be called exactly once, after DirAttributes has been written.
+func (w Readdirplus3resokWriter) AfterDirAttributes() Readdirplus3resokAfterDirAttributesWriter {
+	return newReaddirplus3resokAfterDirAttributesWriter(w.e)
+}
+
+type Readdirplus3resokAfterDirAttributesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newReaddirplus3resokAfterDirAttributesWriter(e *wire.Encoder) Readdirplus3resokAfterDirAttributesWriter {
+	return Readdirplus3resokAfterDirAttributesWriter{e: e, start: e.Zero(8)}
+}
+
+func (w Readdirplus3resokAfterDirAttributesWriter) SetCookieverf(v [8]byte) {
+	p := w.e.Patch(w.start, 8)
+	e := &p
+	EncodeCookieverf3(e, v)
+}
+
+func (w Readdirplus3resokAfterDirAttributesWriter) Reply() Dirlistplus3Writer {
+	e := w.e
+	e.Truncate(w.start + 8)
+	return NewDirlistplus3Writer(e)
 }
 
 // Type definition "READDIRPLUS3resfail".
-
 type Readdirplus3resfail struct {
 	DirAttributes PostOpAttr
 }
 
-func (m *Readdirplus3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.DirAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeReaddirplus3resfail(d *wire.Decoder) (v Readdirplus3resfail) {
+	v.DirAttributes = DecodePostOpAttr(d)
+	return v
 }
 
-func (m *Readdirplus3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.DirAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Readdirplus3resfailWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Readdirplus3resfail) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.DirAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewReaddirplus3resfailWriter(e *wire.Encoder) Readdirplus3resfailWriter {
+	return Readdirplus3resfailWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Readdirplus3resfailWriter) DirAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
 }
 
 // Type definition "READDIRPLUS3res".
 
-type Readdirplus3res interface {
-	isReaddirplus3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Readdirplus3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadReaddirplus3res(r io.Reader) (m Readdirplus3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeReaddirplus3res(d *wire.Decoder) (v Readdirplus3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Readdirplus3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Readdirplus3resok
+		v = DecodeReaddirplus3resok(d)
+		_ = v
 	default:
-		var mArm Readdirplus3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			{
-				m := &m.Resfail
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Readdirplus3resfail
+		v = DecodeReaddirplus3resfail(d)
+		_ = v
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readReaddirplus3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Readdirplus3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Readdirplus3res) AsNFS3_OK() (a Readdirplus3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeReaddirplus3resok(d)
+	return a, true
 }
 
-func writeReaddirplus3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Readdirplus3res) AsDefault() (a Readdirplus3resfail, ok bool) {
+	switch v.discriminant {
+	case 0:
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeReaddirplus3resfail(d)
+	return a, true
 }
 
-const readdirplus3resStatusEncodedSizeBytes = 4
-
-type Readdirplus3res_NFS3_OK struct {
-	Resok Readdirplus3resok
+// Readdirplus3resVisitor can be used to process all possible values of Readdirplus3res.
+type Readdirplus3resVisitor interface {
+	NFS3_OK(Readdirplus3resok)
+	Default(Nfsstat3, Readdirplus3resfail)
 }
 
-func (m *Readdirplus3res_NFS3_OK) isReaddirplus3res() {}
-
-func (m *Readdirplus3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Readdirplus3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Readdirplus3res) Visit(visitor Readdirplus3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
+	default:
+		a, _ := v.AsDefault()
+		visitor.Default(v.discriminant, a)
 	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *Readdirplus3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resok
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Readdirplus3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Readdirplus3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Readdirplus3res_default struct {
-	Status  Nfsstat3
-	Resfail Readdirplus3resfail
+func NewReaddirplus3resWriter(e *wire.Encoder) Readdirplus3resWriter {
+	return Readdirplus3resWriter{e: e, start: e.Len()}
 }
 
-func (m *Readdirplus3res_default) isReaddirplus3res() {}
-
-func (m *Readdirplus3res_default) GetStatus() Nfsstat3 {
-	return m.Status
+func (w Readdirplus3resWriter) NFS3_OK() Readdirplus3resokWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	return NewReaddirplus3resokWriter(e)
 }
 
-func (m *Readdirplus3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resfail
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Readdirplus3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resfail
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Readdirplus3resWriter) Default(discriminant Nfsstat3) Readdirplus3resfailWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
+	return NewReaddirplus3resfailWriter(e)
 }
 
 // Type definition "FSSTAT3args".
-
 type Fsstat3args struct {
 	Fsroot NfsFh3
 }
 
-func (m *Fsstat3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Fsroot
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeFsstat3args(d *wire.Decoder) (v Fsstat3args) {
+	v.Fsroot = DecodeNfsFh3(d)
+	return v
 }
 
-func (m *Fsstat3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Fsroot
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeFsstat3args(e *wire.Encoder, v Fsstat3args) {
+	EncodeNfsFh3(e, v.Fsroot)
 }
 
-func (m *Fsstat3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.Fsroot
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+type Fsstat3argsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewFsstat3argsWriter(e *wire.Encoder) Fsstat3argsWriter {
+	return Fsstat3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Fsstat3argsWriter) Fsroot() NfsFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewNfsFh3Writer(e)
+}
+
+// WriteValue writes all fields at once.
+func (w Fsstat3argsWriter) WriteValue(v Fsstat3args) {
+	w.e.Truncate(w.start)
+	EncodeFsstat3args(w.e, v)
 }
 
 // Type definition "FSSTAT3resok".
-
 type Fsstat3resok struct {
 	ObjAttributes PostOpAttr
 	Tbytes        uint64
@@ -10735,382 +6999,207 @@ type Fsstat3resok struct {
 	Invarsec      uint32
 }
 
-func (m *Fsstat3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.ObjAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Tbytes
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Fbytes
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Abytes
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Tfiles
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Ffiles
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Afiles
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Invarsec
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeFsstat3resok(d *wire.Decoder) (v Fsstat3resok) {
+	v.ObjAttributes = DecodePostOpAttr(d)
+	v.Tbytes = DecodeSize3(d)
+	v.Fbytes = DecodeSize3(d)
+	v.Abytes = DecodeSize3(d)
+	v.Tfiles = DecodeSize3(d)
+	v.Ffiles = DecodeSize3(d)
+	v.Afiles = DecodeSize3(d)
+	v.Invarsec = DecodeUint32(d)
+	return v
 }
 
-func (m *Fsstat3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.ObjAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Tbytes
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Fbytes
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Abytes
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Tfiles
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Ffiles
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Afiles
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Invarsec
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Fsstat3resokWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Fsstat3resok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.ObjAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	nTotal += 8
-	nTotal += 8
-	nTotal += 8
-	nTotal += 8
-	nTotal += 8
-	nTotal += 8
-	nTotal += 4
-	return
+func NewFsstat3resokWriter(e *wire.Encoder) Fsstat3resokWriter {
+	return Fsstat3resokWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Fsstat3resokWriter) ObjAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
+}
+
+// AfterObjAttributes returns a writer for the fields following ObjAttributes. It must
+// be called exactly once, after ObjAttributes has been written.
+func (w Fsstat3resokWriter) AfterObjAttributes() Fsstat3resokAfterObjAttributesWriter {
+	return newFsstat3resokAfterObjAttributesWriter(w.e)
+}
+
+type Fsstat3resokAfterObjAttributesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newFsstat3resokAfterObjAttributesWriter(e *wire.Encoder) Fsstat3resokAfterObjAttributesWriter {
+	return Fsstat3resokAfterObjAttributesWriter{e: e, start: e.Zero(52)}
+}
+
+func (w Fsstat3resokAfterObjAttributesWriter) SetTbytes(v uint64) {
+	p := w.e.Patch(w.start, 8)
+	e := &p
+	EncodeSize3(e, v)
+}
+
+func (w Fsstat3resokAfterObjAttributesWriter) SetFbytes(v uint64) {
+	p := w.e.Patch(w.start+8, 8)
+	e := &p
+	EncodeSize3(e, v)
+}
+
+func (w Fsstat3resokAfterObjAttributesWriter) SetAbytes(v uint64) {
+	p := w.e.Patch(w.start+16, 8)
+	e := &p
+	EncodeSize3(e, v)
+}
+
+func (w Fsstat3resokAfterObjAttributesWriter) SetTfiles(v uint64) {
+	p := w.e.Patch(w.start+24, 8)
+	e := &p
+	EncodeSize3(e, v)
+}
+
+func (w Fsstat3resokAfterObjAttributesWriter) SetFfiles(v uint64) {
+	p := w.e.Patch(w.start+32, 8)
+	e := &p
+	EncodeSize3(e, v)
+}
+
+func (w Fsstat3resokAfterObjAttributesWriter) SetAfiles(v uint64) {
+	p := w.e.Patch(w.start+40, 8)
+	e := &p
+	EncodeSize3(e, v)
+}
+
+func (w Fsstat3resokAfterObjAttributesWriter) SetInvarsec(v uint32) {
+	p := w.e.Patch(w.start+48, 4)
+	e := &p
+	EncodeUint32(e, v)
 }
 
 // Type definition "FSSTAT3resfail".
-
 type Fsstat3resfail struct {
 	ObjAttributes PostOpAttr
 }
 
-func (m *Fsstat3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.ObjAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeFsstat3resfail(d *wire.Decoder) (v Fsstat3resfail) {
+	v.ObjAttributes = DecodePostOpAttr(d)
+	return v
 }
 
-func (m *Fsstat3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.ObjAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Fsstat3resfailWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Fsstat3resfail) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.ObjAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewFsstat3resfailWriter(e *wire.Encoder) Fsstat3resfailWriter {
+	return Fsstat3resfailWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Fsstat3resfailWriter) ObjAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
 }
 
 // Type definition "FSSTAT3res".
 
-type Fsstat3res interface {
-	isFsstat3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Fsstat3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadFsstat3res(r io.Reader) (m Fsstat3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeFsstat3res(d *wire.Decoder) (v Fsstat3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Fsstat3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Fsstat3resok
+		v = DecodeFsstat3resok(d)
+		_ = v
 	default:
-		var mArm Fsstat3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			{
-				m := &m.Resfail
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Fsstat3resfail
+		v = DecodeFsstat3resfail(d)
+		_ = v
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readFsstat3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Fsstat3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Fsstat3res) AsNFS3_OK() (a Fsstat3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeFsstat3resok(d)
+	return a, true
 }
 
-func writeFsstat3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Fsstat3res) AsDefault() (a Fsstat3resfail, ok bool) {
+	switch v.discriminant {
+	case 0:
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeFsstat3resfail(d)
+	return a, true
 }
 
-const fsstat3resStatusEncodedSizeBytes = 4
-
-type Fsstat3res_NFS3_OK struct {
-	Resok Fsstat3resok
+// Fsstat3resVisitor can be used to process all possible values of Fsstat3res.
+type Fsstat3resVisitor interface {
+	NFS3_OK(Fsstat3resok)
+	Default(Nfsstat3, Fsstat3resfail)
 }
 
-func (m *Fsstat3res_NFS3_OK) isFsstat3res() {}
-
-func (m *Fsstat3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Fsstat3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Fsstat3res) Visit(visitor Fsstat3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
+	default:
+		a, _ := v.AsDefault()
+		visitor.Default(v.discriminant, a)
 	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *Fsstat3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resok
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Fsstat3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Fsstat3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Fsstat3res_default struct {
-	Status  Nfsstat3
-	Resfail Fsstat3resfail
+func NewFsstat3resWriter(e *wire.Encoder) Fsstat3resWriter {
+	return Fsstat3resWriter{e: e, start: e.Len()}
 }
 
-func (m *Fsstat3res_default) isFsstat3res() {}
-
-func (m *Fsstat3res_default) GetStatus() Nfsstat3 {
-	return m.Status
+func (w Fsstat3resWriter) NFS3_OK() Fsstat3resokWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	return NewFsstat3resokWriter(e)
 }
 
-func (m *Fsstat3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resfail
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Fsstat3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resfail
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Fsstat3resWriter) Default(discriminant Nfsstat3) Fsstat3resfailWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
+	return NewFsstat3resfailWriter(e)
 }
 
 const FSF3_LINK = 1
@@ -11122,49 +7211,41 @@ const FSF3_HOMOGENEOUS = 8
 const FSF3_CANSETTIME = 16
 
 // Type definition "FSINFO3args".
-
 type Fsinfo3args struct {
 	Fsroot NfsFh3
 }
 
-func (m *Fsinfo3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Fsroot
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeFsinfo3args(d *wire.Decoder) (v Fsinfo3args) {
+	v.Fsroot = DecodeNfsFh3(d)
+	return v
 }
 
-func (m *Fsinfo3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Fsroot
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeFsinfo3args(e *wire.Encoder, v Fsinfo3args) {
+	EncodeNfsFh3(e, v.Fsroot)
 }
 
-func (m *Fsinfo3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.Fsroot
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+type Fsinfo3argsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewFsinfo3argsWriter(e *wire.Encoder) Fsinfo3argsWriter {
+	return Fsinfo3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Fsinfo3argsWriter) Fsroot() NfsFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewNfsFh3Writer(e)
+}
+
+// WriteValue writes all fields at once.
+func (w Fsinfo3argsWriter) WriteValue(v Fsinfo3args) {
+	w.e.Truncate(w.start)
+	EncodeFsinfo3args(w.e, v)
 }
 
 // Type definition "FSINFO3resok".
-
 type Fsinfo3resok struct {
 	ObjAttributes PostOpAttr
 	Rtmax         uint32
@@ -11179,483 +7260,266 @@ type Fsinfo3resok struct {
 	Properties    uint32
 }
 
-func (m *Fsinfo3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.ObjAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Rtmax
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Rtpref
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Rtmult
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Wtmax
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Wtpref
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Wtmult
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Dtpref
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Maxfilesize
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.TimeDelta
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		mSave := &m.Properties
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeFsinfo3resok(d *wire.Decoder) (v Fsinfo3resok) {
+	v.ObjAttributes = DecodePostOpAttr(d)
+	v.Rtmax = DecodeUint32(d)
+	v.Rtpref = DecodeUint32(d)
+	v.Rtmult = DecodeUint32(d)
+	v.Wtmax = DecodeUint32(d)
+	v.Wtpref = DecodeUint32(d)
+	v.Wtmult = DecodeUint32(d)
+	v.Dtpref = DecodeUint32(d)
+	v.Maxfilesize = DecodeSize3(d)
+	v.TimeDelta = DecodeNfstime3(d)
+	v.Properties = DecodeUint32(d)
+	return v
 }
 
-func (m *Fsinfo3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.ObjAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Rtmax
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Rtpref
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Rtmult
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Wtmax
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Wtpref
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Wtmult
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Dtpref
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Maxfilesize
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.TimeDelta
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Properties
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Fsinfo3resokWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Fsinfo3resok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.ObjAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	nTotal += 4
-	nTotal += 4
-	nTotal += 4
-	nTotal += 4
-	nTotal += 4
-	nTotal += 4
-	nTotal += 4
-	nTotal += 8
-	nTotal += 8
-	nTotal += 4
-	return
+func NewFsinfo3resokWriter(e *wire.Encoder) Fsinfo3resokWriter {
+	return Fsinfo3resokWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Fsinfo3resokWriter) ObjAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
+}
+
+// AfterObjAttributes returns a writer for the fields following ObjAttributes. It must
+// be called exactly once, after ObjAttributes has been written.
+func (w Fsinfo3resokWriter) AfterObjAttributes() Fsinfo3resokAfterObjAttributesWriter {
+	return newFsinfo3resokAfterObjAttributesWriter(w.e)
+}
+
+type Fsinfo3resokAfterObjAttributesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newFsinfo3resokAfterObjAttributesWriter(e *wire.Encoder) Fsinfo3resokAfterObjAttributesWriter {
+	return Fsinfo3resokAfterObjAttributesWriter{e: e, start: e.Zero(48)}
+}
+
+func (w Fsinfo3resokAfterObjAttributesWriter) SetRtmax(v uint32) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	EncodeUint32(e, v)
+}
+
+func (w Fsinfo3resokAfterObjAttributesWriter) SetRtpref(v uint32) {
+	p := w.e.Patch(w.start+4, 4)
+	e := &p
+	EncodeUint32(e, v)
+}
+
+func (w Fsinfo3resokAfterObjAttributesWriter) SetRtmult(v uint32) {
+	p := w.e.Patch(w.start+8, 4)
+	e := &p
+	EncodeUint32(e, v)
+}
+
+func (w Fsinfo3resokAfterObjAttributesWriter) SetWtmax(v uint32) {
+	p := w.e.Patch(w.start+12, 4)
+	e := &p
+	EncodeUint32(e, v)
+}
+
+func (w Fsinfo3resokAfterObjAttributesWriter) SetWtpref(v uint32) {
+	p := w.e.Patch(w.start+16, 4)
+	e := &p
+	EncodeUint32(e, v)
+}
+
+func (w Fsinfo3resokAfterObjAttributesWriter) SetWtmult(v uint32) {
+	p := w.e.Patch(w.start+20, 4)
+	e := &p
+	EncodeUint32(e, v)
+}
+
+func (w Fsinfo3resokAfterObjAttributesWriter) SetDtpref(v uint32) {
+	p := w.e.Patch(w.start+24, 4)
+	e := &p
+	EncodeUint32(e, v)
+}
+
+func (w Fsinfo3resokAfterObjAttributesWriter) SetMaxfilesize(v uint64) {
+	p := w.e.Patch(w.start+28, 8)
+	e := &p
+	EncodeSize3(e, v)
+}
+
+func (w Fsinfo3resokAfterObjAttributesWriter) SetTimeDelta(v Nfstime3) {
+	p := w.e.Patch(w.start+36, 8)
+	e := &p
+	EncodeNfstime3(e, v)
+}
+
+func (w Fsinfo3resokAfterObjAttributesWriter) SetProperties(v uint32) {
+	p := w.e.Patch(w.start+44, 4)
+	e := &p
+	EncodeUint32(e, v)
 }
 
 // Type definition "FSINFO3resfail".
-
 type Fsinfo3resfail struct {
 	ObjAttributes PostOpAttr
 }
 
-func (m *Fsinfo3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.ObjAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeFsinfo3resfail(d *wire.Decoder) (v Fsinfo3resfail) {
+	v.ObjAttributes = DecodePostOpAttr(d)
+	return v
 }
 
-func (m *Fsinfo3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.ObjAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Fsinfo3resfailWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Fsinfo3resfail) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.ObjAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewFsinfo3resfailWriter(e *wire.Encoder) Fsinfo3resfailWriter {
+	return Fsinfo3resfailWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Fsinfo3resfailWriter) ObjAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
 }
 
 // Type definition "FSINFO3res".
 
-type Fsinfo3res interface {
-	isFsinfo3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Fsinfo3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadFsinfo3res(r io.Reader) (m Fsinfo3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeFsinfo3res(d *wire.Decoder) (v Fsinfo3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Fsinfo3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Fsinfo3resok
+		v = DecodeFsinfo3resok(d)
+		_ = v
 	default:
-		var mArm Fsinfo3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			{
-				m := &m.Resfail
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Fsinfo3resfail
+		v = DecodeFsinfo3resfail(d)
+		_ = v
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readFsinfo3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Fsinfo3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Fsinfo3res) AsNFS3_OK() (a Fsinfo3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeFsinfo3resok(d)
+	return a, true
 }
 
-func writeFsinfo3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Fsinfo3res) AsDefault() (a Fsinfo3resfail, ok bool) {
+	switch v.discriminant {
+	case 0:
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeFsinfo3resfail(d)
+	return a, true
 }
 
-const fsinfo3resStatusEncodedSizeBytes = 4
-
-type Fsinfo3res_NFS3_OK struct {
-	Resok Fsinfo3resok
+// Fsinfo3resVisitor can be used to process all possible values of Fsinfo3res.
+type Fsinfo3resVisitor interface {
+	NFS3_OK(Fsinfo3resok)
+	Default(Nfsstat3, Fsinfo3resfail)
 }
 
-func (m *Fsinfo3res_NFS3_OK) isFsinfo3res() {}
-
-func (m *Fsinfo3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Fsinfo3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Fsinfo3res) Visit(visitor Fsinfo3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
+	default:
+		a, _ := v.AsDefault()
+		visitor.Default(v.discriminant, a)
 	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *Fsinfo3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resok
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Fsinfo3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Fsinfo3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Fsinfo3res_default struct {
-	Status  Nfsstat3
-	Resfail Fsinfo3resfail
+func NewFsinfo3resWriter(e *wire.Encoder) Fsinfo3resWriter {
+	return Fsinfo3resWriter{e: e, start: e.Len()}
 }
 
-func (m *Fsinfo3res_default) isFsinfo3res() {}
-
-func (m *Fsinfo3res_default) GetStatus() Nfsstat3 {
-	return m.Status
+func (w Fsinfo3resWriter) NFS3_OK() Fsinfo3resokWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	return NewFsinfo3resokWriter(e)
 }
 
-func (m *Fsinfo3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resfail
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Fsinfo3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resfail
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Fsinfo3resWriter) Default(discriminant Nfsstat3) Fsinfo3resfailWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
+	return NewFsinfo3resfailWriter(e)
 }
 
 // Type definition "PATHCONF3args".
-
 type Pathconf3args struct {
 	Object NfsFh3
 }
 
-func (m *Pathconf3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Object
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodePathconf3args(d *wire.Decoder) (v Pathconf3args) {
+	v.Object = DecodeNfsFh3(d)
+	return v
 }
 
-func (m *Pathconf3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Object
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodePathconf3args(e *wire.Encoder, v Pathconf3args) {
+	EncodeNfsFh3(e, v.Object)
 }
 
-func (m *Pathconf3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.Object
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+type Pathconf3argsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewPathconf3argsWriter(e *wire.Encoder) Pathconf3argsWriter {
+	return Pathconf3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Pathconf3argsWriter) Object() NfsFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewNfsFh3Writer(e)
+}
+
+// WriteValue writes all fields at once.
+func (w Pathconf3argsWriter) WriteValue(v Pathconf3args) {
+	w.e.Truncate(w.start)
+	EncodePathconf3args(w.e, v)
 }
 
 // Type definition "PATHCONF3resok".
-
 type Pathconf3resok struct {
 	ObjAttributes   PostOpAttr
 	Linkmax         uint32
@@ -11666,708 +7530,433 @@ type Pathconf3resok struct {
 	CasePreserving  bool
 }
 
-func (m *Pathconf3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.ObjAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Linkmax
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.NameMax
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.NoTrunc
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.ChownRestricted
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.CaseInsensitive
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.CasePreserving
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodePathconf3resok(d *wire.Decoder) (v Pathconf3resok) {
+	v.ObjAttributes = DecodePostOpAttr(d)
+	v.Linkmax = DecodeUint32(d)
+	v.NameMax = DecodeUint32(d)
+	v.NoTrunc = d.Bool()
+	v.ChownRestricted = d.Bool()
+	v.CaseInsensitive = d.Bool()
+	v.CasePreserving = d.Bool()
+	return v
 }
 
-func (m *Pathconf3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.ObjAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Linkmax
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.NameMax
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.NoTrunc
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.ChownRestricted
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.CaseInsensitive
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.CasePreserving
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Pathconf3resokWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Pathconf3resok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.ObjAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	nTotal += 4
-	nTotal += 4
-	nTotal += 4
-	nTotal += 4
-	nTotal += 4
-	nTotal += 4
-	return
+func NewPathconf3resokWriter(e *wire.Encoder) Pathconf3resokWriter {
+	return Pathconf3resokWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Pathconf3resokWriter) ObjAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
+}
+
+// AfterObjAttributes returns a writer for the fields following ObjAttributes. It must
+// be called exactly once, after ObjAttributes has been written.
+func (w Pathconf3resokWriter) AfterObjAttributes() Pathconf3resokAfterObjAttributesWriter {
+	return newPathconf3resokAfterObjAttributesWriter(w.e)
+}
+
+type Pathconf3resokAfterObjAttributesWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newPathconf3resokAfterObjAttributesWriter(e *wire.Encoder) Pathconf3resokAfterObjAttributesWriter {
+	return Pathconf3resokAfterObjAttributesWriter{e: e, start: e.Zero(24)}
+}
+
+func (w Pathconf3resokAfterObjAttributesWriter) SetLinkmax(v uint32) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	EncodeUint32(e, v)
+}
+
+func (w Pathconf3resokAfterObjAttributesWriter) SetNameMax(v uint32) {
+	p := w.e.Patch(w.start+4, 4)
+	e := &p
+	EncodeUint32(e, v)
+}
+
+func (w Pathconf3resokAfterObjAttributesWriter) SetNoTrunc(v bool) {
+	p := w.e.Patch(w.start+8, 4)
+	e := &p
+	e.Bool(v)
+}
+
+func (w Pathconf3resokAfterObjAttributesWriter) SetChownRestricted(v bool) {
+	p := w.e.Patch(w.start+12, 4)
+	e := &p
+	e.Bool(v)
+}
+
+func (w Pathconf3resokAfterObjAttributesWriter) SetCaseInsensitive(v bool) {
+	p := w.e.Patch(w.start+16, 4)
+	e := &p
+	e.Bool(v)
+}
+
+func (w Pathconf3resokAfterObjAttributesWriter) SetCasePreserving(v bool) {
+	p := w.e.Patch(w.start+20, 4)
+	e := &p
+	e.Bool(v)
 }
 
 // Type definition "PATHCONF3resfail".
-
 type Pathconf3resfail struct {
 	ObjAttributes PostOpAttr
 }
 
-func (m *Pathconf3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.ObjAttributes
-		var m PostOpAttr
-		m, nField, err = ReadPostOpAttr(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodePathconf3resfail(d *wire.Decoder) (v Pathconf3resfail) {
+	v.ObjAttributes = DecodePostOpAttr(d)
+	return v
 }
 
-func (m *Pathconf3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.ObjAttributes
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Pathconf3resfailWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Pathconf3resfail) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.ObjAttributes
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewPathconf3resfailWriter(e *wire.Encoder) Pathconf3resfailWriter {
+	return Pathconf3resfailWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Pathconf3resfailWriter) ObjAttributes() PostOpAttrWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPostOpAttrWriter(e)
 }
 
 // Type definition "PATHCONF3res".
 
-type Pathconf3res interface {
-	isPathconf3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Pathconf3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadPathconf3res(r io.Reader) (m Pathconf3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodePathconf3res(d *wire.Decoder) (v Pathconf3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Pathconf3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Pathconf3resok
+		v = DecodePathconf3resok(d)
+		_ = v
 	default:
-		var mArm Pathconf3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			{
-				m := &m.Resfail
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Pathconf3resfail
+		v = DecodePathconf3resfail(d)
+		_ = v
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readPathconf3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Pathconf3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Pathconf3res) AsNFS3_OK() (a Pathconf3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodePathconf3resok(d)
+	return a, true
 }
 
-func writePathconf3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Pathconf3res) AsDefault() (a Pathconf3resfail, ok bool) {
+	switch v.discriminant {
+	case 0:
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodePathconf3resfail(d)
+	return a, true
 }
 
-const pathconf3resStatusEncodedSizeBytes = 4
-
-type Pathconf3res_NFS3_OK struct {
-	Resok Pathconf3resok
+// Pathconf3resVisitor can be used to process all possible values of Pathconf3res.
+type Pathconf3resVisitor interface {
+	NFS3_OK(Pathconf3resok)
+	Default(Nfsstat3, Pathconf3resfail)
 }
 
-func (m *Pathconf3res_NFS3_OK) isPathconf3res() {}
-
-func (m *Pathconf3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Pathconf3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Pathconf3res) Visit(visitor Pathconf3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
+	default:
+		a, _ := v.AsDefault()
+		visitor.Default(v.discriminant, a)
 	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *Pathconf3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resok
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Pathconf3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Pathconf3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Pathconf3res_default struct {
-	Status  Nfsstat3
-	Resfail Pathconf3resfail
+func NewPathconf3resWriter(e *wire.Encoder) Pathconf3resWriter {
+	return Pathconf3resWriter{e: e, start: e.Len()}
 }
 
-func (m *Pathconf3res_default) isPathconf3res() {}
-
-func (m *Pathconf3res_default) GetStatus() Nfsstat3 {
-	return m.Status
+func (w Pathconf3resWriter) NFS3_OK() Pathconf3resokWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	return NewPathconf3resokWriter(e)
 }
 
-func (m *Pathconf3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resfail
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Pathconf3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resfail
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Pathconf3resWriter) Default(discriminant Nfsstat3) Pathconf3resfailWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
+	return NewPathconf3resfailWriter(e)
 }
 
 // Type definition "COMMIT3args".
-
 type Commit3args struct {
 	File   NfsFh3
 	Offset uint64
 	Count  uint32
 }
 
-func (m *Commit3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.File
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		mSave := &m.Offset
-		var m uint64
-		m, nField, err = runtime.ReadUnsignedHyper(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Count
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return
+func DecodeCommit3args(d *wire.Decoder) (v Commit3args) {
+	v.File = DecodeNfsFh3(d)
+	v.Offset = DecodeOffset3(d)
+	v.Count = DecodeCount3(d)
+	return v
 }
 
-func (m *Commit3args) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.File
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Offset
-		nField, err = runtime.WriteUnsignedHyper(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Count
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func EncodeCommit3args(e *wire.Encoder, v Commit3args) {
+	EncodeNfsFh3(e, v.File)
+	EncodeOffset3(e, v.Offset)
+	EncodeCount3(e, v.Count)
 }
 
-func (m *Commit3args) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.File
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	nTotal += 8
-	nTotal += 4
-	return
+type Commit3argsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewCommit3argsWriter(e *wire.Encoder) Commit3argsWriter {
+	return Commit3argsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Commit3argsWriter) File() NfsFh3Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewNfsFh3Writer(e)
+}
+
+// AfterFile returns a writer for the fields following File. It must
+// be called exactly once, after File has been written.
+func (w Commit3argsWriter) AfterFile() Commit3argsAfterFileWriter {
+	return newCommit3argsAfterFileWriter(w.e)
+}
+
+type Commit3argsAfterFileWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newCommit3argsAfterFileWriter(e *wire.Encoder) Commit3argsAfterFileWriter {
+	return Commit3argsAfterFileWriter{e: e, start: e.Zero(12)}
+}
+
+func (w Commit3argsAfterFileWriter) SetOffset(v uint64) {
+	p := w.e.Patch(w.start, 8)
+	e := &p
+	EncodeOffset3(e, v)
+}
+
+func (w Commit3argsAfterFileWriter) SetCount(v uint32) {
+	p := w.e.Patch(w.start+8, 4)
+	e := &p
+	EncodeCount3(e, v)
+}
+
+// WriteValue writes all fields at once.
+func (w Commit3argsWriter) WriteValue(v Commit3args) {
+	w.e.Truncate(w.start)
+	EncodeCommit3args(w.e, v)
 }
 
 // Type definition "COMMIT3resok".
-
 type Commit3resok struct {
 	FileWcc WccData
 	Verf    [8]byte
 }
 
-func (m *Commit3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.FileWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Verf
-		nField, err = runtime.ReadFixedLengthOpaque(r, m[:])
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeCommit3resok(d *wire.Decoder) (v Commit3resok) {
+	v.FileWcc = DecodeWccData(d)
+	v.Verf = DecodeWriteverf3(d)
+	return v
 }
 
-func (m *Commit3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.FileWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Verf
-		nField, err = runtime.WriteFixedLengthOpaque(w, m[:])
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Commit3resokWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Commit3resok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.FileWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	nTotal += 8
-	return
+func NewCommit3resokWriter(e *wire.Encoder) Commit3resokWriter {
+	return Commit3resokWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Commit3resokWriter) FileWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
+}
+
+// AfterFileWcc returns a writer for the fields following FileWcc. It must
+// be called exactly once, after FileWcc has been written.
+func (w Commit3resokWriter) AfterFileWcc() Commit3resokAfterFileWccWriter {
+	return newCommit3resokAfterFileWccWriter(w.e)
+}
+
+type Commit3resokAfterFileWccWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newCommit3resokAfterFileWccWriter(e *wire.Encoder) Commit3resokAfterFileWccWriter {
+	return Commit3resokAfterFileWccWriter{e: e, start: e.Zero(8)}
+}
+
+func (w Commit3resokAfterFileWccWriter) SetVerf(v [8]byte) {
+	p := w.e.Patch(w.start, 8)
+	e := &p
+	EncodeWriteverf3(e, v)
 }
 
 // Type definition "COMMIT3resfail".
-
 type Commit3resfail struct {
 	FileWcc WccData
 }
 
-func (m *Commit3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.FileWcc
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+func DecodeCommit3resfail(d *wire.Decoder) (v Commit3resfail) {
+	v.FileWcc = DecodeWccData(d)
+	return v
 }
 
-func (m *Commit3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.FileWcc
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
+type Commit3resfailWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Commit3resfail) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := &m.FileWcc
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+func NewCommit3resfailWriter(e *wire.Encoder) Commit3resfailWriter {
+	return Commit3resfailWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Commit3resfailWriter) FileWcc() WccDataWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewWccDataWriter(e)
 }
 
 // Type definition "COMMIT3res".
 
-type Commit3res interface {
-	isCommit3res()
-	GetStatus() Nfsstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Commit3res struct {
+	discriminant Nfsstat3
+	arm          []byte
 }
 
-func ReadCommit3res(r io.Reader) (m Commit3res, nTotal int64, err error) {
-	var nField int64
-	var discriminant Nfsstat3
-	{
-		var m Nfsstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeCommit3res(d *wire.Decoder) (v Commit3res) {
+	v.discriminant = DecodeNfsstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Commit3res_NFS3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Resok
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Commit3resok
+		v = DecodeCommit3resok(d)
+		_ = v
 	default:
-		var mArm Commit3res_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			{
-				m := &m.Resfail
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Commit3resfail
+		v = DecodeCommit3resfail(d)
+		_ = v
 	}
-done:
-	return
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readCommit3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Commit3res) GetStatus() Nfsstat3 {
+	return v.discriminant
+}
+
+func (v Commit3res) AsNFS3_OK() (a Commit3resok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeCommit3resok(d)
+	return a, true
 }
 
-func writeCommit3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Commit3res) AsDefault() (a Commit3resfail, ok bool) {
+	switch v.discriminant {
+	case 0:
+		return a, ok
 	}
-done:
-	return
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeCommit3resfail(d)
+	return a, true
 }
 
-const commit3resStatusEncodedSizeBytes = 4
-
-type Commit3res_NFS3_OK struct {
-	Resok Commit3resok
+// Commit3resVisitor can be used to process all possible values of Commit3res.
+type Commit3resVisitor interface {
+	NFS3_OK(Commit3resok)
+	Default(Nfsstat3, Commit3resfail)
 }
 
-func (m *Commit3res_NFS3_OK) isCommit3res() {}
-
-func (m *Commit3res_NFS3_OK) GetStatus() Nfsstat3 {
-	return 0
-}
-
-func (m *Commit3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Nfsstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Commit3res) Visit(visitor Commit3resVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsNFS3_OK()
+		visitor.NFS3_OK(a)
+	default:
+		a, _ := v.AsDefault()
+		visitor.Default(v.discriminant, a)
 	}
-	{
-		m := &m.Resok
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
 }
 
-func (m *Commit3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resok
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Commit3resWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Commit3resWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Commit3res_default struct {
-	Status  Nfsstat3
-	Resfail Commit3resfail
+func NewCommit3resWriter(e *wire.Encoder) Commit3resWriter {
+	return Commit3resWriter{e: e, start: e.Len()}
 }
 
-func (m *Commit3res_default) isCommit3res() {}
-
-func (m *Commit3res_default) GetStatus() Nfsstat3 {
-	return m.Status
+func (w Commit3resWriter) NFS3_OK() Commit3resokWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, 0)
+	return NewCommit3resokWriter(e)
 }
 
-func (m *Commit3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Resfail
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return
-}
-
-func (m *Commit3res_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Resfail
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Commit3resWriter) Default(discriminant Nfsstat3) Commit3resfailWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeNfsstat3(e, discriminant)
+	return NewCommit3resfailWriter(e)
 }

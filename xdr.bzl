@@ -23,7 +23,9 @@ def _go_xdr_library_impl(ctx):
         transitive = [dep[XDRLibrary].import_roots for dep in ctx.attr.deps],
     )
 
-    out = ctx.actions.declare_file(ctx.attr.name + ".go")
+    # Place the output in a subdirectory, so that its name does not
+    # collide with that of a copy that is checked in.
+    out = ctx.actions.declare_file("%s/%s.go" % (ctx.attr.name, ctx.attr.name))
     args = ctx.actions.args()
     args.add_all(import_roots, before_each = "-I")
     args.add(short_src_path)

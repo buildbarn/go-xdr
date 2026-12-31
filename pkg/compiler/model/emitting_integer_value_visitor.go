@@ -1,23 +1,24 @@
 package model
 
 import (
+	"io"
 	"math/big"
 )
 
 type integerEmittingValueVisitor struct {
-	s sink
+	w io.StringWriter
 	r Resolver
 }
 
-func newIntegerEmittingValueVisitor(s sink, r Resolver) valueVisitor {
+func newIntegerEmittingValueVisitor(w io.StringWriter, r Resolver) valueVisitor {
 	return &integerEmittingValueVisitor{
-		s: s,
+		w: w,
 		r: r,
 	}
 }
 
 func (vv *integerEmittingValueVisitor) visitConstant(constant *big.Int) error {
-	vv.s.emitString(constant.String())
+	vv.w.WriteString(constant.String())
 	return nil
 }
 
@@ -26,6 +27,6 @@ func (vv *integerEmittingValueVisitor) visitIdentifier(name string) error {
 	if err != nil {
 		return err
 	}
-	vv.s.emitString(v.String())
+	vv.w.WriteString(v.String())
 	return nil
 }

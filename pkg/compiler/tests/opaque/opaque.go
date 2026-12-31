@@ -2,91 +2,44 @@
 package opaque
 
 import (
-	"io"
-
-	"github.com/buildbarn/go-xdr/pkg/runtime"
+	"github.com/buildbarn/go-xdr/pkg/wire"
 )
 
 // Type definition "opaque3".
 
 type Opaque3 = [3]byte
 
-func ReadOpaque3(r io.Reader, m *[3]byte) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.ReadFixedLengthOpaque(r, m[:])
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func DecodeOpaque3(d *wire.Decoder) (v [3]byte) {
+	d.FixedLengthOpaque(v[:])
+	return v
 }
 
-func WriteOpaque3(w io.Writer, m *[3]byte) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteFixedLengthOpaque(w, m[:])
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeOpaque3(e *wire.Encoder, v [3]byte) {
+	e.FixedLengthOpaque(v[:])
 }
-
-const Opaque3EncodedSizeBytes = 4
 
 // Type definition "opaque4".
 
 type Opaque4 = [4]byte
 
-func ReadOpaque4(r io.Reader, m *[4]byte) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.ReadFixedLengthOpaque(r, m[:])
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func DecodeOpaque4(d *wire.Decoder) (v [4]byte) {
+	d.FixedLengthOpaque(v[:])
+	return v
 }
 
-func WriteOpaque4(w io.Writer, m *[4]byte) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteFixedLengthOpaque(w, m[:])
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeOpaque4(e *wire.Encoder, v [4]byte) {
+	e.FixedLengthOpaque(v[:])
 }
-
-const Opaque4EncodedSizeBytes = 4
 
 // Type definition "opaque5".
 
 type Opaque5 = [5]byte
 
-func ReadOpaque5(r io.Reader, m *[5]byte) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.ReadFixedLengthOpaque(r, m[:])
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func DecodeOpaque5(d *wire.Decoder) (v [5]byte) {
+	d.FixedLengthOpaque(v[:])
+	return v
 }
 
-func WriteOpaque5(w io.Writer, m *[5]byte) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteFixedLengthOpaque(w, m[:])
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeOpaque5(e *wire.Encoder, v [5]byte) {
+	e.FixedLengthOpaque(v[:])
 }
-
-const Opaque5EncodedSizeBytes = 8

@@ -1,6 +1,25 @@
+load("@bazel_lib//lib:write_source_files.bzl", "write_source_files")
 load("@gazelle//:def.bzl", "gazelle")
 
 # gazelle:prefix github.com/buildbarn/go-xdr
 gazelle(
     name = "gazelle",
+)
+
+# Update all generated bindings that are checked in.
+write_source_files(
+    name = "write_bindings",
+    additional_update_targets = [
+        "//pkg/compiler/tests/floating_point:write_floating_point",
+        "//pkg/compiler/tests/nested:write_nested",
+        "//pkg/compiler/tests/opaque:write_opaque",
+        "//pkg/compiler/tests/optional:write_optional",
+        "//pkg/compiler/tests/rfc4506:write_rfc4506",
+        "//pkg/protocols/darwin_nfs_sys_prot:write_darwin_nfs_sys_prot_xdr",
+        "//pkg/protocols/mount:write_mount_xdr",
+        "//pkg/protocols/nfsv3:write_nfsv3_xdr",
+        "//pkg/protocols/nfsv4:write_nfsv4_xdr",
+        "//pkg/protocols/nlm:write_nlm_xdr",
+        "//pkg/protocols/rpcv2:write_rpcv2_xdr",
+    ],
 )

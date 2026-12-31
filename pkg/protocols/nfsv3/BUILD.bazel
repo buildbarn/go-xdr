@@ -1,11 +1,18 @@
 load("@rules_go//go:def.bzl", "go_library")
 load("//:xdr.bzl", "go_xdr_library")
+load("//tools:write_go_file.bzl", "write_go_file")
 
 go_xdr_library(
     name = "nfsv3_xdr",
     src = "nfsv3.x",
     visibility = ["//visibility:public"],
     deps = ["//pkg/protocols/rpcv2:rpcv2_xdr"],
+)
+
+write_go_file(
+    name = "write_nfsv3_xdr",
+    src = ":nfsv3_xdr",
+    out = "nfsv3_xdr.go",
 )
 
 go_library(
@@ -17,6 +24,6 @@ go_library(
     visibility = ["//visibility:public"],
     deps = [
         "//pkg/protocols/rpcv2",  # keep
-        "//pkg/runtime",  # keep
+        "//pkg/wire",  # keep
     ],
 )

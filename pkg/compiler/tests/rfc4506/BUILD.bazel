@@ -1,16 +1,17 @@
 load("@rules_go//go:def.bzl", "go_library", "go_test")
 load("//:xdr.bzl", "go_xdr_library")
-load("//pkg/compiler/tests:diff.bzl", "diff_test")
+load("//tools:write_go_file.bzl", "write_go_file")
 
 go_xdr_library(
     name = "rfc4506_generated",
     src = "rfc4506.x",
+    visibility = ["//pkg/compiler/tests:__subpackages__"],
 )
 
-diff_test(
-    name = "diff_test",
-    after = ":rfc4506_generated",
-    before = "rfc4506.go",
+write_go_file(
+    name = "write_rfc4506",
+    src = ":rfc4506_generated",
+    out = "rfc4506.go",
 )
 
 go_library(
@@ -18,7 +19,7 @@ go_library(
     srcs = ["rfc4506.go"],
     importpath = "github.com/buildbarn/go-xdr/pkg/compiler/tests/rfc4506",
     visibility = ["//visibility:public"],
-    deps = ["//pkg/runtime"],
+    deps = ["//pkg/wire"],
 )
 
 go_test(
@@ -26,6 +27,7 @@ go_test(
     srcs = ["rfc4506_test.go"],
     deps = [
         ":rfc4506",
+        "//pkg/wire",
         "@com_github_stretchr_testify//require",
     ],
 )
