@@ -40,7 +40,7 @@ func ReadBitmap(r io.Reader) (m []uint32, nTotal int64, err error) {
 		*mParent = append(*mParent, m)
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteBitmap(w io.Writer, m []uint32) (nTotal int64, err error) {
@@ -62,12 +62,12 @@ func WriteBitmap(w io.Writer, m []uint32) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetBitmapEncodedSizeBytes(m []uint32) (nTotal int) {
 	nTotal += 4 + 4*len(m)
-	return
+	return nTotal
 }
 
 // Type definition "component".
@@ -82,7 +82,7 @@ func ReadComponent(r io.Reader) (m string, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteComponent(w io.Writer, m string) (nTotal int64, err error) {
@@ -93,12 +93,12 @@ func WriteComponent(w io.Writer, m string) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetComponentEncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "pathname".
@@ -129,7 +129,7 @@ func ReadPathname(r io.Reader) (m []string, nTotal int64, err error) {
 		*mParent = append(*mParent, m)
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WritePathname(w io.Writer, m []string) (nTotal int64, err error) {
@@ -151,7 +151,7 @@ func WritePathname(w io.Writer, m []string) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetPathnameEncodedSizeBytes(m []string) (nTotal int) {
@@ -159,7 +159,7 @@ func GetPathnameEncodedSizeBytes(m []string) (nTotal int) {
 	for _, m := range m {
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "attrlist".
@@ -174,7 +174,7 @@ func ReadAttrlist(r io.Reader) (m []byte, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteAttrlist(w io.Writer, m []byte) (nTotal int64, err error) {
@@ -185,12 +185,12 @@ func WriteAttrlist(w io.Writer, m []byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetAttrlistEncodedSizeBytes(m []byte) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "nfstime32".
@@ -223,7 +223,7 @@ func (m *Nfstime32) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nfstime32) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -245,7 +245,7 @@ func (m *Nfstime32) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Nfstime32EncodedSizeBytes = 8
@@ -312,7 +312,7 @@ func (m *NfsFlagSet) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsFlagSet) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -356,7 +356,7 @@ func (m *NfsFlagSet) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsFlagSet) GetEncodedSizeBytes() (nTotal int) {
@@ -368,7 +368,7 @@ func (m *NfsFlagSet) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Value
 		nTotal += 4 + 4*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "nfs_lock_mode".
@@ -385,7 +385,7 @@ func (mParent *NfsLockMode) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m NfsLockMode) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -396,7 +396,7 @@ func (m NfsLockMode) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsLockModeEncodedSizeBytes = 4
@@ -443,7 +443,7 @@ func (m *NfsFsServerInfo) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsFsServerInfo) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -465,7 +465,7 @@ func (m *NfsFsServerInfo) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsFsServerInfo) GetEncodedSizeBytes() (nTotal int) {
@@ -474,7 +474,7 @@ func (m *NfsFsServerInfo) GetEncodedSizeBytes() (nTotal int) {
 		m := m.NfssiInfo
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "nfs_fs_server".
@@ -534,7 +534,7 @@ func (m *NfsFsServer) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsFsServer) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -575,7 +575,7 @@ func (m *NfsFsServer) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsFsServer) GetEncodedSizeBytes() (nTotal int) {
@@ -594,7 +594,7 @@ func (m *NfsFsServer) GetEncodedSizeBytes() (nTotal int) {
 		m := m.NfssServerInfo
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "nfs_fs_location".
@@ -658,7 +658,7 @@ func (m *NfsFsLocation) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsFsLocation) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -702,7 +702,7 @@ func (m *NfsFsLocation) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsFsLocation) GetEncodedSizeBytes() (nTotal int) {
@@ -720,7 +720,7 @@ func (m *NfsFsLocation) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += (len(m) + 7) &^ 3
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "nfs_fs_locations_info".
@@ -780,7 +780,7 @@ func (m *NfsFsLocationsInfo) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsFsLocationsInfo) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -821,7 +821,7 @@ func (m *NfsFsLocationsInfo) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsFsLocationsInfo) GetEncodedSizeBytes() (nTotal int) {
@@ -834,7 +834,7 @@ func (m *NfsFsLocationsInfo) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += (len(m) + 7) &^ 3
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "nfs_fs_locations".
@@ -882,7 +882,7 @@ func (m *NfsFsLocations) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsFsLocations) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -915,7 +915,7 @@ func (m *NfsFsLocations) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsFsLocations) GetEncodedSizeBytes() (nTotal int) {
@@ -930,7 +930,7 @@ func (m *NfsFsLocations) GetEncodedSizeBytes() (nTotal int) {
 		m := m.NfslLocationsInfo
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "nfs_mattr".
@@ -979,7 +979,7 @@ func (m *NfsMattr) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsMattr) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1012,7 +1012,7 @@ func (m *NfsMattr) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsMattr) GetEncodedSizeBytes() (nTotal int) {
@@ -1024,7 +1024,7 @@ func (m *NfsMattr) GetEncodedSizeBytes() (nTotal int) {
 		m := m.AttrVals
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "nfs_version_range".
@@ -1057,7 +1057,7 @@ func (m *NfsVersionRange) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsVersionRange) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1079,7 +1079,7 @@ func (m *NfsVersionRange) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsVersionRangeEncodedSizeBytes = 8
@@ -1098,7 +1098,7 @@ func (mParent *NfsSupportedKerberosEtypes) ReadFrom(r io.Reader) (nTotal int64, 
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m NfsSupportedKerberosEtypes) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1109,7 +1109,7 @@ func (m NfsSupportedKerberosEtypes) WriteTo(w io.Writer) (nTotal int64, err erro
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsSupportedKerberosEtypesEncodedSizeBytes = 4
@@ -1172,7 +1172,7 @@ func (m *NfsEtype) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsEtype) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1204,7 +1204,7 @@ func (m *NfsEtype) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsEtypeEncodedSizeBytes = 20
@@ -1223,7 +1223,7 @@ func (mParent *NfsReadlinkCacheMode) ReadFrom(r io.Reader) (nTotal int64, err er
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m NfsReadlinkCacheMode) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1234,7 +1234,7 @@ func (m NfsReadlinkCacheMode) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsReadlinkCacheModeEncodedSizeBytes = 4
@@ -1269,7 +1269,7 @@ func ReadNfsMattrFlags(r io.Reader, m *NfsFlagSet) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteNfsMattrFlags(w io.Writer, m *NfsFlagSet) (nTotal int64, err error) {
@@ -1280,12 +1280,12 @@ func WriteNfsMattrFlags(w io.Writer, m *NfsFlagSet) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetNfsMattrFlagsEncodedSizeBytes(m *NfsFlagSet) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "nfs_mattr_nfs_version".
@@ -1300,7 +1300,7 @@ func ReadNfsMattrNfsVersion(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrNfsVersion(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -1311,7 +1311,7 @@ func WriteNfsMattrNfsVersion(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrNfsVersionEncodedSizeBytes = 4
@@ -1328,7 +1328,7 @@ func ReadNfsMattrNfsMinorVersion(r io.Reader) (m uint32, nTotal int64, err error
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrNfsMinorVersion(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -1339,7 +1339,7 @@ func WriteNfsMattrNfsMinorVersion(w io.Writer, m uint32) (nTotal int64, err erro
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrNfsMinorVersionEncodedSizeBytes = 4
@@ -1356,7 +1356,7 @@ func ReadNfsMattrRsize(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrRsize(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -1367,7 +1367,7 @@ func WriteNfsMattrRsize(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrRsizeEncodedSizeBytes = 4
@@ -1384,7 +1384,7 @@ func ReadNfsMattrWsize(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrWsize(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -1395,7 +1395,7 @@ func WriteNfsMattrWsize(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrWsizeEncodedSizeBytes = 4
@@ -1412,7 +1412,7 @@ func ReadNfsMattrReaddirsize(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrReaddirsize(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -1423,7 +1423,7 @@ func WriteNfsMattrReaddirsize(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrReaddirsizeEncodedSizeBytes = 4
@@ -1440,7 +1440,7 @@ func ReadNfsMattrReadahead(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrReadahead(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -1451,7 +1451,7 @@ func WriteNfsMattrReadahead(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrReadaheadEncodedSizeBytes = 4
@@ -1468,7 +1468,7 @@ func ReadNfsMattrAcregmin(r io.Reader, m *Nfstime32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteNfsMattrAcregmin(w io.Writer, m *Nfstime32) (nTotal int64, err error) {
@@ -1479,7 +1479,7 @@ func WriteNfsMattrAcregmin(w io.Writer, m *Nfstime32) (nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrAcregminEncodedSizeBytes = 8
@@ -1496,7 +1496,7 @@ func ReadNfsMattrAcregmax(r io.Reader, m *Nfstime32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteNfsMattrAcregmax(w io.Writer, m *Nfstime32) (nTotal int64, err error) {
@@ -1507,7 +1507,7 @@ func WriteNfsMattrAcregmax(w io.Writer, m *Nfstime32) (nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrAcregmaxEncodedSizeBytes = 8
@@ -1524,7 +1524,7 @@ func ReadNfsMattrAcdirmin(r io.Reader, m *Nfstime32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteNfsMattrAcdirmin(w io.Writer, m *Nfstime32) (nTotal int64, err error) {
@@ -1535,7 +1535,7 @@ func WriteNfsMattrAcdirmin(w io.Writer, m *Nfstime32) (nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrAcdirminEncodedSizeBytes = 8
@@ -1552,7 +1552,7 @@ func ReadNfsMattrAcdirmax(r io.Reader, m *Nfstime32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteNfsMattrAcdirmax(w io.Writer, m *Nfstime32) (nTotal int64, err error) {
@@ -1563,7 +1563,7 @@ func WriteNfsMattrAcdirmax(w io.Writer, m *Nfstime32) (nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrAcdirmaxEncodedSizeBytes = 8
@@ -1580,7 +1580,7 @@ func ReadNfsMattrAcrootdirmin(r io.Reader, m *Nfstime32) (nTotal int64, err erro
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteNfsMattrAcrootdirmin(w io.Writer, m *Nfstime32) (nTotal int64, err error) {
@@ -1591,7 +1591,7 @@ func WriteNfsMattrAcrootdirmin(w io.Writer, m *Nfstime32) (nTotal int64, err err
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrAcrootdirminEncodedSizeBytes = 8
@@ -1608,7 +1608,7 @@ func ReadNfsMattrAcrootdirmax(r io.Reader, m *Nfstime32) (nTotal int64, err erro
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteNfsMattrAcrootdirmax(w io.Writer, m *Nfstime32) (nTotal int64, err error) {
@@ -1619,7 +1619,7 @@ func WriteNfsMattrAcrootdirmax(w io.Writer, m *Nfstime32) (nTotal int64, err err
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrAcrootdirmaxEncodedSizeBytes = 8
@@ -1636,7 +1636,7 @@ func ReadNfsMattrLockMode(r io.Reader) (m NfsLockMode, nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrLockMode(w io.Writer, m NfsLockMode) (nTotal int64, err error) {
@@ -1647,7 +1647,7 @@ func WriteNfsMattrLockMode(w io.Writer, m NfsLockMode) (nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrLockModeEncodedSizeBytes = 4
@@ -1680,7 +1680,7 @@ func ReadNfsMattrSecurity(r io.Reader) (m []uint32, nTotal int64, err error) {
 		*mParent = append(*mParent, m)
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrSecurity(w io.Writer, m []uint32) (nTotal int64, err error) {
@@ -1702,12 +1702,12 @@ func WriteNfsMattrSecurity(w io.Writer, m []uint32) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetNfsMattrSecurityEncodedSizeBytes(m []uint32) (nTotal int) {
 	nTotal += 4 + 4*len(m)
-	return
+	return nTotal
 }
 
 // Type definition "nfs_mattr_maxgrouplist".
@@ -1722,7 +1722,7 @@ func ReadNfsMattrMaxgrouplist(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrMaxgrouplist(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -1733,7 +1733,7 @@ func WriteNfsMattrMaxgrouplist(w io.Writer, m uint32) (nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrMaxgrouplistEncodedSizeBytes = 4
@@ -1750,7 +1750,7 @@ func ReadNfsMattrSocketType(r io.Reader) (m string, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrSocketType(w io.Writer, m string) (nTotal int64, err error) {
@@ -1761,12 +1761,12 @@ func WriteNfsMattrSocketType(w io.Writer, m string) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetNfsMattrSocketTypeEncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "nfs_mattr_nfs_port".
@@ -1781,7 +1781,7 @@ func ReadNfsMattrNfsPort(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrNfsPort(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -1792,7 +1792,7 @@ func WriteNfsMattrNfsPort(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrNfsPortEncodedSizeBytes = 4
@@ -1809,7 +1809,7 @@ func ReadNfsMattrMountPort(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrMountPort(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -1820,7 +1820,7 @@ func WriteNfsMattrMountPort(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrMountPortEncodedSizeBytes = 4
@@ -1837,7 +1837,7 @@ func ReadNfsMattrRequestTimeout(r io.Reader, m *Nfstime32) (nTotal int64, err er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteNfsMattrRequestTimeout(w io.Writer, m *Nfstime32) (nTotal int64, err error) {
@@ -1848,7 +1848,7 @@ func WriteNfsMattrRequestTimeout(w io.Writer, m *Nfstime32) (nTotal int64, err e
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrRequestTimeoutEncodedSizeBytes = 8
@@ -1865,7 +1865,7 @@ func ReadNfsMattrSoftRetryCount(r io.Reader) (m uint32, nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrSoftRetryCount(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -1876,7 +1876,7 @@ func WriteNfsMattrSoftRetryCount(w io.Writer, m uint32) (nTotal int64, err error
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrSoftRetryCountEncodedSizeBytes = 4
@@ -1893,7 +1893,7 @@ func ReadNfsMattrDeadTimeout(r io.Reader, m *Nfstime32) (nTotal int64, err error
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteNfsMattrDeadTimeout(w io.Writer, m *Nfstime32) (nTotal int64, err error) {
@@ -1904,7 +1904,7 @@ func WriteNfsMattrDeadTimeout(w io.Writer, m *Nfstime32) (nTotal int64, err erro
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrDeadTimeoutEncodedSizeBytes = 8
@@ -1921,7 +1921,7 @@ func ReadNfsMattrFh(r io.Reader) (m []byte, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrFh(w io.Writer, m []byte) (nTotal int64, err error) {
@@ -1932,12 +1932,12 @@ func WriteNfsMattrFh(w io.Writer, m []byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetNfsMattrFhEncodedSizeBytes(m []byte) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "nfs_mattr_fs_locations".
@@ -1952,7 +1952,7 @@ func ReadNfsMattrFsLocations(r io.Reader, m *NfsFsLocations) (nTotal int64, err 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteNfsMattrFsLocations(w io.Writer, m *NfsFsLocations) (nTotal int64, err error) {
@@ -1963,12 +1963,12 @@ func WriteNfsMattrFsLocations(w io.Writer, m *NfsFsLocations) (nTotal int64, err
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetNfsMattrFsLocationsEncodedSizeBytes(m *NfsFsLocations) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "nfs_mattr_mntflags".
@@ -1983,7 +1983,7 @@ func ReadNfsMattrMntflags(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrMntflags(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -1994,7 +1994,7 @@ func WriteNfsMattrMntflags(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrMntflagsEncodedSizeBytes = 4
@@ -2011,7 +2011,7 @@ func ReadNfsMattrMntfrom(r io.Reader) (m string, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrMntfrom(w io.Writer, m string) (nTotal int64, err error) {
@@ -2022,12 +2022,12 @@ func WriteNfsMattrMntfrom(w io.Writer, m string) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetNfsMattrMntfromEncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "nfs_mattr_realm".
@@ -2042,7 +2042,7 @@ func ReadNfsMattrRealm(r io.Reader) (m string, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrRealm(w io.Writer, m string) (nTotal int64, err error) {
@@ -2053,12 +2053,12 @@ func WriteNfsMattrRealm(w io.Writer, m string) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetNfsMattrRealmEncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "nfs_mattr_principal".
@@ -2073,7 +2073,7 @@ func ReadNfsMattrPrincipal(r io.Reader) (m string, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrPrincipal(w io.Writer, m string) (nTotal int64, err error) {
@@ -2084,12 +2084,12 @@ func WriteNfsMattrPrincipal(w io.Writer, m string) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetNfsMattrPrincipalEncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "nfs_mattr_svcpinc".
@@ -2104,7 +2104,7 @@ func ReadNfsMattrSvcpinc(r io.Reader) (m string, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrSvcpinc(w io.Writer, m string) (nTotal int64, err error) {
@@ -2115,12 +2115,12 @@ func WriteNfsMattrSvcpinc(w io.Writer, m string) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetNfsMattrSvcpincEncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "nfs_mattr_version_range".
@@ -2135,7 +2135,7 @@ func ReadNfsMattrVersionRange(r io.Reader, m *NfsVersionRange) (nTotal int64, er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteNfsMattrVersionRange(w io.Writer, m *NfsVersionRange) (nTotal int64, err error) {
@@ -2146,7 +2146,7 @@ func WriteNfsMattrVersionRange(w io.Writer, m *NfsVersionRange) (nTotal int64, e
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrVersionRangeEncodedSizeBytes = 8
@@ -2163,7 +2163,7 @@ func ReadNfsMattrKerbEtype(r io.Reader, m *NfsEtype) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteNfsMattrKerbEtype(w io.Writer, m *NfsEtype) (nTotal int64, err error) {
@@ -2174,7 +2174,7 @@ func WriteNfsMattrKerbEtype(w io.Writer, m *NfsEtype) (nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrKerbEtypeEncodedSizeBytes = 20
@@ -2191,7 +2191,7 @@ func ReadNfsMattrLocalNfsPort(r io.Reader) (m string, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrLocalNfsPort(w io.Writer, m string) (nTotal int64, err error) {
@@ -2202,12 +2202,12 @@ func WriteNfsMattrLocalNfsPort(w io.Writer, m string) (nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetNfsMattrLocalNfsPortEncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "nfs_mattr_local_mount_port".
@@ -2222,7 +2222,7 @@ func ReadNfsMattrLocalMountPort(r io.Reader) (m string, nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrLocalMountPort(w io.Writer, m string) (nTotal int64, err error) {
@@ -2233,12 +2233,12 @@ func WriteNfsMattrLocalMountPort(w io.Writer, m string) (nTotal int64, err error
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetNfsMattrLocalMountPortEncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "nfs_mattr_set_mount_owner".
@@ -2253,7 +2253,7 @@ func ReadNfsMattrSetMountOwner(r io.Reader) (m uint32, nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrSetMountOwner(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -2264,7 +2264,7 @@ func WriteNfsMattrSetMountOwner(w io.Writer, m uint32) (nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrSetMountOwnerEncodedSizeBytes = 4
@@ -2281,7 +2281,7 @@ func ReadNfsMattrReadlinkNocache(r io.Reader) (m NfsReadlinkCacheMode, nTotal in
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrReadlinkNocache(w io.Writer, m NfsReadlinkCacheMode) (nTotal int64, err error) {
@@ -2292,7 +2292,7 @@ func WriteNfsMattrReadlinkNocache(w io.Writer, m NfsReadlinkCacheMode) (nTotal i
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrReadlinkNocacheEncodedSizeBytes = 4
@@ -2309,7 +2309,7 @@ func ReadNfsMattrAccessCache(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsMattrAccessCache(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -2320,7 +2320,7 @@ func WriteNfsMattrAccessCache(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMattrAccessCacheEncodedSizeBytes = 4
@@ -2487,7 +2487,7 @@ func (m *NfsMountArgs) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsMountArgs) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -2525,7 +2525,7 @@ func (m *NfsMountArgs) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsMountArgs) GetEncodedSizeBytes() (nTotal int) {
@@ -2536,7 +2536,7 @@ func (m *NfsMountArgs) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.NfsMountAttrs
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "nfs_miattr_flags".
@@ -2551,7 +2551,7 @@ func ReadNfsMiattrFlags(r io.Reader, m *NfsFlagSet) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteNfsMiattrFlags(w io.Writer, m *NfsFlagSet) (nTotal int64, err error) {
@@ -2562,12 +2562,12 @@ func WriteNfsMiattrFlags(w io.Writer, m *NfsFlagSet) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetNfsMiattrFlagsEncodedSizeBytes(m *NfsFlagSet) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "nfs_miattr_cur_loc_index".
@@ -2587,7 +2587,7 @@ func ReadNfsMiattrCurLocIndex(r io.Reader, m *[4]uint32) (nTotal int64, err erro
 		mParent[i] = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteNfsMiattrCurLocIndex(w io.Writer, m *[4]uint32) (nTotal int64, err error) {
@@ -2600,7 +2600,7 @@ func WriteNfsMiattrCurLocIndex(w io.Writer, m *[4]uint32) (nTotal int64, err err
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsMiattrCurLocIndexEncodedSizeBytes = 16
@@ -2665,7 +2665,7 @@ func (m *NfsMiattr) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsMiattr) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -2698,7 +2698,7 @@ func (m *NfsMiattr) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsMiattr) GetEncodedSizeBytes() (nTotal int) {
@@ -2710,7 +2710,7 @@ func (m *NfsMiattr) GetEncodedSizeBytes() (nTotal int) {
 		m := m.AttrVals
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 const NFS_MOUNT_INFO_VERSION = 0
@@ -2758,7 +2758,7 @@ func (m *NfsMountInfo) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsMountInfo) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -2788,7 +2788,7 @@ func (m *NfsMountInfo) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsMountInfo) GetEncodedSizeBytes() (nTotal int) {
@@ -2798,5 +2798,5 @@ func (m *NfsMountInfo) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.NfsMountinfoAttrs
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }

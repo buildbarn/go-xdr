@@ -1,11 +1,18 @@
 load("@rules_go//go:def.bzl", "go_library")
 load("//:xdr.bzl", "go_xdr_library")
+load("//tools:write_go_file.bzl", "write_go_file")
 
 go_xdr_library(
     name = "nlm_xdr",
     src = "nlm.x",
     visibility = ["//visibility:public"],
     deps = ["//pkg/protocols/rpcv2:rpcv2_xdr"],
+)
+
+write_go_file(
+    name = "write_nlm_xdr",
+    src = ":nlm_xdr",
+    out = "nlm_xdr.go",
 )
 
 go_library(

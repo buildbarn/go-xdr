@@ -1,16 +1,16 @@
 load("@rules_go//go:def.bzl", "go_library")
 load("//:xdr.bzl", "go_xdr_library")
-load("//pkg/compiler/tests:diff.bzl", "diff_test")
+load("//tools:write_go_file.bzl", "write_go_file")
 
 go_xdr_library(
     name = "nested_generated",
     src = "nested.x",
 )
 
-diff_test(
-    name = "diff_test",
-    after = ":nested_generated",
-    before = "nested.go",
+write_go_file(
+    name = "write_nested",
+    src = ":nested_generated",
+    out = "nested.go",
 )
 
 go_library(

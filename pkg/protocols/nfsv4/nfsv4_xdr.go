@@ -22,7 +22,7 @@ func ReadInt32T(r io.Reader) (m int32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteInt32T(w io.Writer, m int32) (nTotal int64, err error) {
@@ -33,7 +33,7 @@ func WriteInt32T(w io.Writer, m int32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Int32TEncodedSizeBytes = 4
@@ -50,7 +50,7 @@ func ReadUint32T(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteUint32T(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -61,7 +61,7 @@ func WriteUint32T(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Uint32TEncodedSizeBytes = 4
@@ -78,7 +78,7 @@ func ReadInt64T(r io.Reader) (m, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteInt64T(w io.Writer, m int64) (nTotal int64, err error) {
@@ -89,7 +89,7 @@ func WriteInt64T(w io.Writer, m int64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Int64TEncodedSizeBytes = 8
@@ -106,7 +106,7 @@ func ReadUint64T(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteUint64T(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -117,7 +117,7 @@ func WriteUint64T(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Uint64TEncodedSizeBytes = 8
@@ -158,7 +158,7 @@ func (mParent *NfsFtype4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m NfsFtype4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -169,7 +169,7 @@ func (m NfsFtype4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsFtype4EncodedSizeBytes = 4
@@ -218,7 +218,7 @@ func (mParent *Nfsstat4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m Nfsstat4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -229,7 +229,7 @@ func (m Nfsstat4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Nfsstat4EncodedSizeBytes = 4
@@ -582,7 +582,7 @@ func ReadAttrlist4(r io.Reader) (m []byte, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteAttrlist4(w io.Writer, m []byte) (nTotal int64, err error) {
@@ -593,12 +593,12 @@ func WriteAttrlist4(w io.Writer, m []byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetAttrlist4EncodedSizeBytes(m []byte) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "bitmap4".
@@ -629,7 +629,7 @@ func ReadBitmap4(r io.Reader) (m []uint32, nTotal int64, err error) {
 		*mParent = append(*mParent, m)
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteBitmap4(w io.Writer, m []uint32) (nTotal int64, err error) {
@@ -651,12 +651,12 @@ func WriteBitmap4(w io.Writer, m []uint32) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetBitmap4EncodedSizeBytes(m []uint32) (nTotal int) {
 	nTotal += 4 + 4*len(m)
-	return
+	return nTotal
 }
 
 // Type definition "changeid4".
@@ -671,7 +671,7 @@ func ReadChangeid4(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteChangeid4(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -682,7 +682,7 @@ func WriteChangeid4(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Changeid4EncodedSizeBytes = 8
@@ -699,7 +699,7 @@ func ReadClientid4(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteClientid4(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -710,7 +710,7 @@ func WriteClientid4(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Clientid4EncodedSizeBytes = 8
@@ -727,7 +727,7 @@ func ReadCount4(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteCount4(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -738,7 +738,7 @@ func WriteCount4(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Count4EncodedSizeBytes = 4
@@ -755,7 +755,7 @@ func ReadLength4(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteLength4(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -766,7 +766,7 @@ func WriteLength4(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Length4EncodedSizeBytes = 8
@@ -783,7 +783,7 @@ func ReadMode4(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteMode4(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -794,7 +794,7 @@ func WriteMode4(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Mode4EncodedSizeBytes = 4
@@ -811,7 +811,7 @@ func ReadNfsCookie4(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsCookie4(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -822,7 +822,7 @@ func WriteNfsCookie4(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsCookie4EncodedSizeBytes = 8
@@ -839,7 +839,7 @@ func ReadNfsFh4(r io.Reader) (m []byte, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsFh4(w io.Writer, m []byte) (nTotal int64, err error) {
@@ -850,12 +850,12 @@ func WriteNfsFh4(w io.Writer, m []byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetNfsFh4EncodedSizeBytes(m []byte) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "offset4".
@@ -870,7 +870,7 @@ func ReadOffset4(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteOffset4(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -881,7 +881,7 @@ func WriteOffset4(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Offset4EncodedSizeBytes = 8
@@ -898,7 +898,7 @@ func ReadQop4(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteQop4(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -909,7 +909,7 @@ func WriteQop4(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Qop4EncodedSizeBytes = 4
@@ -926,7 +926,7 @@ func ReadSecOid4(r io.Reader) (m []byte, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteSecOid4(w io.Writer, m []byte) (nTotal int64, err error) {
@@ -937,12 +937,12 @@ func WriteSecOid4(w io.Writer, m []byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetSecOid4EncodedSizeBytes(m []byte) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "sequenceid4".
@@ -957,7 +957,7 @@ func ReadSequenceid4(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteSequenceid4(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -968,7 +968,7 @@ func WriteSequenceid4(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Sequenceid4EncodedSizeBytes = 4
@@ -985,7 +985,7 @@ func ReadSeqid4(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteSeqid4(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -996,7 +996,7 @@ func WriteSeqid4(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Seqid4EncodedSizeBytes = 4
@@ -1013,7 +1013,7 @@ func ReadSessionid4(r io.Reader, m *[16]byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteSessionid4(w io.Writer, m *[16]byte) (nTotal int64, err error) {
@@ -1024,7 +1024,7 @@ func WriteSessionid4(w io.Writer, m *[16]byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Sessionid4EncodedSizeBytes = 16
@@ -1041,7 +1041,7 @@ func ReadSlotid4(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteSlotid4(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -1052,7 +1052,7 @@ func WriteSlotid4(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Slotid4EncodedSizeBytes = 4
@@ -1069,7 +1069,7 @@ func ReadUtf8strCis(r io.Reader) (m string, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteUtf8strCis(w io.Writer, m string) (nTotal int64, err error) {
@@ -1080,12 +1080,12 @@ func WriteUtf8strCis(w io.Writer, m string) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetUtf8strCisEncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "utf8str_cs".
@@ -1100,7 +1100,7 @@ func ReadUtf8strCs(r io.Reader) (m string, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteUtf8strCs(w io.Writer, m string) (nTotal int64, err error) {
@@ -1111,12 +1111,12 @@ func WriteUtf8strCs(w io.Writer, m string) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetUtf8strCsEncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "utf8str_mixed".
@@ -1131,7 +1131,7 @@ func ReadUtf8strMixed(r io.Reader) (m string, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteUtf8strMixed(w io.Writer, m string) (nTotal int64, err error) {
@@ -1142,12 +1142,12 @@ func WriteUtf8strMixed(w io.Writer, m string) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetUtf8strMixedEncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "component4".
@@ -1162,7 +1162,7 @@ func ReadComponent4(r io.Reader) (m string, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteComponent4(w io.Writer, m string) (nTotal int64, err error) {
@@ -1173,12 +1173,12 @@ func WriteComponent4(w io.Writer, m string) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetComponent4EncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "linktext4".
@@ -1193,7 +1193,7 @@ func ReadLinktext4(r io.Reader) (m []byte, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteLinktext4(w io.Writer, m []byte) (nTotal int64, err error) {
@@ -1204,12 +1204,12 @@ func WriteLinktext4(w io.Writer, m []byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetLinktext4EncodedSizeBytes(m []byte) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "ascii_REQUIRED4".
@@ -1224,7 +1224,7 @@ func ReadAsciiRequired4(r io.Reader) (m string, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteAsciiRequired4(w io.Writer, m string) (nTotal int64, err error) {
@@ -1235,12 +1235,12 @@ func WriteAsciiRequired4(w io.Writer, m string) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetAsciiRequired4EncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "pathname4".
@@ -1271,7 +1271,7 @@ func ReadPathname4(r io.Reader) (m []string, nTotal int64, err error) {
 		*mParent = append(*mParent, m)
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WritePathname4(w io.Writer, m []string) (nTotal int64, err error) {
@@ -1293,7 +1293,7 @@ func WritePathname4(w io.Writer, m []string) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetPathname4EncodedSizeBytes(m []string) (nTotal int) {
@@ -1301,7 +1301,7 @@ func GetPathname4EncodedSizeBytes(m []string) (nTotal int) {
 	for _, m := range m {
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "verifier4".
@@ -1316,7 +1316,7 @@ func ReadVerifier4(r io.Reader, m *[8]byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteVerifier4(w io.Writer, m *[8]byte) (nTotal int64, err error) {
@@ -1327,7 +1327,7 @@ func WriteVerifier4(w io.Writer, m *[8]byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Verifier4EncodedSizeBytes = 8
@@ -1344,7 +1344,7 @@ func ReadSecret4(r io.Reader) (m string, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteSecret4(w io.Writer, m string) (nTotal int64, err error) {
@@ -1355,12 +1355,12 @@ func WriteSecret4(w io.Writer, m string) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetSecret4EncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "policy4".
@@ -1375,7 +1375,7 @@ func ReadPolicy4(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WritePolicy4(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -1386,7 +1386,7 @@ func WritePolicy4(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Policy4EncodedSizeBytes = 4
@@ -1421,7 +1421,7 @@ func (m *Nfstime4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nfstime4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1443,7 +1443,7 @@ func (m *Nfstime4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Nfstime4EncodedSizeBytes = 12
@@ -1462,7 +1462,7 @@ func (mParent *TimeHow4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m TimeHow4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1473,7 +1473,7 @@ func (m TimeHow4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const TimeHow4EncodedSizeBytes = 4
@@ -1533,7 +1533,7 @@ func ReadSettime4(r io.Reader) (m Settime4, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readSettime4SetIt(r io.Reader) (m TimeHow4, nTotal int64, err error) {
@@ -1544,7 +1544,7 @@ func readSettime4SetIt(r io.Reader) (m TimeHow4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeSettime4SetIt(w io.Writer, m TimeHow4) (nTotal int64, err error) {
@@ -1555,7 +1555,7 @@ func writeSettime4SetIt(w io.Writer, m TimeHow4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const settime4SetItEncodedSizeBytes = 4
@@ -1589,13 +1589,13 @@ func (m *Settime4_SET_TO_CLIENT_TIME4) WriteTo(w io.Writer) (nTotal int64, err e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Settime4_SET_TO_CLIENT_TIME4) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 12
-	return
+	return nTotal
 }
 
 type Settime4_default struct {
@@ -1619,12 +1619,12 @@ func (m *Settime4_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Settime4_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "nfs_lease4".
@@ -1639,7 +1639,7 @@ func ReadNfsLease4(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfsLease4(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -1650,7 +1650,7 @@ func WriteNfsLease4(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsLease4EncodedSizeBytes = 4
@@ -1685,7 +1685,7 @@ func (m *Fsid4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fsid4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1707,7 +1707,7 @@ func (m *Fsid4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fsid4EncodedSizeBytes = 16
@@ -1742,7 +1742,7 @@ func (m *ChangePolicy4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ChangePolicy4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1764,7 +1764,7 @@ func (m *ChangePolicy4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const ChangePolicy4EncodedSizeBytes = 16
@@ -1831,7 +1831,7 @@ func (m *FsLocation4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *FsLocation4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1875,7 +1875,7 @@ func (m *FsLocation4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *FsLocation4) GetEncodedSizeBytes() (nTotal int) {
@@ -1893,7 +1893,7 @@ func (m *FsLocation4) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += (len(m) + 7) &^ 3
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "fs_locations4".
@@ -1957,7 +1957,7 @@ func (m *FsLocations4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *FsLocations4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -2001,7 +2001,7 @@ func (m *FsLocations4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *FsLocations4) GetEncodedSizeBytes() (nTotal int) {
@@ -2019,7 +2019,7 @@ func (m *FsLocations4) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 const ACL4_SUPPORT_ALLOW_ACL = 1
@@ -2042,7 +2042,7 @@ func ReadAcetype4(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteAcetype4(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -2053,7 +2053,7 @@ func WriteAcetype4(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Acetype4EncodedSizeBytes = 4
@@ -2078,7 +2078,7 @@ func ReadAceflag4(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteAceflag4(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -2089,7 +2089,7 @@ func WriteAceflag4(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Aceflag4EncodedSizeBytes = 4
@@ -2122,7 +2122,7 @@ func ReadAcemask4(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteAcemask4(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -2133,7 +2133,7 @@ func WriteAcemask4(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Acemask4EncodedSizeBytes = 4
@@ -2234,7 +2234,7 @@ func (m *Nfsace4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nfsace4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -2272,7 +2272,7 @@ func (m *Nfsace4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nfsace4) GetEncodedSizeBytes() (nTotal int) {
@@ -2283,7 +2283,7 @@ func (m *Nfsace4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Who
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "aclflag4".
@@ -2298,7 +2298,7 @@ func ReadAclflag4(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteAclflag4(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -2309,7 +2309,7 @@ func WriteAclflag4(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Aclflag4EncodedSizeBytes = 4
@@ -2365,7 +2365,7 @@ func (m *Nfsacl41) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nfsacl41) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -2398,7 +2398,7 @@ func (m *Nfsacl41) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nfsacl41) GetEncodedSizeBytes() (nTotal int) {
@@ -2410,7 +2410,7 @@ func (m *Nfsacl41) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 const MODE4_SUID = 2048
@@ -2467,7 +2467,7 @@ func (m *ModeMasked4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ModeMasked4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -2489,7 +2489,7 @@ func (m *ModeMasked4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const ModeMasked4EncodedSizeBytes = 8
@@ -2524,7 +2524,7 @@ func (m *Specdata4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Specdata4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -2546,7 +2546,7 @@ func (m *Specdata4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Specdata4EncodedSizeBytes = 8
@@ -2591,7 +2591,7 @@ func (m *Netaddr4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Netaddr4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -2613,7 +2613,7 @@ func (m *Netaddr4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Netaddr4) GetEncodedSizeBytes() (nTotal int) {
@@ -2625,7 +2625,7 @@ func (m *Netaddr4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.NaRAddr
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "nfs_impl_id4".
@@ -2667,7 +2667,7 @@ func (m *NfsImplId4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsImplId4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -2697,7 +2697,7 @@ func (m *NfsImplId4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsImplId4) GetEncodedSizeBytes() (nTotal int) {
@@ -2710,7 +2710,7 @@ func (m *NfsImplId4) GetEncodedSizeBytes() (nTotal int) {
 		nTotal += (len(m) + 7) &^ 3
 	}
 	nTotal += 12
-	return
+	return nTotal
 }
 
 // Type definition "stateid4".
@@ -2741,7 +2741,7 @@ func (m *Stateid4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Stateid4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -2763,7 +2763,7 @@ func (m *Stateid4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Stateid4EncodedSizeBytes = 16
@@ -2782,7 +2782,7 @@ func (mParent *Layouttype4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m Layouttype4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -2793,7 +2793,7 @@ func (m Layouttype4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Layouttype4EncodedSizeBytes = 4
@@ -2840,7 +2840,7 @@ func (m *LayoutContent4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *LayoutContent4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -2862,7 +2862,7 @@ func (m *LayoutContent4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *LayoutContent4) GetEncodedSizeBytes() (nTotal int) {
@@ -2871,7 +2871,7 @@ func (m *LayoutContent4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.LocBody
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "layouthint4".
@@ -2904,7 +2904,7 @@ func (m *Layouthint4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layouthint4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -2926,7 +2926,7 @@ func (m *Layouthint4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layouthint4) GetEncodedSizeBytes() (nTotal int) {
@@ -2935,7 +2935,7 @@ func (m *Layouthint4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.LohBody
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "layoutiomode4".
@@ -2952,7 +2952,7 @@ func (mParent *Layoutiomode4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m Layoutiomode4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -2963,7 +2963,7 @@ func (m Layoutiomode4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Layoutiomode4EncodedSizeBytes = 4
@@ -3030,7 +3030,7 @@ func (m *Layout4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layout4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -3068,7 +3068,7 @@ func (m *Layout4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layout4) GetEncodedSizeBytes() (nTotal int) {
@@ -3079,7 +3079,7 @@ func (m *Layout4) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.LoContent
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 const NFS4_DEVICEID4_SIZE = 16
@@ -3096,7 +3096,7 @@ func ReadDeviceid4(r io.Reader, m *[16]byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteDeviceid4(w io.Writer, m *[16]byte) (nTotal int64, err error) {
@@ -3107,7 +3107,7 @@ func WriteDeviceid4(w io.Writer, m *[16]byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Deviceid4EncodedSizeBytes = 16
@@ -3142,7 +3142,7 @@ func (m *DeviceAddr4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *DeviceAddr4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -3164,7 +3164,7 @@ func (m *DeviceAddr4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *DeviceAddr4) GetEncodedSizeBytes() (nTotal int) {
@@ -3173,7 +3173,7 @@ func (m *DeviceAddr4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.DaAddrBody
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "layoutupdate4".
@@ -3206,7 +3206,7 @@ func (m *Layoutupdate4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutupdate4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -3228,7 +3228,7 @@ func (m *Layoutupdate4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutupdate4) GetEncodedSizeBytes() (nTotal int) {
@@ -3237,7 +3237,7 @@ func (m *Layoutupdate4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.LouBody
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 const LAYOUT4_RET_REC_FILE = 1
@@ -3260,7 +3260,7 @@ func (mParent *LayoutreturnType4) ReadFrom(r io.Reader) (nTotal int64, err error
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m LayoutreturnType4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -3271,7 +3271,7 @@ func (m LayoutreturnType4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const LayoutreturnType4EncodedSizeBytes = 4
@@ -3338,7 +3338,7 @@ func (m *LayoutreturnFile4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *LayoutreturnFile4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -3376,7 +3376,7 @@ func (m *LayoutreturnFile4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *LayoutreturnFile4) GetEncodedSizeBytes() (nTotal int) {
@@ -3387,7 +3387,7 @@ func (m *LayoutreturnFile4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.LrfBody
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "layoutreturn4".
@@ -3436,7 +3436,7 @@ func ReadLayoutreturn4(r io.Reader) (m Layoutreturn4, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readLayoutreturn4LrReturntype(r io.Reader) (m LayoutreturnType4, nTotal int64, err error) {
@@ -3447,7 +3447,7 @@ func readLayoutreturn4LrReturntype(r io.Reader) (m LayoutreturnType4, nTotal int
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeLayoutreturn4LrReturntype(w io.Writer, m LayoutreturnType4) (nTotal int64, err error) {
@@ -3458,7 +3458,7 @@ func writeLayoutreturn4LrReturntype(w io.Writer, m LayoutreturnType4) (nTotal in
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const layoutreturn4LrReturntypeEncodedSizeBytes = 4
@@ -3492,7 +3492,7 @@ func (m *Layoutreturn4_LAYOUTRETURN4_FILE) WriteTo(w io.Writer) (nTotal int64, e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutreturn4_LAYOUTRETURN4_FILE) GetEncodedSizeBytes() (nTotal int) {
@@ -3501,7 +3501,7 @@ func (m *Layoutreturn4_LAYOUTRETURN4_FILE) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.LrLayout
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Layoutreturn4_default struct {
@@ -3525,12 +3525,12 @@ func (m *Layoutreturn4_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutreturn4_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "fs4_status_type".
@@ -3547,7 +3547,7 @@ func (mParent *Fs4StatusType) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m Fs4StatusType) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -3558,7 +3558,7 @@ func (m Fs4StatusType) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fs4StatusTypeEncodedSizeBytes = 4
@@ -3653,7 +3653,7 @@ func (m *Fs4Status) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fs4Status) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -3707,7 +3707,7 @@ func (m *Fs4Status) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fs4Status) GetEncodedSizeBytes() (nTotal int) {
@@ -3723,7 +3723,7 @@ func (m *Fs4Status) GetEncodedSizeBytes() (nTotal int) {
 	}
 	nTotal += 4
 	nTotal += 12
-	return
+	return nTotal
 }
 
 const TH4_READ_SIZE = 0
@@ -3746,7 +3746,7 @@ func ReadThreshold4ReadSize(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteThreshold4ReadSize(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -3757,7 +3757,7 @@ func WriteThreshold4ReadSize(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Threshold4ReadSizeEncodedSizeBytes = 8
@@ -3774,7 +3774,7 @@ func ReadThreshold4WriteSize(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteThreshold4WriteSize(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -3785,7 +3785,7 @@ func WriteThreshold4WriteSize(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Threshold4WriteSizeEncodedSizeBytes = 8
@@ -3802,7 +3802,7 @@ func ReadThreshold4ReadIosize(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteThreshold4ReadIosize(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -3813,7 +3813,7 @@ func WriteThreshold4ReadIosize(w io.Writer, m uint64) (nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Threshold4ReadIosizeEncodedSizeBytes = 8
@@ -3830,7 +3830,7 @@ func ReadThreshold4WriteIosize(r io.Reader) (m uint64, nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteThreshold4WriteIosize(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -3841,7 +3841,7 @@ func WriteThreshold4WriteIosize(w io.Writer, m uint64) (nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Threshold4WriteIosizeEncodedSizeBytes = 8
@@ -3903,7 +3903,7 @@ func (m *ThresholdItem4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ThresholdItem4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -3944,7 +3944,7 @@ func (m *ThresholdItem4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ThresholdItem4) GetEncodedSizeBytes() (nTotal int) {
@@ -3957,7 +3957,7 @@ func (m *ThresholdItem4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.ThiHintlist
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "mdsthreshold4".
@@ -3994,7 +3994,7 @@ func (m *Mdsthreshold4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mdsthreshold4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -4019,7 +4019,7 @@ func (m *Mdsthreshold4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mdsthreshold4) GetEncodedSizeBytes() (nTotal int) {
@@ -4030,7 +4030,7 @@ func (m *Mdsthreshold4) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 const RET4_DURATION_INFINITE = 18446744073709551615
@@ -4080,7 +4080,7 @@ func (m *RetentionGet4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *RetentionGet4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -4113,7 +4113,7 @@ func (m *RetentionGet4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *RetentionGet4) GetEncodedSizeBytes() (nTotal int) {
@@ -4122,7 +4122,7 @@ func (m *RetentionGet4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.RgBeginTime
 		nTotal += 4 + 12*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "retention_set4".
@@ -4171,7 +4171,7 @@ func (m *RetentionSet4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *RetentionSet4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -4204,7 +4204,7 @@ func (m *RetentionSet4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *RetentionSet4) GetEncodedSizeBytes() (nTotal int) {
@@ -4213,7 +4213,7 @@ func (m *RetentionSet4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.RsDuration
 		nTotal += 4 + 8*len(m)
 	}
-	return
+	return nTotal
 }
 
 const FSCHARSET_CAP4_CONTAINS_NON_UTF8 = 1
@@ -4232,7 +4232,7 @@ func ReadFsCharsetCap4(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFsCharsetCap4(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -4243,7 +4243,7 @@ func WriteFsCharsetCap4(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const FsCharsetCap4EncodedSizeBytes = 4
@@ -4262,7 +4262,7 @@ func (mParent *NetlocType4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m NetlocType4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -4273,7 +4273,7 @@ func (m NetlocType4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NetlocType4EncodedSizeBytes = 4
@@ -4363,7 +4363,7 @@ func ReadNetloc4(r io.Reader) (m Netloc4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readNetloc4NlType(r io.Reader) (m NetlocType4, nTotal int64, err error) {
@@ -4374,7 +4374,7 @@ func readNetloc4NlType(r io.Reader) (m NetlocType4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeNetloc4NlType(w io.Writer, m NetlocType4) (nTotal int64, err error) {
@@ -4385,7 +4385,7 @@ func writeNetloc4NlType(w io.Writer, m NetlocType4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const netloc4NlTypeEncodedSizeBytes = 4
@@ -4419,7 +4419,7 @@ func (m *Netloc4_NL4_NAME) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Netloc4_NL4_NAME) GetEncodedSizeBytes() (nTotal int) {
@@ -4428,7 +4428,7 @@ func (m *Netloc4_NL4_NAME) GetEncodedSizeBytes() (nTotal int) {
 		m := m.NlName
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 type Netloc4_NL4_URL struct {
@@ -4460,7 +4460,7 @@ func (m *Netloc4_NL4_URL) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Netloc4_NL4_URL) GetEncodedSizeBytes() (nTotal int) {
@@ -4469,7 +4469,7 @@ func (m *Netloc4_NL4_URL) GetEncodedSizeBytes() (nTotal int) {
 		m := m.NlUrl
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 type Netloc4_NL4_NETADDR struct {
@@ -4501,7 +4501,7 @@ func (m *Netloc4_NL4_NETADDR) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Netloc4_NL4_NETADDR) GetEncodedSizeBytes() (nTotal int) {
@@ -4510,7 +4510,7 @@ func (m *Netloc4_NL4_NETADDR) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.NlAddr
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "change_attr_type4".
@@ -4527,7 +4527,7 @@ func (mParent *ChangeAttrType4) ReadFrom(r io.Reader) (nTotal int64, err error) 
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m ChangeAttrType4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -4538,7 +4538,7 @@ func (m ChangeAttrType4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const ChangeAttrType4EncodedSizeBytes = 4
@@ -4591,7 +4591,7 @@ func (m *LabelformatSpec4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *LabelformatSpec4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -4613,7 +4613,7 @@ func (m *LabelformatSpec4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const LabelformatSpec4EncodedSizeBytes = 8
@@ -4646,7 +4646,7 @@ func (m *SecLabel4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SecLabel4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -4668,7 +4668,7 @@ func (m *SecLabel4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SecLabel4) GetEncodedSizeBytes() (nTotal int) {
@@ -4677,7 +4677,7 @@ func (m *SecLabel4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.SlaiData
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "copy_from_auth_priv".
@@ -4721,7 +4721,7 @@ func (m *CopyFromAuthPriv) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CopyFromAuthPriv) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -4751,7 +4751,7 @@ func (m *CopyFromAuthPriv) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CopyFromAuthPriv) GetEncodedSizeBytes() (nTotal int) {
@@ -4767,7 +4767,7 @@ func (m *CopyFromAuthPriv) GetEncodedSizeBytes() (nTotal int) {
 		m := m.CfapUsername
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "copy_to_auth_priv".
@@ -4827,7 +4827,7 @@ func (m *CopyToAuthPriv) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CopyToAuthPriv) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -4868,7 +4868,7 @@ func (m *CopyToAuthPriv) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CopyToAuthPriv) GetEncodedSizeBytes() (nTotal int) {
@@ -4887,7 +4887,7 @@ func (m *CopyToAuthPriv) GetEncodedSizeBytes() (nTotal int) {
 		m := m.CtapUsername
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "copy_confirm_auth_priv".
@@ -4920,7 +4920,7 @@ func (m *CopyConfirmAuthPriv) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CopyConfirmAuthPriv) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -4942,7 +4942,7 @@ func (m *CopyConfirmAuthPriv) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CopyConfirmAuthPriv) GetEncodedSizeBytes() (nTotal int) {
@@ -4954,7 +4954,7 @@ func (m *CopyConfirmAuthPriv) GetEncodedSizeBytes() (nTotal int) {
 		m := m.CcapUsername
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "app_data_block4".
@@ -5042,7 +5042,7 @@ func (m *AppDataBlock4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *AppDataBlock4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -5104,7 +5104,7 @@ func (m *AppDataBlock4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *AppDataBlock4) GetEncodedSizeBytes() (nTotal int) {
@@ -5118,7 +5118,7 @@ func (m *AppDataBlock4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.AdbPattern
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "data4".
@@ -5151,7 +5151,7 @@ func (m *Data4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Data4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -5173,7 +5173,7 @@ func (m *Data4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Data4) GetEncodedSizeBytes() (nTotal int) {
@@ -5182,7 +5182,7 @@ func (m *Data4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.DData
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "data_info4".
@@ -5215,7 +5215,7 @@ func (m *DataInfo4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *DataInfo4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -5237,7 +5237,7 @@ func (m *DataInfo4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const DataInfo4EncodedSizeBytes = 16
@@ -5256,7 +5256,7 @@ func (mParent *DataContent4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m DataContent4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -5267,7 +5267,7 @@ func (m DataContent4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const DataContent4EncodedSizeBytes = 4
@@ -5295,7 +5295,7 @@ func (mParent *StableHow4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m StableHow4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -5306,7 +5306,7 @@ func (m StableHow4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const StableHow4EncodedSizeBytes = 4
@@ -5388,7 +5388,7 @@ func (m *WriteResponse4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *WriteResponse4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -5437,7 +5437,7 @@ func (m *WriteResponse4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *WriteResponse4) GetEncodedSizeBytes() (nTotal int) {
@@ -5448,7 +5448,7 @@ func (m *WriteResponse4) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 8
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_supported_attrs".
@@ -5479,7 +5479,7 @@ func ReadFattr4SupportedAttrs(r io.Reader) (m []uint32, nTotal int64, err error)
 		*mParent = append(*mParent, m)
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4SupportedAttrs(w io.Writer, m []uint32) (nTotal int64, err error) {
@@ -5501,12 +5501,12 @@ func WriteFattr4SupportedAttrs(w io.Writer, m []uint32) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4SupportedAttrsEncodedSizeBytes(m []uint32) (nTotal int) {
 	nTotal += 4 + 4*len(m)
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_type".
@@ -5521,7 +5521,7 @@ func ReadFattr4Type(r io.Reader) (m NfsFtype4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4Type(w io.Writer, m NfsFtype4) (nTotal int64, err error) {
@@ -5532,7 +5532,7 @@ func WriteFattr4Type(w io.Writer, m NfsFtype4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4TypeEncodedSizeBytes = 4
@@ -5549,7 +5549,7 @@ func ReadFattr4FhExpireType(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4FhExpireType(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -5560,7 +5560,7 @@ func WriteFattr4FhExpireType(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4FhExpireTypeEncodedSizeBytes = 4
@@ -5577,7 +5577,7 @@ func ReadFattr4Change(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4Change(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -5588,7 +5588,7 @@ func WriteFattr4Change(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4ChangeEncodedSizeBytes = 8
@@ -5605,7 +5605,7 @@ func ReadFattr4Size(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4Size(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -5616,7 +5616,7 @@ func WriteFattr4Size(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4SizeEncodedSizeBytes = 8
@@ -5633,7 +5633,7 @@ func ReadFattr4LinkSupport(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4LinkSupport(w io.Writer, m bool) (nTotal int64, err error) {
@@ -5644,7 +5644,7 @@ func WriteFattr4LinkSupport(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4LinkSupportEncodedSizeBytes = 4
@@ -5661,7 +5661,7 @@ func ReadFattr4SymlinkSupport(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4SymlinkSupport(w io.Writer, m bool) (nTotal int64, err error) {
@@ -5672,7 +5672,7 @@ func WriteFattr4SymlinkSupport(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4SymlinkSupportEncodedSizeBytes = 4
@@ -5689,7 +5689,7 @@ func ReadFattr4NamedAttr(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4NamedAttr(w io.Writer, m bool) (nTotal int64, err error) {
@@ -5700,7 +5700,7 @@ func WriteFattr4NamedAttr(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4NamedAttrEncodedSizeBytes = 4
@@ -5717,7 +5717,7 @@ func ReadFattr4Fsid(r io.Reader, m *Fsid4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4Fsid(w io.Writer, m *Fsid4) (nTotal int64, err error) {
@@ -5728,7 +5728,7 @@ func WriteFattr4Fsid(w io.Writer, m *Fsid4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4FsidEncodedSizeBytes = 16
@@ -5745,7 +5745,7 @@ func ReadFattr4UniqueHandles(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4UniqueHandles(w io.Writer, m bool) (nTotal int64, err error) {
@@ -5756,7 +5756,7 @@ func WriteFattr4UniqueHandles(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4UniqueHandlesEncodedSizeBytes = 4
@@ -5773,7 +5773,7 @@ func ReadFattr4LeaseTime(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4LeaseTime(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -5784,7 +5784,7 @@ func WriteFattr4LeaseTime(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4LeaseTimeEncodedSizeBytes = 4
@@ -5801,7 +5801,7 @@ func ReadFattr4RdattrError(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4RdattrError(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -5812,7 +5812,7 @@ func WriteFattr4RdattrError(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4RdattrErrorEncodedSizeBytes = 4
@@ -5844,7 +5844,7 @@ func ReadFattr4Acl(r io.Reader) (m []Nfsace4, nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4Acl(w io.Writer, m []Nfsace4) (nTotal int64, err error) {
@@ -5866,7 +5866,7 @@ func WriteFattr4Acl(w io.Writer, m []Nfsace4) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4AclEncodedSizeBytes(m []Nfsace4) (nTotal int) {
@@ -5874,7 +5874,7 @@ func GetFattr4AclEncodedSizeBytes(m []Nfsace4) (nTotal int) {
 	for _, m := range m {
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_aclsupport".
@@ -5889,7 +5889,7 @@ func ReadFattr4Aclsupport(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4Aclsupport(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -5900,7 +5900,7 @@ func WriteFattr4Aclsupport(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4AclsupportEncodedSizeBytes = 4
@@ -5917,7 +5917,7 @@ func ReadFattr4Archive(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4Archive(w io.Writer, m bool) (nTotal int64, err error) {
@@ -5928,7 +5928,7 @@ func WriteFattr4Archive(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4ArchiveEncodedSizeBytes = 4
@@ -5945,7 +5945,7 @@ func ReadFattr4Cansettime(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4Cansettime(w io.Writer, m bool) (nTotal int64, err error) {
@@ -5956,7 +5956,7 @@ func WriteFattr4Cansettime(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4CansettimeEncodedSizeBytes = 4
@@ -5973,7 +5973,7 @@ func ReadFattr4CaseInsensitive(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4CaseInsensitive(w io.Writer, m bool) (nTotal int64, err error) {
@@ -5984,7 +5984,7 @@ func WriteFattr4CaseInsensitive(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4CaseInsensitiveEncodedSizeBytes = 4
@@ -6001,7 +6001,7 @@ func ReadFattr4CasePreserving(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4CasePreserving(w io.Writer, m bool) (nTotal int64, err error) {
@@ -6012,7 +6012,7 @@ func WriteFattr4CasePreserving(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4CasePreservingEncodedSizeBytes = 4
@@ -6029,7 +6029,7 @@ func ReadFattr4ChownRestricted(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4ChownRestricted(w io.Writer, m bool) (nTotal int64, err error) {
@@ -6040,7 +6040,7 @@ func WriteFattr4ChownRestricted(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4ChownRestrictedEncodedSizeBytes = 4
@@ -6057,7 +6057,7 @@ func ReadFattr4Fileid(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4Fileid(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -6068,7 +6068,7 @@ func WriteFattr4Fileid(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4FileidEncodedSizeBytes = 8
@@ -6085,7 +6085,7 @@ func ReadFattr4FilesAvail(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4FilesAvail(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -6096,7 +6096,7 @@ func WriteFattr4FilesAvail(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4FilesAvailEncodedSizeBytes = 8
@@ -6113,7 +6113,7 @@ func ReadFattr4Filehandle(r io.Reader) (m []byte, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4Filehandle(w io.Writer, m []byte) (nTotal int64, err error) {
@@ -6124,12 +6124,12 @@ func WriteFattr4Filehandle(w io.Writer, m []byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4FilehandleEncodedSizeBytes(m []byte) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_files_free".
@@ -6144,7 +6144,7 @@ func ReadFattr4FilesFree(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4FilesFree(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -6155,7 +6155,7 @@ func WriteFattr4FilesFree(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4FilesFreeEncodedSizeBytes = 8
@@ -6172,7 +6172,7 @@ func ReadFattr4FilesTotal(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4FilesTotal(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -6183,7 +6183,7 @@ func WriteFattr4FilesTotal(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4FilesTotalEncodedSizeBytes = 8
@@ -6200,7 +6200,7 @@ func ReadFattr4FsLocations(r io.Reader, m *FsLocations4) (nTotal int64, err erro
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4FsLocations(w io.Writer, m *FsLocations4) (nTotal int64, err error) {
@@ -6211,12 +6211,12 @@ func WriteFattr4FsLocations(w io.Writer, m *FsLocations4) (nTotal int64, err err
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4FsLocationsEncodedSizeBytes(m *FsLocations4) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_hidden".
@@ -6231,7 +6231,7 @@ func ReadFattr4Hidden(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4Hidden(w io.Writer, m bool) (nTotal int64, err error) {
@@ -6242,7 +6242,7 @@ func WriteFattr4Hidden(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4HiddenEncodedSizeBytes = 4
@@ -6259,7 +6259,7 @@ func ReadFattr4Homogeneous(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4Homogeneous(w io.Writer, m bool) (nTotal int64, err error) {
@@ -6270,7 +6270,7 @@ func WriteFattr4Homogeneous(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4HomogeneousEncodedSizeBytes = 4
@@ -6287,7 +6287,7 @@ func ReadFattr4Maxfilesize(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4Maxfilesize(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -6298,7 +6298,7 @@ func WriteFattr4Maxfilesize(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4MaxfilesizeEncodedSizeBytes = 8
@@ -6315,7 +6315,7 @@ func ReadFattr4Maxlink(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4Maxlink(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -6326,7 +6326,7 @@ func WriteFattr4Maxlink(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4MaxlinkEncodedSizeBytes = 4
@@ -6343,7 +6343,7 @@ func ReadFattr4Maxname(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4Maxname(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -6354,7 +6354,7 @@ func WriteFattr4Maxname(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4MaxnameEncodedSizeBytes = 4
@@ -6371,7 +6371,7 @@ func ReadFattr4Maxread(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4Maxread(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -6382,7 +6382,7 @@ func WriteFattr4Maxread(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4MaxreadEncodedSizeBytes = 8
@@ -6399,7 +6399,7 @@ func ReadFattr4Maxwrite(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4Maxwrite(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -6410,7 +6410,7 @@ func WriteFattr4Maxwrite(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4MaxwriteEncodedSizeBytes = 8
@@ -6427,7 +6427,7 @@ func ReadFattr4Mimetype(r io.Reader) (m string, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4Mimetype(w io.Writer, m string) (nTotal int64, err error) {
@@ -6438,12 +6438,12 @@ func WriteFattr4Mimetype(w io.Writer, m string) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4MimetypeEncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_mode".
@@ -6458,7 +6458,7 @@ func ReadFattr4Mode(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4Mode(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -6469,7 +6469,7 @@ func WriteFattr4Mode(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4ModeEncodedSizeBytes = 4
@@ -6486,7 +6486,7 @@ func ReadFattr4ModeSetMasked(r io.Reader, m *ModeMasked4) (nTotal int64, err err
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4ModeSetMasked(w io.Writer, m *ModeMasked4) (nTotal int64, err error) {
@@ -6497,7 +6497,7 @@ func WriteFattr4ModeSetMasked(w io.Writer, m *ModeMasked4) (nTotal int64, err er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4ModeSetMaskedEncodedSizeBytes = 8
@@ -6514,7 +6514,7 @@ func ReadFattr4MountedOnFileid(r io.Reader) (m uint64, nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4MountedOnFileid(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -6525,7 +6525,7 @@ func WriteFattr4MountedOnFileid(w io.Writer, m uint64) (nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4MountedOnFileidEncodedSizeBytes = 8
@@ -6542,7 +6542,7 @@ func ReadFattr4NoTrunc(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4NoTrunc(w io.Writer, m bool) (nTotal int64, err error) {
@@ -6553,7 +6553,7 @@ func WriteFattr4NoTrunc(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4NoTruncEncodedSizeBytes = 4
@@ -6570,7 +6570,7 @@ func ReadFattr4Numlinks(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4Numlinks(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -6581,7 +6581,7 @@ func WriteFattr4Numlinks(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4NumlinksEncodedSizeBytes = 4
@@ -6598,7 +6598,7 @@ func ReadFattr4Owner(r io.Reader) (m string, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4Owner(w io.Writer, m string) (nTotal int64, err error) {
@@ -6609,12 +6609,12 @@ func WriteFattr4Owner(w io.Writer, m string) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4OwnerEncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_owner_group".
@@ -6629,7 +6629,7 @@ func ReadFattr4OwnerGroup(r io.Reader) (m string, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4OwnerGroup(w io.Writer, m string) (nTotal int64, err error) {
@@ -6640,12 +6640,12 @@ func WriteFattr4OwnerGroup(w io.Writer, m string) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4OwnerGroupEncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_quota_avail_hard".
@@ -6660,7 +6660,7 @@ func ReadFattr4QuotaAvailHard(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4QuotaAvailHard(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -6671,7 +6671,7 @@ func WriteFattr4QuotaAvailHard(w io.Writer, m uint64) (nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4QuotaAvailHardEncodedSizeBytes = 8
@@ -6688,7 +6688,7 @@ func ReadFattr4QuotaAvailSoft(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4QuotaAvailSoft(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -6699,7 +6699,7 @@ func WriteFattr4QuotaAvailSoft(w io.Writer, m uint64) (nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4QuotaAvailSoftEncodedSizeBytes = 8
@@ -6716,7 +6716,7 @@ func ReadFattr4QuotaUsed(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4QuotaUsed(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -6727,7 +6727,7 @@ func WriteFattr4QuotaUsed(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4QuotaUsedEncodedSizeBytes = 8
@@ -6744,7 +6744,7 @@ func ReadFattr4Rawdev(r io.Reader, m *Specdata4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4Rawdev(w io.Writer, m *Specdata4) (nTotal int64, err error) {
@@ -6755,7 +6755,7 @@ func WriteFattr4Rawdev(w io.Writer, m *Specdata4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4RawdevEncodedSizeBytes = 8
@@ -6772,7 +6772,7 @@ func ReadFattr4SpaceAvail(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4SpaceAvail(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -6783,7 +6783,7 @@ func WriteFattr4SpaceAvail(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4SpaceAvailEncodedSizeBytes = 8
@@ -6800,7 +6800,7 @@ func ReadFattr4SpaceFree(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4SpaceFree(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -6811,7 +6811,7 @@ func WriteFattr4SpaceFree(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4SpaceFreeEncodedSizeBytes = 8
@@ -6828,7 +6828,7 @@ func ReadFattr4SpaceTotal(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4SpaceTotal(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -6839,7 +6839,7 @@ func WriteFattr4SpaceTotal(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4SpaceTotalEncodedSizeBytes = 8
@@ -6856,7 +6856,7 @@ func ReadFattr4SpaceUsed(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4SpaceUsed(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -6867,7 +6867,7 @@ func WriteFattr4SpaceUsed(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4SpaceUsedEncodedSizeBytes = 8
@@ -6884,7 +6884,7 @@ func ReadFattr4System(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4System(w io.Writer, m bool) (nTotal int64, err error) {
@@ -6895,7 +6895,7 @@ func WriteFattr4System(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4SystemEncodedSizeBytes = 4
@@ -6912,7 +6912,7 @@ func ReadFattr4TimeAccess(r io.Reader, m *Nfstime4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4TimeAccess(w io.Writer, m *Nfstime4) (nTotal int64, err error) {
@@ -6923,7 +6923,7 @@ func WriteFattr4TimeAccess(w io.Writer, m *Nfstime4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4TimeAccessEncodedSizeBytes = 12
@@ -6940,7 +6940,7 @@ func ReadFattr4TimeAccessSet(r io.Reader) (m Settime4, nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4TimeAccessSet(w io.Writer, m Settime4) (nTotal int64, err error) {
@@ -6951,12 +6951,12 @@ func WriteFattr4TimeAccessSet(w io.Writer, m Settime4) (nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4TimeAccessSetEncodedSizeBytes(m Settime4) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_time_backup".
@@ -6971,7 +6971,7 @@ func ReadFattr4TimeBackup(r io.Reader, m *Nfstime4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4TimeBackup(w io.Writer, m *Nfstime4) (nTotal int64, err error) {
@@ -6982,7 +6982,7 @@ func WriteFattr4TimeBackup(w io.Writer, m *Nfstime4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4TimeBackupEncodedSizeBytes = 12
@@ -6999,7 +6999,7 @@ func ReadFattr4TimeCreate(r io.Reader, m *Nfstime4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4TimeCreate(w io.Writer, m *Nfstime4) (nTotal int64, err error) {
@@ -7010,7 +7010,7 @@ func WriteFattr4TimeCreate(w io.Writer, m *Nfstime4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4TimeCreateEncodedSizeBytes = 12
@@ -7027,7 +7027,7 @@ func ReadFattr4TimeDelta(r io.Reader, m *Nfstime4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4TimeDelta(w io.Writer, m *Nfstime4) (nTotal int64, err error) {
@@ -7038,7 +7038,7 @@ func WriteFattr4TimeDelta(w io.Writer, m *Nfstime4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4TimeDeltaEncodedSizeBytes = 12
@@ -7055,7 +7055,7 @@ func ReadFattr4TimeMetadata(r io.Reader, m *Nfstime4) (nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4TimeMetadata(w io.Writer, m *Nfstime4) (nTotal int64, err error) {
@@ -7066,7 +7066,7 @@ func WriteFattr4TimeMetadata(w io.Writer, m *Nfstime4) (nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4TimeMetadataEncodedSizeBytes = 12
@@ -7083,7 +7083,7 @@ func ReadFattr4TimeModify(r io.Reader, m *Nfstime4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4TimeModify(w io.Writer, m *Nfstime4) (nTotal int64, err error) {
@@ -7094,7 +7094,7 @@ func WriteFattr4TimeModify(w io.Writer, m *Nfstime4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4TimeModifyEncodedSizeBytes = 12
@@ -7111,7 +7111,7 @@ func ReadFattr4TimeModifySet(r io.Reader) (m Settime4, nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4TimeModifySet(w io.Writer, m Settime4) (nTotal int64, err error) {
@@ -7122,12 +7122,12 @@ func WriteFattr4TimeModifySet(w io.Writer, m Settime4) (nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4TimeModifySetEncodedSizeBytes(m Settime4) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_suppattr_exclcreat".
@@ -7158,7 +7158,7 @@ func ReadFattr4SuppattrExclcreat(r io.Reader) (m []uint32, nTotal int64, err err
 		*mParent = append(*mParent, m)
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4SuppattrExclcreat(w io.Writer, m []uint32) (nTotal int64, err error) {
@@ -7180,12 +7180,12 @@ func WriteFattr4SuppattrExclcreat(w io.Writer, m []uint32) (nTotal int64, err er
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4SuppattrExclcreatEncodedSizeBytes(m []uint32) (nTotal int) {
 	nTotal += 4 + 4*len(m)
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_dir_notif_delay".
@@ -7200,7 +7200,7 @@ func ReadFattr4DirNotifDelay(r io.Reader, m *Nfstime4) (nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4DirNotifDelay(w io.Writer, m *Nfstime4) (nTotal int64, err error) {
@@ -7211,7 +7211,7 @@ func WriteFattr4DirNotifDelay(w io.Writer, m *Nfstime4) (nTotal int64, err error
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4DirNotifDelayEncodedSizeBytes = 12
@@ -7228,7 +7228,7 @@ func ReadFattr4DirentNotifDelay(r io.Reader, m *Nfstime4) (nTotal int64, err err
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4DirentNotifDelay(w io.Writer, m *Nfstime4) (nTotal int64, err error) {
@@ -7239,7 +7239,7 @@ func WriteFattr4DirentNotifDelay(w io.Writer, m *Nfstime4) (nTotal int64, err er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4DirentNotifDelayEncodedSizeBytes = 12
@@ -7272,7 +7272,7 @@ func ReadFattr4FsLayoutTypes(r io.Reader) (m []Layouttype4, nTotal int64, err er
 		*mParent = append(*mParent, m)
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4FsLayoutTypes(w io.Writer, m []Layouttype4) (nTotal int64, err error) {
@@ -7294,12 +7294,12 @@ func WriteFattr4FsLayoutTypes(w io.Writer, m []Layouttype4) (nTotal int64, err e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4FsLayoutTypesEncodedSizeBytes(m []Layouttype4) (nTotal int) {
 	nTotal += 4 + 4*len(m)
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_fs_status".
@@ -7314,7 +7314,7 @@ func ReadFattr4FsStatus(r io.Reader, m *Fs4Status) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4FsStatus(w io.Writer, m *Fs4Status) (nTotal int64, err error) {
@@ -7325,12 +7325,12 @@ func WriteFattr4FsStatus(w io.Writer, m *Fs4Status) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4FsStatusEncodedSizeBytes(m *Fs4Status) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_fs_charset_cap".
@@ -7345,7 +7345,7 @@ func ReadFattr4FsCharsetCap(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4FsCharsetCap(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -7356,7 +7356,7 @@ func WriteFattr4FsCharsetCap(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4FsCharsetCapEncodedSizeBytes = 4
@@ -7373,7 +7373,7 @@ func ReadFattr4LayoutAlignment(r io.Reader) (m uint32, nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4LayoutAlignment(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -7384,7 +7384,7 @@ func WriteFattr4LayoutAlignment(w io.Writer, m uint32) (nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4LayoutAlignmentEncodedSizeBytes = 4
@@ -7401,7 +7401,7 @@ func ReadFattr4LayoutBlksize(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4LayoutBlksize(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -7412,7 +7412,7 @@ func WriteFattr4LayoutBlksize(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4LayoutBlksizeEncodedSizeBytes = 4
@@ -7429,7 +7429,7 @@ func ReadFattr4LayoutHint(r io.Reader, m *Layouthint4) (nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4LayoutHint(w io.Writer, m *Layouthint4) (nTotal int64, err error) {
@@ -7440,12 +7440,12 @@ func WriteFattr4LayoutHint(w io.Writer, m *Layouthint4) (nTotal int64, err error
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4LayoutHintEncodedSizeBytes(m *Layouthint4) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_layout_types".
@@ -7476,7 +7476,7 @@ func ReadFattr4LayoutTypes(r io.Reader) (m []Layouttype4, nTotal int64, err erro
 		*mParent = append(*mParent, m)
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4LayoutTypes(w io.Writer, m []Layouttype4) (nTotal int64, err error) {
@@ -7498,12 +7498,12 @@ func WriteFattr4LayoutTypes(w io.Writer, m []Layouttype4) (nTotal int64, err err
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4LayoutTypesEncodedSizeBytes(m []Layouttype4) (nTotal int) {
 	nTotal += 4 + 4*len(m)
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_mdsthreshold".
@@ -7518,7 +7518,7 @@ func ReadFattr4Mdsthreshold(r io.Reader, m *Mdsthreshold4) (nTotal int64, err er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4Mdsthreshold(w io.Writer, m *Mdsthreshold4) (nTotal int64, err error) {
@@ -7529,12 +7529,12 @@ func WriteFattr4Mdsthreshold(w io.Writer, m *Mdsthreshold4) (nTotal int64, err e
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4MdsthresholdEncodedSizeBytes(m *Mdsthreshold4) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_retention_get".
@@ -7549,7 +7549,7 @@ func ReadFattr4RetentionGet(r io.Reader, m *RetentionGet4) (nTotal int64, err er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4RetentionGet(w io.Writer, m *RetentionGet4) (nTotal int64, err error) {
@@ -7560,12 +7560,12 @@ func WriteFattr4RetentionGet(w io.Writer, m *RetentionGet4) (nTotal int64, err e
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4RetentionGetEncodedSizeBytes(m *RetentionGet4) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_retention_set".
@@ -7580,7 +7580,7 @@ func ReadFattr4RetentionSet(r io.Reader, m *RetentionSet4) (nTotal int64, err er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4RetentionSet(w io.Writer, m *RetentionSet4) (nTotal int64, err error) {
@@ -7591,12 +7591,12 @@ func WriteFattr4RetentionSet(w io.Writer, m *RetentionSet4) (nTotal int64, err e
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4RetentionSetEncodedSizeBytes(m *RetentionSet4) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_retentevt_get".
@@ -7611,7 +7611,7 @@ func ReadFattr4RetentevtGet(r io.Reader, m *RetentionGet4) (nTotal int64, err er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4RetentevtGet(w io.Writer, m *RetentionGet4) (nTotal int64, err error) {
@@ -7622,12 +7622,12 @@ func WriteFattr4RetentevtGet(w io.Writer, m *RetentionGet4) (nTotal int64, err e
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4RetentevtGetEncodedSizeBytes(m *RetentionGet4) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_retentevt_set".
@@ -7642,7 +7642,7 @@ func ReadFattr4RetentevtSet(r io.Reader, m *RetentionSet4) (nTotal int64, err er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4RetentevtSet(w io.Writer, m *RetentionSet4) (nTotal int64, err error) {
@@ -7653,12 +7653,12 @@ func WriteFattr4RetentevtSet(w io.Writer, m *RetentionSet4) (nTotal int64, err e
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4RetentevtSetEncodedSizeBytes(m *RetentionSet4) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_retention_hold".
@@ -7673,7 +7673,7 @@ func ReadFattr4RetentionHold(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4RetentionHold(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -7684,7 +7684,7 @@ func WriteFattr4RetentionHold(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4RetentionHoldEncodedSizeBytes = 8
@@ -7701,7 +7701,7 @@ func ReadFattr4Dacl(r io.Reader, m *Nfsacl41) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4Dacl(w io.Writer, m *Nfsacl41) (nTotal int64, err error) {
@@ -7712,12 +7712,12 @@ func WriteFattr4Dacl(w io.Writer, m *Nfsacl41) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4DaclEncodedSizeBytes(m *Nfsacl41) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_sacl".
@@ -7732,7 +7732,7 @@ func ReadFattr4Sacl(r io.Reader, m *Nfsacl41) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4Sacl(w io.Writer, m *Nfsacl41) (nTotal int64, err error) {
@@ -7743,12 +7743,12 @@ func WriteFattr4Sacl(w io.Writer, m *Nfsacl41) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4SaclEncodedSizeBytes(m *Nfsacl41) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_change_policy".
@@ -7763,7 +7763,7 @@ func ReadFattr4ChangePolicy(r io.Reader, m *ChangePolicy4) (nTotal int64, err er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4ChangePolicy(w io.Writer, m *ChangePolicy4) (nTotal int64, err error) {
@@ -7774,7 +7774,7 @@ func WriteFattr4ChangePolicy(w io.Writer, m *ChangePolicy4) (nTotal int64, err e
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4ChangePolicyEncodedSizeBytes = 16
@@ -7791,7 +7791,7 @@ func ReadFattr4SpaceFreed(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4SpaceFreed(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -7802,7 +7802,7 @@ func WriteFattr4SpaceFreed(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4SpaceFreedEncodedSizeBytes = 8
@@ -7819,7 +7819,7 @@ func ReadFattr4ChangeAttrType(r io.Reader) (m ChangeAttrType4, nTotal int64, err
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4ChangeAttrType(w io.Writer, m ChangeAttrType4) (nTotal int64, err error) {
@@ -7830,7 +7830,7 @@ func WriteFattr4ChangeAttrType(w io.Writer, m ChangeAttrType4) (nTotal int64, er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4ChangeAttrTypeEncodedSizeBytes = 4
@@ -7847,7 +7847,7 @@ func ReadFattr4SecLabel(r io.Reader, m *SecLabel4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4SecLabel(w io.Writer, m *SecLabel4) (nTotal int64, err error) {
@@ -7858,12 +7858,12 @@ func WriteFattr4SecLabel(w io.Writer, m *SecLabel4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4SecLabelEncodedSizeBytes(m *SecLabel4) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "fattr4_clone_blksize".
@@ -7878,7 +7878,7 @@ func ReadFattr4CloneBlksize(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFattr4CloneBlksize(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -7889,7 +7889,7 @@ func WriteFattr4CloneBlksize(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr4CloneBlksizeEncodedSizeBytes = 4
@@ -8102,7 +8102,7 @@ func (m *Fattr4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fattr4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8135,7 +8135,7 @@ func (m *Fattr4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fattr4) GetEncodedSizeBytes() (nTotal int) {
@@ -8147,7 +8147,7 @@ func (m *Fattr4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.AttrVals
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "change_info4".
@@ -8191,7 +8191,7 @@ func (m *ChangeInfo4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ChangeInfo4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8221,7 +8221,7 @@ func (m *ChangeInfo4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const ChangeInfo4EncodedSizeBytes = 20
@@ -8238,7 +8238,7 @@ func ReadClientaddr4(r io.Reader, m *Netaddr4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteClientaddr4(w io.Writer, m *Netaddr4) (nTotal int64, err error) {
@@ -8249,12 +8249,12 @@ func WriteClientaddr4(w io.Writer, m *Netaddr4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetClientaddr4EncodedSizeBytes(m *Netaddr4) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "cb_client4".
@@ -8285,7 +8285,7 @@ func (m *CbClient4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbClient4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8307,7 +8307,7 @@ func (m *CbClient4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbClient4) GetEncodedSizeBytes() (nTotal int) {
@@ -8316,7 +8316,7 @@ func (m *CbClient4) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.CbLocation
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "nfs_client_id4".
@@ -8347,7 +8347,7 @@ func (m *NfsClientId4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsClientId4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8369,7 +8369,7 @@ func (m *NfsClientId4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsClientId4) GetEncodedSizeBytes() (nTotal int) {
@@ -8378,7 +8378,7 @@ func (m *NfsClientId4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Id
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "client_owner4".
@@ -8409,7 +8409,7 @@ func (m *ClientOwner4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ClientOwner4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8431,7 +8431,7 @@ func (m *ClientOwner4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ClientOwner4) GetEncodedSizeBytes() (nTotal int) {
@@ -8440,7 +8440,7 @@ func (m *ClientOwner4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.CoOwnerid
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "server_owner4".
@@ -8473,7 +8473,7 @@ func (m *ServerOwner4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ServerOwner4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8495,7 +8495,7 @@ func (m *ServerOwner4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ServerOwner4) GetEncodedSizeBytes() (nTotal int) {
@@ -8504,7 +8504,7 @@ func (m *ServerOwner4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.SoMajorId
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "state_owner4".
@@ -8537,7 +8537,7 @@ func (m *StateOwner4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *StateOwner4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8559,7 +8559,7 @@ func (m *StateOwner4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *StateOwner4) GetEncodedSizeBytes() (nTotal int) {
@@ -8568,7 +8568,7 @@ func (m *StateOwner4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Owner
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "open_owner4".
@@ -8583,7 +8583,7 @@ func ReadOpenOwner4(r io.Reader, m *StateOwner4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteOpenOwner4(w io.Writer, m *StateOwner4) (nTotal int64, err error) {
@@ -8594,12 +8594,12 @@ func WriteOpenOwner4(w io.Writer, m *StateOwner4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetOpenOwner4EncodedSizeBytes(m *StateOwner4) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "lock_owner4".
@@ -8614,7 +8614,7 @@ func ReadLockOwner4(r io.Reader, m *StateOwner4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteLockOwner4(w io.Writer, m *StateOwner4) (nTotal int64, err error) {
@@ -8625,12 +8625,12 @@ func WriteLockOwner4(w io.Writer, m *StateOwner4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetLockOwner4EncodedSizeBytes(m *StateOwner4) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "nfs_lock_type4".
@@ -8647,7 +8647,7 @@ func (mParent *NfsLockType4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m NfsLockType4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8658,7 +8658,7 @@ func (m NfsLockType4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsLockType4EncodedSizeBytes = 4
@@ -8692,7 +8692,7 @@ func (mParent *SsvSubkey4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m SsvSubkey4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8703,7 +8703,7 @@ func (m SsvSubkey4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const SsvSubkey4EncodedSizeBytes = 4
@@ -8753,7 +8753,7 @@ func (m *SsvMicPlainTkn4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SsvMicPlainTkn4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8775,7 +8775,7 @@ func (m *SsvMicPlainTkn4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SsvMicPlainTkn4) GetEncodedSizeBytes() (nTotal int) {
@@ -8784,7 +8784,7 @@ func (m *SsvMicPlainTkn4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.SmptOrigPlain
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "ssv_mic_tkn4".
@@ -8817,7 +8817,7 @@ func (m *SsvMicTkn4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SsvMicTkn4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8839,7 +8839,7 @@ func (m *SsvMicTkn4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SsvMicTkn4) GetEncodedSizeBytes() (nTotal int) {
@@ -8848,7 +8848,7 @@ func (m *SsvMicTkn4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.SmtHmac
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "ssv_seal_plain_tkn4".
@@ -8903,7 +8903,7 @@ func (m *SsvSealPlainTkn4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SsvSealPlainTkn4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8941,7 +8941,7 @@ func (m *SsvSealPlainTkn4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SsvSealPlainTkn4) GetEncodedSizeBytes() (nTotal int) {
@@ -8958,7 +8958,7 @@ func (m *SsvSealPlainTkn4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.SsptPad
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "ssv_seal_cipher_tkn4".
@@ -9013,7 +9013,7 @@ func (m *SsvSealCipherTkn4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SsvSealCipherTkn4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -9051,7 +9051,7 @@ func (m *SsvSealCipherTkn4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SsvSealCipherTkn4) GetEncodedSizeBytes() (nTotal int) {
@@ -9068,7 +9068,7 @@ func (m *SsvSealCipherTkn4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.SsctHmac
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "fs_locations_server4".
@@ -9112,7 +9112,7 @@ func (m *FsLocationsServer4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *FsLocationsServer4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -9142,7 +9142,7 @@ func (m *FsLocationsServer4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *FsLocationsServer4) GetEncodedSizeBytes() (nTotal int) {
@@ -9155,7 +9155,7 @@ func (m *FsLocationsServer4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.FlsServer
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 const FSLI4BX_GFLAGS = 0
@@ -9255,7 +9255,7 @@ func (m *FsLocationsItem4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *FsLocationsItem4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -9299,7 +9299,7 @@ func (m *FsLocationsItem4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *FsLocationsItem4) GetEncodedSizeBytes() (nTotal int) {
@@ -9317,7 +9317,7 @@ func (m *FsLocationsItem4) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += (len(m) + 7) &^ 3
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "fs_locations_info4".
@@ -9403,7 +9403,7 @@ func (m *FsLocationsInfo4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *FsLocationsInfo4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -9463,7 +9463,7 @@ func (m *FsLocationsInfo4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *FsLocationsInfo4) GetEncodedSizeBytes() (nTotal int) {
@@ -9483,7 +9483,7 @@ func (m *FsLocationsInfo4) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 const FSLI4IF_VAR_SUB = 1
@@ -9500,7 +9500,7 @@ func ReadFattr4FsLocationsInfo(r io.Reader, m *FsLocationsInfo4) (nTotal int64, 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFattr4FsLocationsInfo(w io.Writer, m *FsLocationsInfo4) (nTotal int64, err error) {
@@ -9511,12 +9511,12 @@ func WriteFattr4FsLocationsInfo(w io.Writer, m *FsLocationsInfo4) (nTotal int64,
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFattr4FsLocationsInfoEncodedSizeBytes(m *FsLocationsInfo4) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 const NFL4_UFLG_MASK = 63
@@ -9541,7 +9541,7 @@ func ReadNflUtil4(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNflUtil4(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -9552,7 +9552,7 @@ func WriteNflUtil4(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NflUtil4EncodedSizeBytes = 4
@@ -9571,7 +9571,7 @@ func (mParent *FilelayoutHintCare4) ReadFrom(r io.Reader) (nTotal int64, err err
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m FilelayoutHintCare4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -9582,7 +9582,7 @@ func (m FilelayoutHintCare4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const FilelayoutHintCare4EncodedSizeBytes = 4
@@ -9646,7 +9646,7 @@ func (m *Nfsv41FileLayouthint4) ReadFrom(r io.Reader) (nTotal int64, err error) 
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nfsv41FileLayouthint4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -9676,7 +9676,7 @@ func (m *Nfsv41FileLayouthint4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Nfsv41FileLayouthint4EncodedSizeBytes = 12
@@ -9708,7 +9708,7 @@ func ReadMultipathList4(r io.Reader) (m []Netaddr4, nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteMultipathList4(w io.Writer, m []Netaddr4) (nTotal int64, err error) {
@@ -9730,7 +9730,7 @@ func WriteMultipathList4(w io.Writer, m []Netaddr4) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetMultipathList4EncodedSizeBytes(m []Netaddr4) (nTotal int) {
@@ -9738,7 +9738,7 @@ func GetMultipathList4EncodedSizeBytes(m []Netaddr4) (nTotal int) {
 	for _, m := range m {
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "nfsv4_1_file_layout_ds_addr4".
@@ -9818,7 +9818,7 @@ func (m *Nfsv41FileLayoutDsAddr4) ReadFrom(r io.Reader) (nTotal int64, err error
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nfsv41FileLayoutDsAddr4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -9873,7 +9873,7 @@ func (m *Nfsv41FileLayoutDsAddr4) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nfsv41FileLayoutDsAddr4) GetEncodedSizeBytes() (nTotal int) {
@@ -9891,7 +9891,7 @@ func (m *Nfsv41FileLayoutDsAddr4) GetEncodedSizeBytes() (nTotal int) {
 			}
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "nfsv4_1_file_layout4".
@@ -9971,7 +9971,7 @@ func (m *Nfsv41FileLayout4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nfsv41FileLayout4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -10028,7 +10028,7 @@ func (m *Nfsv41FileLayout4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nfsv41FileLayout4) GetEncodedSizeBytes() (nTotal int) {
@@ -10043,7 +10043,7 @@ func (m *Nfsv41FileLayout4) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += (len(m) + 7) &^ 3
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "nfs_opnum4".
@@ -10060,7 +10060,7 @@ func (mParent *NfsOpnum4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m NfsOpnum4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -10071,7 +10071,7 @@ func (m NfsOpnum4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsOpnum4EncodedSizeBytes = 4
@@ -10320,7 +10320,7 @@ func (m *Access4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Access4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -10334,7 +10334,7 @@ func (m *Access4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Access4argsEncodedSizeBytes = 4
@@ -10369,7 +10369,7 @@ func (m *Access4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Access4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -10391,7 +10391,7 @@ func (m *Access4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Access4resokEncodedSizeBytes = 8
@@ -10442,7 +10442,7 @@ func ReadAccess4res(r io.Reader) (m Access4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readAccess4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -10453,7 +10453,7 @@ func readAccess4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeAccess4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -10464,7 +10464,7 @@ func writeAccess4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const access4resStatusEncodedSizeBytes = 4
@@ -10498,13 +10498,13 @@ func (m *Access4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Access4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 type Access4res_default struct {
@@ -10528,12 +10528,12 @@ func (m *Access4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Access4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "CLONE4args".
@@ -10595,7 +10595,7 @@ func (m *Clone4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Clone4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -10641,7 +10641,7 @@ func (m *Clone4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Clone4argsEncodedSizeBytes = 56
@@ -10665,7 +10665,7 @@ func (m *Clone4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Clone4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -10679,7 +10679,7 @@ func (m *Clone4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Clone4resEncodedSizeBytes = 4
@@ -10712,7 +10712,7 @@ func (m *Close4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Close4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -10734,7 +10734,7 @@ func (m *Close4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Close4argsEncodedSizeBytes = 20
@@ -10785,7 +10785,7 @@ func ReadClose4res(r io.Reader) (m Close4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readClose4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -10796,7 +10796,7 @@ func readClose4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeClose4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -10807,7 +10807,7 @@ func writeClose4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const close4resStatusEncodedSizeBytes = 4
@@ -10841,13 +10841,13 @@ func (m *Close4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Close4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 16
-	return
+	return nTotal
 }
 
 type Close4res_default struct {
@@ -10871,12 +10871,12 @@ func (m *Close4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Close4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "COMMIT4args".
@@ -10909,7 +10909,7 @@ func (m *Commit4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Commit4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -10931,7 +10931,7 @@ func (m *Commit4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Commit4argsEncodedSizeBytes = 12
@@ -10953,7 +10953,7 @@ func (m *Commit4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Commit4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -10967,7 +10967,7 @@ func (m *Commit4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Commit4resokEncodedSizeBytes = 8
@@ -11018,7 +11018,7 @@ func ReadCommit4res(r io.Reader) (m Commit4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readCommit4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -11029,7 +11029,7 @@ func readCommit4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeCommit4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -11040,7 +11040,7 @@ func writeCommit4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const commit4resStatusEncodedSizeBytes = 4
@@ -11074,13 +11074,13 @@ func (m *Commit4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Commit4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 type Commit4res_default struct {
@@ -11104,12 +11104,12 @@ func (m *Commit4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Commit4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "createtype4".
@@ -11209,7 +11209,7 @@ func ReadCreatetype4(r io.Reader) (m Createtype4, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readCreatetype4Type(r io.Reader) (m NfsFtype4, nTotal int64, err error) {
@@ -11220,7 +11220,7 @@ func readCreatetype4Type(r io.Reader) (m NfsFtype4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeCreatetype4Type(w io.Writer, m NfsFtype4) (nTotal int64, err error) {
@@ -11231,7 +11231,7 @@ func writeCreatetype4Type(w io.Writer, m NfsFtype4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const createtype4TypeEncodedSizeBytes = 4
@@ -11265,7 +11265,7 @@ func (m *Createtype4_NF4LNK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Createtype4_NF4LNK) GetEncodedSizeBytes() (nTotal int) {
@@ -11274,7 +11274,7 @@ func (m *Createtype4_NF4LNK) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Linkdata
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 type Createtype4_NF4BLK struct {
@@ -11306,13 +11306,13 @@ func (m *Createtype4_NF4BLK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Createtype4_NF4BLK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 type Createtype4_NF4CHR struct {
@@ -11344,13 +11344,13 @@ func (m *Createtype4_NF4CHR) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Createtype4_NF4CHR) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 type Createtype4_NF4SOCK struct{}
@@ -11372,12 +11372,12 @@ func (m *Createtype4_NF4SOCK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Createtype4_NF4SOCK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type Createtype4_NF4FIFO struct{}
@@ -11399,12 +11399,12 @@ func (m *Createtype4_NF4FIFO) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Createtype4_NF4FIFO) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type Createtype4_NF4DIR struct{}
@@ -11426,12 +11426,12 @@ func (m *Createtype4_NF4DIR) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Createtype4_NF4DIR) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type Createtype4_default struct {
@@ -11455,12 +11455,12 @@ func (m *Createtype4_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Createtype4_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "CREATE4args".
@@ -11502,7 +11502,7 @@ func (m *Create4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Create4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -11532,7 +11532,7 @@ func (m *Create4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Create4args) GetEncodedSizeBytes() (nTotal int) {
@@ -11548,7 +11548,7 @@ func (m *Create4args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Createattrs
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CREATE4resok".
@@ -11595,7 +11595,7 @@ func (m *Create4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Create4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -11628,7 +11628,7 @@ func (m *Create4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Create4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -11637,7 +11637,7 @@ func (m *Create4resok) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Attrset
 		nTotal += 4 + 4*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CREATE4res".
@@ -11686,7 +11686,7 @@ func ReadCreate4res(r io.Reader) (m Create4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readCreate4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -11697,7 +11697,7 @@ func readCreate4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeCreate4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -11708,7 +11708,7 @@ func writeCreate4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const create4resStatusEncodedSizeBytes = 4
@@ -11742,7 +11742,7 @@ func (m *Create4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Create4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -11751,7 +11751,7 @@ func (m *Create4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Create4res_default struct {
@@ -11775,12 +11775,12 @@ func (m *Create4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Create4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "DELEGPURGE4args".
@@ -11802,7 +11802,7 @@ func (m *Delegpurge4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Delegpurge4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -11816,7 +11816,7 @@ func (m *Delegpurge4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Delegpurge4argsEncodedSizeBytes = 8
@@ -11840,7 +11840,7 @@ func (m *Delegpurge4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Delegpurge4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -11854,7 +11854,7 @@ func (m *Delegpurge4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Delegpurge4resEncodedSizeBytes = 4
@@ -11876,7 +11876,7 @@ func (m *Delegreturn4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Delegreturn4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -11890,7 +11890,7 @@ func (m *Delegreturn4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Delegreturn4argsEncodedSizeBytes = 16
@@ -11914,7 +11914,7 @@ func (m *Delegreturn4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Delegreturn4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -11928,7 +11928,7 @@ func (m *Delegreturn4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Delegreturn4resEncodedSizeBytes = 4
@@ -11968,7 +11968,7 @@ func (m *Getattr4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getattr4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -11993,7 +11993,7 @@ func (m *Getattr4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getattr4args) GetEncodedSizeBytes() (nTotal int) {
@@ -12001,7 +12001,7 @@ func (m *Getattr4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.AttrRequest
 		nTotal += 4 + 4*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "GETATTR4resok".
@@ -12021,7 +12021,7 @@ func (m *Getattr4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getattr4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -12035,7 +12035,7 @@ func (m *Getattr4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getattr4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -12043,7 +12043,7 @@ func (m *Getattr4resok) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.ObjAttributes
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "GETATTR4res".
@@ -12092,7 +12092,7 @@ func ReadGetattr4res(r io.Reader) (m Getattr4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readGetattr4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -12103,7 +12103,7 @@ func readGetattr4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeGetattr4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -12114,7 +12114,7 @@ func writeGetattr4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const getattr4resStatusEncodedSizeBytes = 4
@@ -12148,7 +12148,7 @@ func (m *Getattr4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getattr4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -12157,7 +12157,7 @@ func (m *Getattr4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Getattr4res_default struct {
@@ -12181,12 +12181,12 @@ func (m *Getattr4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getattr4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "GETFH4resok".
@@ -12208,7 +12208,7 @@ func (m *Getfh4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getfh4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -12222,7 +12222,7 @@ func (m *Getfh4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getfh4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -12230,7 +12230,7 @@ func (m *Getfh4resok) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Object
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "GETFH4res".
@@ -12279,7 +12279,7 @@ func ReadGetfh4res(r io.Reader) (m Getfh4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readGetfh4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -12290,7 +12290,7 @@ func readGetfh4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeGetfh4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -12301,7 +12301,7 @@ func writeGetfh4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const getfh4resStatusEncodedSizeBytes = 4
@@ -12335,7 +12335,7 @@ func (m *Getfh4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getfh4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -12344,7 +12344,7 @@ func (m *Getfh4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Getfh4res_default struct {
@@ -12368,12 +12368,12 @@ func (m *Getfh4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getfh4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "LINK4args".
@@ -12395,7 +12395,7 @@ func (m *Link4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Link4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -12409,7 +12409,7 @@ func (m *Link4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Link4args) GetEncodedSizeBytes() (nTotal int) {
@@ -12417,7 +12417,7 @@ func (m *Link4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Newname
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "LINK4resok".
@@ -12437,7 +12437,7 @@ func (m *Link4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Link4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -12451,7 +12451,7 @@ func (m *Link4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Link4resokEncodedSizeBytes = 20
@@ -12502,7 +12502,7 @@ func ReadLink4res(r io.Reader) (m Link4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readLink4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -12513,7 +12513,7 @@ func readLink4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeLink4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -12524,7 +12524,7 @@ func writeLink4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const link4resStatusEncodedSizeBytes = 4
@@ -12558,13 +12558,13 @@ func (m *Link4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Link4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 20
-	return
+	return nTotal
 }
 
 type Link4res_default struct {
@@ -12588,12 +12588,12 @@ func (m *Link4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Link4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "open_to_lock_owner4".
@@ -12644,7 +12644,7 @@ func (m *OpenToLockOwner4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenToLockOwner4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -12682,7 +12682,7 @@ func (m *OpenToLockOwner4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenToLockOwner4) GetEncodedSizeBytes() (nTotal int) {
@@ -12693,7 +12693,7 @@ func (m *OpenToLockOwner4) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.LockOwner
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "exist_lock_owner4".
@@ -12724,7 +12724,7 @@ func (m *ExistLockOwner4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ExistLockOwner4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -12746,7 +12746,7 @@ func (m *ExistLockOwner4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const ExistLockOwner4EncodedSizeBytes = 20
@@ -12806,7 +12806,7 @@ func ReadLocker4(r io.Reader) (m Locker4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readLocker4NewLockOwner(r io.Reader) (m bool, nTotal int64, err error) {
@@ -12817,7 +12817,7 @@ func readLocker4NewLockOwner(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeLocker4NewLockOwner(w io.Writer, m bool) (nTotal int64, err error) {
@@ -12828,7 +12828,7 @@ func writeLocker4NewLockOwner(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const locker4NewLockOwnerEncodedSizeBytes = 4
@@ -12862,7 +12862,7 @@ func (m *Locker4_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Locker4_TRUE) GetEncodedSizeBytes() (nTotal int) {
@@ -12871,7 +12871,7 @@ func (m *Locker4_TRUE) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.OpenOwner
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Locker4_FALSE struct {
@@ -12903,13 +12903,13 @@ func (m *Locker4_FALSE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Locker4_FALSE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 20
-	return
+	return nTotal
 }
 
 // Type definition "LOCK4args".
@@ -12975,7 +12975,7 @@ func (m *Lock4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lock4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -13021,7 +13021,7 @@ func (m *Lock4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lock4args) GetEncodedSizeBytes() (nTotal int) {
@@ -13033,7 +13033,7 @@ func (m *Lock4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Locker
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "LOCK4denied".
@@ -13086,7 +13086,7 @@ func (m *Lock4denied) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lock4denied) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -13124,7 +13124,7 @@ func (m *Lock4denied) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lock4denied) GetEncodedSizeBytes() (nTotal int) {
@@ -13135,7 +13135,7 @@ func (m *Lock4denied) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Owner
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "LOCK4resok".
@@ -13155,7 +13155,7 @@ func (m *Lock4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lock4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -13169,7 +13169,7 @@ func (m *Lock4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Lock4resokEncodedSizeBytes = 16
@@ -13234,7 +13234,7 @@ func ReadLock4res(r io.Reader) (m Lock4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readLock4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -13245,7 +13245,7 @@ func readLock4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeLock4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -13256,7 +13256,7 @@ func writeLock4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const lock4resStatusEncodedSizeBytes = 4
@@ -13290,13 +13290,13 @@ func (m *Lock4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lock4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 16
-	return
+	return nTotal
 }
 
 type Lock4res_NFS4ERR_DENIED struct {
@@ -13328,7 +13328,7 @@ func (m *Lock4res_NFS4ERR_DENIED) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lock4res_NFS4ERR_DENIED) GetEncodedSizeBytes() (nTotal int) {
@@ -13337,7 +13337,7 @@ func (m *Lock4res_NFS4ERR_DENIED) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Denied
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Lock4res_default struct {
@@ -13361,12 +13361,12 @@ func (m *Lock4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lock4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "LOCKT4args".
@@ -13419,7 +13419,7 @@ func (m *Lockt4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lockt4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -13457,7 +13457,7 @@ func (m *Lockt4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lockt4args) GetEncodedSizeBytes() (nTotal int) {
@@ -13468,7 +13468,7 @@ func (m *Lockt4args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Owner
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "LOCKT4res".
@@ -13524,7 +13524,7 @@ func ReadLockt4res(r io.Reader) (m Lockt4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readLockt4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -13535,7 +13535,7 @@ func readLockt4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeLockt4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -13546,7 +13546,7 @@ func writeLockt4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const lockt4resStatusEncodedSizeBytes = 4
@@ -13580,7 +13580,7 @@ func (m *Lockt4res_NFS4ERR_DENIED) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lockt4res_NFS4ERR_DENIED) GetEncodedSizeBytes() (nTotal int) {
@@ -13589,7 +13589,7 @@ func (m *Lockt4res_NFS4ERR_DENIED) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Denied
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Lockt4res_NFS4_OK struct{}
@@ -13611,12 +13611,12 @@ func (m *Lockt4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lockt4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type Lockt4res_default struct {
@@ -13640,12 +13640,12 @@ func (m *Lockt4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lockt4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "LOCKU4args".
@@ -13709,7 +13709,7 @@ func (m *Locku4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Locku4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -13755,7 +13755,7 @@ func (m *Locku4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Locku4argsEncodedSizeBytes = 40
@@ -13806,7 +13806,7 @@ func ReadLocku4res(r io.Reader) (m Locku4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readLocku4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -13817,7 +13817,7 @@ func readLocku4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeLocku4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -13828,7 +13828,7 @@ func writeLocku4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const locku4resStatusEncodedSizeBytes = 4
@@ -13862,13 +13862,13 @@ func (m *Locku4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Locku4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 16
-	return
+	return nTotal
 }
 
 type Locku4res_default struct {
@@ -13892,12 +13892,12 @@ func (m *Locku4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Locku4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "LOOKUP4args".
@@ -13919,7 +13919,7 @@ func (m *Lookup4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lookup4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -13933,7 +13933,7 @@ func (m *Lookup4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lookup4args) GetEncodedSizeBytes() (nTotal int) {
@@ -13941,7 +13941,7 @@ func (m *Lookup4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Objname
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "LOOKUP4res".
@@ -13963,7 +13963,7 @@ func (m *Lookup4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lookup4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -13977,7 +13977,7 @@ func (m *Lookup4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Lookup4resEncodedSizeBytes = 4
@@ -14001,7 +14001,7 @@ func (m *Lookupp4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lookupp4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -14015,7 +14015,7 @@ func (m *Lookupp4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Lookupp4resEncodedSizeBytes = 4
@@ -14037,7 +14037,7 @@ func (m *Nverify4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nverify4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -14051,7 +14051,7 @@ func (m *Nverify4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nverify4args) GetEncodedSizeBytes() (nTotal int) {
@@ -14059,7 +14059,7 @@ func (m *Nverify4args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.ObjAttributes
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "NVERIFY4res".
@@ -14081,7 +14081,7 @@ func (m *Nverify4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nverify4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -14095,7 +14095,7 @@ func (m *Nverify4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Nverify4resEncodedSizeBytes = 4
@@ -14114,7 +14114,7 @@ func (mParent *Createmode4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m Createmode4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -14125,7 +14125,7 @@ func (m Createmode4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Createmode4EncodedSizeBytes = 4
@@ -14171,7 +14171,7 @@ func (m *Creatverfattr) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Creatverfattr) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -14193,7 +14193,7 @@ func (m *Creatverfattr) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Creatverfattr) GetEncodedSizeBytes() (nTotal int) {
@@ -14202,7 +14202,7 @@ func (m *Creatverfattr) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.CvaAttrs
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "createhow4".
@@ -14288,7 +14288,7 @@ func ReadCreatehow4(r io.Reader) (m Createhow4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readCreatehow4Mode(r io.Reader) (m Createmode4, nTotal int64, err error) {
@@ -14299,7 +14299,7 @@ func readCreatehow4Mode(r io.Reader) (m Createmode4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeCreatehow4Mode(w io.Writer, m Createmode4) (nTotal int64, err error) {
@@ -14310,7 +14310,7 @@ func writeCreatehow4Mode(w io.Writer, m Createmode4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const createhow4ModeEncodedSizeBytes = 4
@@ -14344,7 +14344,7 @@ func (m *Createhow4_UNCHECKED4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Createhow4_UNCHECKED4) GetEncodedSizeBytes() (nTotal int) {
@@ -14353,7 +14353,7 @@ func (m *Createhow4_UNCHECKED4) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Createattrs
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Createhow4_GUARDED4 struct {
@@ -14385,7 +14385,7 @@ func (m *Createhow4_GUARDED4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Createhow4_GUARDED4) GetEncodedSizeBytes() (nTotal int) {
@@ -14394,7 +14394,7 @@ func (m *Createhow4_GUARDED4) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Createattrs
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Createhow4_EXCLUSIVE4 struct {
@@ -14426,13 +14426,13 @@ func (m *Createhow4_EXCLUSIVE4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Createhow4_EXCLUSIVE4) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 type Createhow4_EXCLUSIVE4_1 struct {
@@ -14464,7 +14464,7 @@ func (m *Createhow4_EXCLUSIVE4_1) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Createhow4_EXCLUSIVE4_1) GetEncodedSizeBytes() (nTotal int) {
@@ -14473,7 +14473,7 @@ func (m *Createhow4_EXCLUSIVE4_1) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.ChCreateboth
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "opentype4".
@@ -14490,7 +14490,7 @@ func (mParent *Opentype4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m Opentype4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -14501,7 +14501,7 @@ func (m Opentype4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Opentype4EncodedSizeBytes = 4
@@ -14563,7 +14563,7 @@ func ReadOpenflag4(r io.Reader) (m Openflag4, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readOpenflag4Opentype(r io.Reader) (m Opentype4, nTotal int64, err error) {
@@ -14574,7 +14574,7 @@ func readOpenflag4Opentype(r io.Reader) (m Opentype4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeOpenflag4Opentype(w io.Writer, m Opentype4) (nTotal int64, err error) {
@@ -14585,7 +14585,7 @@ func writeOpenflag4Opentype(w io.Writer, m Opentype4) (nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const openflag4OpentypeEncodedSizeBytes = 4
@@ -14619,7 +14619,7 @@ func (m *Openflag4_OPEN4_CREATE) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Openflag4_OPEN4_CREATE) GetEncodedSizeBytes() (nTotal int) {
@@ -14628,7 +14628,7 @@ func (m *Openflag4_OPEN4_CREATE) GetEncodedSizeBytes() (nTotal int) {
 		m := m.How
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Openflag4_default struct {
@@ -14652,12 +14652,12 @@ func (m *Openflag4_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Openflag4_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "limit_by4".
@@ -14674,7 +14674,7 @@ func (mParent *LimitBy4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m LimitBy4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -14685,7 +14685,7 @@ func (m LimitBy4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const LimitBy4EncodedSizeBytes = 4
@@ -14729,7 +14729,7 @@ func (m *NfsModifiedLimit4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsModifiedLimit4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -14751,7 +14751,7 @@ func (m *NfsModifiedLimit4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsModifiedLimit4EncodedSizeBytes = 8
@@ -14812,7 +14812,7 @@ func ReadNfsSpaceLimit4(r io.Reader) (m NfsSpaceLimit4, nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readNfsSpaceLimit4Limitby(r io.Reader) (m LimitBy4, nTotal int64, err error) {
@@ -14823,7 +14823,7 @@ func readNfsSpaceLimit4Limitby(r io.Reader) (m LimitBy4, nTotal int64, err error
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeNfsSpaceLimit4Limitby(w io.Writer, m LimitBy4) (nTotal int64, err error) {
@@ -14834,7 +14834,7 @@ func writeNfsSpaceLimit4Limitby(w io.Writer, m LimitBy4) (nTotal int64, err erro
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const nfsSpaceLimit4LimitbyEncodedSizeBytes = 4
@@ -14868,7 +14868,7 @@ func (m *NfsSpaceLimit4_NFS_LIMIT_SIZE) WriteTo(w io.Writer) (nTotal int64, err 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 type NfsSpaceLimit4_NFS_LIMIT_BLOCKS struct {
@@ -14900,7 +14900,7 @@ func (m *NfsSpaceLimit4_NFS_LIMIT_BLOCKS) WriteTo(w io.Writer) (nTotal int64, er
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const OPEN4_SHARE_ACCESS_READ = 1
@@ -14949,7 +14949,7 @@ func (mParent *OpenDelegationType4) ReadFrom(r io.Reader) (nTotal int64, err err
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m OpenDelegationType4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -14960,7 +14960,7 @@ func (m OpenDelegationType4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const OpenDelegationType4EncodedSizeBytes = 4
@@ -14994,7 +14994,7 @@ func (mParent *OpenClaimType4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m OpenClaimType4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -15005,7 +15005,7 @@ func (m OpenClaimType4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const OpenClaimType4EncodedSizeBytes = 4
@@ -15062,7 +15062,7 @@ func (m *OpenClaimDelegateCur4) ReadFrom(r io.Reader) (nTotal int64, err error) 
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenClaimDelegateCur4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -15084,7 +15084,7 @@ func (m *OpenClaimDelegateCur4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenClaimDelegateCur4) GetEncodedSizeBytes() (nTotal int) {
@@ -15093,7 +15093,7 @@ func (m *OpenClaimDelegateCur4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.File
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "open_claim4".
@@ -15213,7 +15213,7 @@ func ReadOpenClaim4(r io.Reader) (m OpenClaim4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readOpenClaim4Claim(r io.Reader) (m OpenClaimType4, nTotal int64, err error) {
@@ -15224,7 +15224,7 @@ func readOpenClaim4Claim(r io.Reader) (m OpenClaimType4, nTotal int64, err error
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeOpenClaim4Claim(w io.Writer, m OpenClaimType4) (nTotal int64, err error) {
@@ -15235,7 +15235,7 @@ func writeOpenClaim4Claim(w io.Writer, m OpenClaimType4) (nTotal int64, err erro
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const openClaim4ClaimEncodedSizeBytes = 4
@@ -15269,7 +15269,7 @@ func (m *OpenClaim4_CLAIM_NULL) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenClaim4_CLAIM_NULL) GetEncodedSizeBytes() (nTotal int) {
@@ -15278,7 +15278,7 @@ func (m *OpenClaim4_CLAIM_NULL) GetEncodedSizeBytes() (nTotal int) {
 		m := m.File
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 type OpenClaim4_CLAIM_PREVIOUS struct {
@@ -15310,13 +15310,13 @@ func (m *OpenClaim4_CLAIM_PREVIOUS) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenClaim4_CLAIM_PREVIOUS) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type OpenClaim4_CLAIM_DELEGATE_CUR struct {
@@ -15348,7 +15348,7 @@ func (m *OpenClaim4_CLAIM_DELEGATE_CUR) WriteTo(w io.Writer) (nTotal int64, err 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenClaim4_CLAIM_DELEGATE_CUR) GetEncodedSizeBytes() (nTotal int) {
@@ -15357,7 +15357,7 @@ func (m *OpenClaim4_CLAIM_DELEGATE_CUR) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.DelegateCurInfo
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type OpenClaim4_CLAIM_DELEGATE_PREV struct {
@@ -15389,7 +15389,7 @@ func (m *OpenClaim4_CLAIM_DELEGATE_PREV) WriteTo(w io.Writer) (nTotal int64, err
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenClaim4_CLAIM_DELEGATE_PREV) GetEncodedSizeBytes() (nTotal int) {
@@ -15398,7 +15398,7 @@ func (m *OpenClaim4_CLAIM_DELEGATE_PREV) GetEncodedSizeBytes() (nTotal int) {
 		m := m.FileDelegatePrev
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 type OpenClaim4_CLAIM_FH struct{}
@@ -15420,12 +15420,12 @@ func (m *OpenClaim4_CLAIM_FH) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenClaim4_CLAIM_FH) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type OpenClaim4_CLAIM_DELEG_PREV_FH struct{}
@@ -15447,12 +15447,12 @@ func (m *OpenClaim4_CLAIM_DELEG_PREV_FH) WriteTo(w io.Writer) (nTotal int64, err
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenClaim4_CLAIM_DELEG_PREV_FH) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type OpenClaim4_CLAIM_DELEG_CUR_FH struct {
@@ -15484,13 +15484,13 @@ func (m *OpenClaim4_CLAIM_DELEG_CUR_FH) WriteTo(w io.Writer) (nTotal int64, err 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenClaim4_CLAIM_DELEG_CUR_FH) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 16
-	return
+	return nTotal
 }
 
 // Type definition "OPEN4args".
@@ -15565,7 +15565,7 @@ func (m *Open4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Open4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -15619,7 +15619,7 @@ func (m *Open4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Open4args) GetEncodedSizeBytes() (nTotal int) {
@@ -15638,7 +15638,7 @@ func (m *Open4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Claim
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "open_read_delegation4".
@@ -15678,7 +15678,7 @@ func (m *OpenReadDelegation4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenReadDelegation4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -15708,7 +15708,7 @@ func (m *OpenReadDelegation4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenReadDelegation4) GetEncodedSizeBytes() (nTotal int) {
@@ -15718,7 +15718,7 @@ func (m *OpenReadDelegation4) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Permissions
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "open_write_delegation4".
@@ -15769,7 +15769,7 @@ func (m *OpenWriteDelegation4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenWriteDelegation4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -15807,7 +15807,7 @@ func (m *OpenWriteDelegation4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenWriteDelegation4) GetEncodedSizeBytes() (nTotal int) {
@@ -15818,7 +15818,7 @@ func (m *OpenWriteDelegation4) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Permissions
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "why_no_delegation4".
@@ -15835,7 +15835,7 @@ func (mParent *WhyNoDelegation4) ReadFrom(r io.Reader) (nTotal int64, err error)
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m WhyNoDelegation4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -15846,7 +15846,7 @@ func (m WhyNoDelegation4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const WhyNoDelegation4EncodedSizeBytes = 4
@@ -15945,7 +15945,7 @@ func ReadOpenNoneDelegation4(r io.Reader) (m OpenNoneDelegation4, nTotal int64, 
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readOpenNoneDelegation4OndWhy(r io.Reader) (m WhyNoDelegation4, nTotal int64, err error) {
@@ -15956,7 +15956,7 @@ func readOpenNoneDelegation4OndWhy(r io.Reader) (m WhyNoDelegation4, nTotal int6
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeOpenNoneDelegation4OndWhy(w io.Writer, m WhyNoDelegation4) (nTotal int64, err error) {
@@ -15967,7 +15967,7 @@ func writeOpenNoneDelegation4OndWhy(w io.Writer, m WhyNoDelegation4) (nTotal int
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const openNoneDelegation4OndWhyEncodedSizeBytes = 4
@@ -16001,13 +16001,13 @@ func (m *OpenNoneDelegation4_WND4_CONTENTION) WriteTo(w io.Writer) (nTotal int64
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenNoneDelegation4_WND4_CONTENTION) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type OpenNoneDelegation4_WND4_RESOURCE struct {
@@ -16039,13 +16039,13 @@ func (m *OpenNoneDelegation4_WND4_RESOURCE) WriteTo(w io.Writer) (nTotal int64, 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenNoneDelegation4_WND4_RESOURCE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type OpenNoneDelegation4_default struct {
@@ -16069,12 +16069,12 @@ func (m *OpenNoneDelegation4_default) WriteTo(w io.Writer) (nTotal int64, err er
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenNoneDelegation4_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "open_delegation4".
@@ -16155,7 +16155,7 @@ func ReadOpenDelegation4(r io.Reader) (m OpenDelegation4, nTotal int64, err erro
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readOpenDelegation4DelegationType(r io.Reader) (m OpenDelegationType4, nTotal int64, err error) {
@@ -16166,7 +16166,7 @@ func readOpenDelegation4DelegationType(r io.Reader) (m OpenDelegationType4, nTot
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeOpenDelegation4DelegationType(w io.Writer, m OpenDelegationType4) (nTotal int64, err error) {
@@ -16177,7 +16177,7 @@ func writeOpenDelegation4DelegationType(w io.Writer, m OpenDelegationType4) (nTo
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const openDelegation4DelegationTypeEncodedSizeBytes = 4
@@ -16201,12 +16201,12 @@ func (m *OpenDelegation4_OPEN_DELEGATE_NONE) WriteTo(w io.Writer) (nTotal int64,
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenDelegation4_OPEN_DELEGATE_NONE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type OpenDelegation4_OPEN_DELEGATE_READ struct {
@@ -16238,7 +16238,7 @@ func (m *OpenDelegation4_OPEN_DELEGATE_READ) WriteTo(w io.Writer) (nTotal int64,
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenDelegation4_OPEN_DELEGATE_READ) GetEncodedSizeBytes() (nTotal int) {
@@ -16247,7 +16247,7 @@ func (m *OpenDelegation4_OPEN_DELEGATE_READ) GetEncodedSizeBytes() (nTotal int) 
 		m := &m.Read
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type OpenDelegation4_OPEN_DELEGATE_WRITE struct {
@@ -16279,7 +16279,7 @@ func (m *OpenDelegation4_OPEN_DELEGATE_WRITE) WriteTo(w io.Writer) (nTotal int64
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenDelegation4_OPEN_DELEGATE_WRITE) GetEncodedSizeBytes() (nTotal int) {
@@ -16288,7 +16288,7 @@ func (m *OpenDelegation4_OPEN_DELEGATE_WRITE) GetEncodedSizeBytes() (nTotal int)
 		m := &m.Write
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type OpenDelegation4_OPEN_DELEGATE_NONE_EXT struct {
@@ -16320,7 +16320,7 @@ func (m *OpenDelegation4_OPEN_DELEGATE_NONE_EXT) WriteTo(w io.Writer) (nTotal in
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenDelegation4_OPEN_DELEGATE_NONE_EXT) GetEncodedSizeBytes() (nTotal int) {
@@ -16329,7 +16329,7 @@ func (m *OpenDelegation4_OPEN_DELEGATE_NONE_EXT) GetEncodedSizeBytes() (nTotal i
 		m := m.OdWhynone
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 const OPEN4_RESULT_CONFIRM = 2
@@ -16415,7 +16415,7 @@ func (m *Open4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Open4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -16472,7 +16472,7 @@ func (m *Open4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Open4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -16487,7 +16487,7 @@ func (m *Open4resok) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Delegation
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "OPEN4res".
@@ -16536,7 +16536,7 @@ func ReadOpen4res(r io.Reader) (m Open4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readOpen4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -16547,7 +16547,7 @@ func readOpen4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeOpen4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -16558,7 +16558,7 @@ func writeOpen4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const open4resStatusEncodedSizeBytes = 4
@@ -16592,7 +16592,7 @@ func (m *Open4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Open4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -16601,7 +16601,7 @@ func (m *Open4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Open4res_default struct {
@@ -16625,12 +16625,12 @@ func (m *Open4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Open4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "OPENATTR4args".
@@ -16652,7 +16652,7 @@ func (m *Openattr4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Openattr4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -16666,7 +16666,7 @@ func (m *Openattr4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Openattr4argsEncodedSizeBytes = 4
@@ -16690,7 +16690,7 @@ func (m *Openattr4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Openattr4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -16704,7 +16704,7 @@ func (m *Openattr4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Openattr4resEncodedSizeBytes = 4
@@ -16737,7 +16737,7 @@ func (m *OpenConfirm4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenConfirm4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -16759,7 +16759,7 @@ func (m *OpenConfirm4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const OpenConfirm4argsEncodedSizeBytes = 20
@@ -16781,7 +16781,7 @@ func (m *OpenConfirm4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenConfirm4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -16795,7 +16795,7 @@ func (m *OpenConfirm4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const OpenConfirm4resokEncodedSizeBytes = 16
@@ -16846,7 +16846,7 @@ func ReadOpenConfirm4res(r io.Reader) (m OpenConfirm4res, nTotal int64, err erro
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readOpenConfirm4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -16857,7 +16857,7 @@ func readOpenConfirm4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeOpenConfirm4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -16868,7 +16868,7 @@ func writeOpenConfirm4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err erro
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const openConfirm4resStatusEncodedSizeBytes = 4
@@ -16902,13 +16902,13 @@ func (m *OpenConfirm4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenConfirm4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 16
-	return
+	return nTotal
 }
 
 type OpenConfirm4res_default struct {
@@ -16932,12 +16932,12 @@ func (m *OpenConfirm4res_default) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenConfirm4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "OPEN_DOWNGRADE4args".
@@ -16990,7 +16990,7 @@ func (m *OpenDowngrade4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenDowngrade4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -17028,7 +17028,7 @@ func (m *OpenDowngrade4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const OpenDowngrade4argsEncodedSizeBytes = 28
@@ -17050,7 +17050,7 @@ func (m *OpenDowngrade4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenDowngrade4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -17064,7 +17064,7 @@ func (m *OpenDowngrade4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const OpenDowngrade4resokEncodedSizeBytes = 16
@@ -17115,7 +17115,7 @@ func ReadOpenDowngrade4res(r io.Reader) (m OpenDowngrade4res, nTotal int64, err 
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readOpenDowngrade4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -17126,7 +17126,7 @@ func readOpenDowngrade4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err err
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeOpenDowngrade4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -17137,7 +17137,7 @@ func writeOpenDowngrade4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const openDowngrade4resStatusEncodedSizeBytes = 4
@@ -17171,13 +17171,13 @@ func (m *OpenDowngrade4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenDowngrade4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 16
-	return
+	return nTotal
 }
 
 type OpenDowngrade4res_default struct {
@@ -17201,12 +17201,12 @@ func (m *OpenDowngrade4res_default) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpenDowngrade4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "PUTFH4args".
@@ -17228,7 +17228,7 @@ func (m *Putfh4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Putfh4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -17242,7 +17242,7 @@ func (m *Putfh4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Putfh4args) GetEncodedSizeBytes() (nTotal int) {
@@ -17250,7 +17250,7 @@ func (m *Putfh4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Object
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "PUTFH4res".
@@ -17272,7 +17272,7 @@ func (m *Putfh4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Putfh4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -17286,7 +17286,7 @@ func (m *Putfh4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Putfh4resEncodedSizeBytes = 4
@@ -17310,7 +17310,7 @@ func (m *Putpubfh4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Putpubfh4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -17324,7 +17324,7 @@ func (m *Putpubfh4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Putpubfh4resEncodedSizeBytes = 4
@@ -17348,7 +17348,7 @@ func (m *Putrootfh4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Putrootfh4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -17362,7 +17362,7 @@ func (m *Putrootfh4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Putrootfh4resEncodedSizeBytes = 4
@@ -17406,7 +17406,7 @@ func (m *Read4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Read4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -17436,7 +17436,7 @@ func (m *Read4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Read4argsEncodedSizeBytes = 28
@@ -17471,7 +17471,7 @@ func (m *Read4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Read4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -17493,7 +17493,7 @@ func (m *Read4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Read4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -17502,7 +17502,7 @@ func (m *Read4resok) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Data
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "READ4res".
@@ -17551,7 +17551,7 @@ func ReadRead4res(r io.Reader) (m Read4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readRead4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -17562,7 +17562,7 @@ func readRead4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeRead4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -17573,7 +17573,7 @@ func writeRead4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const read4resStatusEncodedSizeBytes = 4
@@ -17607,7 +17607,7 @@ func (m *Read4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Read4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -17616,7 +17616,7 @@ func (m *Read4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Read4res_default struct {
@@ -17640,12 +17640,12 @@ func (m *Read4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Read4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "READDIR4args".
@@ -17725,7 +17725,7 @@ func (m *Readdir4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdir4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -17782,7 +17782,7 @@ func (m *Readdir4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdir4args) GetEncodedSizeBytes() (nTotal int) {
@@ -17794,7 +17794,7 @@ func (m *Readdir4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.AttrRequest
 		nTotal += 4 + 4*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "entry4".
@@ -17858,7 +17858,7 @@ func (m *Entry4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Entry4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -17911,7 +17911,7 @@ func (m *Entry4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Entry4) GetEncodedSizeBytes() (nTotal int) {
@@ -17931,7 +17931,7 @@ func (m *Entry4) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "dirlist4".
@@ -17975,7 +17975,7 @@ func (m *Dirlist4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Dirlist4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -18012,7 +18012,7 @@ func (m *Dirlist4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Dirlist4) GetEncodedSizeBytes() (nTotal int) {
@@ -18024,7 +18024,7 @@ func (m *Dirlist4) GetEncodedSizeBytes() (nTotal int) {
 		}
 	}
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "READDIR4resok".
@@ -18053,7 +18053,7 @@ func (m *Readdir4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdir4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -18075,7 +18075,7 @@ func (m *Readdir4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdir4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -18084,7 +18084,7 @@ func (m *Readdir4resok) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Reply
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "READDIR4res".
@@ -18133,7 +18133,7 @@ func ReadReaddir4res(r io.Reader) (m Readdir4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readReaddir4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -18144,7 +18144,7 @@ func readReaddir4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeReaddir4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -18155,7 +18155,7 @@ func writeReaddir4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const readdir4resStatusEncodedSizeBytes = 4
@@ -18189,7 +18189,7 @@ func (m *Readdir4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdir4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -18198,7 +18198,7 @@ func (m *Readdir4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Readdir4res_default struct {
@@ -18222,12 +18222,12 @@ func (m *Readdir4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdir4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "READLINK4resok".
@@ -18249,7 +18249,7 @@ func (m *Readlink4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readlink4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -18263,7 +18263,7 @@ func (m *Readlink4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readlink4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -18271,7 +18271,7 @@ func (m *Readlink4resok) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Link
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "READLINK4res".
@@ -18320,7 +18320,7 @@ func ReadReadlink4res(r io.Reader) (m Readlink4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readReadlink4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -18331,7 +18331,7 @@ func readReadlink4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeReadlink4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -18342,7 +18342,7 @@ func writeReadlink4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const readlink4resStatusEncodedSizeBytes = 4
@@ -18376,7 +18376,7 @@ func (m *Readlink4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readlink4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -18385,7 +18385,7 @@ func (m *Readlink4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Readlink4res_default struct {
@@ -18409,12 +18409,12 @@ func (m *Readlink4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readlink4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "REMOVE4args".
@@ -18436,7 +18436,7 @@ func (m *Remove4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Remove4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -18450,7 +18450,7 @@ func (m *Remove4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Remove4args) GetEncodedSizeBytes() (nTotal int) {
@@ -18458,7 +18458,7 @@ func (m *Remove4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Target
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "REMOVE4resok".
@@ -18478,7 +18478,7 @@ func (m *Remove4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Remove4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -18492,7 +18492,7 @@ func (m *Remove4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Remove4resokEncodedSizeBytes = 20
@@ -18543,7 +18543,7 @@ func ReadRemove4res(r io.Reader) (m Remove4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readRemove4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -18554,7 +18554,7 @@ func readRemove4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeRemove4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -18565,7 +18565,7 @@ func writeRemove4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const remove4resStatusEncodedSizeBytes = 4
@@ -18599,13 +18599,13 @@ func (m *Remove4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Remove4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 20
-	return
+	return nTotal
 }
 
 type Remove4res_default struct {
@@ -18629,12 +18629,12 @@ func (m *Remove4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Remove4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "RENAME4args".
@@ -18667,7 +18667,7 @@ func (m *Rename4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rename4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -18689,7 +18689,7 @@ func (m *Rename4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rename4args) GetEncodedSizeBytes() (nTotal int) {
@@ -18701,7 +18701,7 @@ func (m *Rename4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Newname
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "RENAME4resok".
@@ -18730,7 +18730,7 @@ func (m *Rename4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rename4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -18752,7 +18752,7 @@ func (m *Rename4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Rename4resokEncodedSizeBytes = 40
@@ -18803,7 +18803,7 @@ func ReadRename4res(r io.Reader) (m Rename4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readRename4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -18814,7 +18814,7 @@ func readRename4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeRename4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -18825,7 +18825,7 @@ func writeRename4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const rename4resStatusEncodedSizeBytes = 4
@@ -18859,13 +18859,13 @@ func (m *Rename4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rename4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 40
-	return
+	return nTotal
 }
 
 type Rename4res_default struct {
@@ -18889,12 +18889,12 @@ func (m *Rename4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rename4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "RENEW4args".
@@ -18916,7 +18916,7 @@ func (m *Renew4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Renew4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -18930,7 +18930,7 @@ func (m *Renew4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Renew4argsEncodedSizeBytes = 8
@@ -18954,7 +18954,7 @@ func (m *Renew4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Renew4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -18968,7 +18968,7 @@ func (m *Renew4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Renew4resEncodedSizeBytes = 4
@@ -18992,7 +18992,7 @@ func (m *Restorefh4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Restorefh4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -19006,7 +19006,7 @@ func (m *Restorefh4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Restorefh4resEncodedSizeBytes = 4
@@ -19030,7 +19030,7 @@ func (m *Savefh4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Savefh4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -19044,7 +19044,7 @@ func (m *Savefh4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Savefh4resEncodedSizeBytes = 4
@@ -19068,7 +19068,7 @@ func (m *Secinfo4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Secinfo4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -19082,7 +19082,7 @@ func (m *Secinfo4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Secinfo4args) GetEncodedSizeBytes() (nTotal int) {
@@ -19090,7 +19090,7 @@ func (m *Secinfo4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Name
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "rpc_gss_svc_t".
@@ -19107,7 +19107,7 @@ func (mParent *RpcGssSvcT) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m RpcGssSvcT) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -19118,7 +19118,7 @@ func (m RpcGssSvcT) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const RpcGssSvcTEncodedSizeBytes = 4
@@ -19176,7 +19176,7 @@ func (m *RpcsecGssInfo) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *RpcsecGssInfo) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -19206,7 +19206,7 @@ func (m *RpcsecGssInfo) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *RpcsecGssInfo) GetEncodedSizeBytes() (nTotal int) {
@@ -19216,7 +19216,7 @@ func (m *RpcsecGssInfo) GetEncodedSizeBytes() (nTotal int) {
 	}
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "secinfo4".
@@ -19265,7 +19265,7 @@ func ReadSecinfo4(r io.Reader) (m Secinfo4, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readSecinfo4Flavor(r io.Reader) (m rpcv2.AuthFlavor, nTotal int64, err error) {
@@ -19276,7 +19276,7 @@ func readSecinfo4Flavor(r io.Reader) (m rpcv2.AuthFlavor, nTotal int64, err erro
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeSecinfo4Flavor(w io.Writer, m rpcv2.AuthFlavor) (nTotal int64, err error) {
@@ -19287,7 +19287,7 @@ func writeSecinfo4Flavor(w io.Writer, m rpcv2.AuthFlavor) (nTotal int64, err err
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const secinfo4FlavorEncodedSizeBytes = 4
@@ -19321,7 +19321,7 @@ func (m *Secinfo4_RPCSEC_GSS) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Secinfo4_RPCSEC_GSS) GetEncodedSizeBytes() (nTotal int) {
@@ -19330,7 +19330,7 @@ func (m *Secinfo4_RPCSEC_GSS) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.FlavorInfo
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Secinfo4_default struct {
@@ -19354,12 +19354,12 @@ func (m *Secinfo4_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Secinfo4_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "SECINFO4resok".
@@ -19390,7 +19390,7 @@ func ReadSecinfo4resok(r io.Reader) (m []Secinfo4, nTotal int64, err error) {
 		*mParent = append(*mParent, m)
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteSecinfo4resok(w io.Writer, m []Secinfo4) (nTotal int64, err error) {
@@ -19412,7 +19412,7 @@ func WriteSecinfo4resok(w io.Writer, m []Secinfo4) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetSecinfo4resokEncodedSizeBytes(m []Secinfo4) (nTotal int) {
@@ -19420,7 +19420,7 @@ func GetSecinfo4resokEncodedSizeBytes(m []Secinfo4) (nTotal int) {
 	for _, m := range m {
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "SECINFO4res".
@@ -19487,7 +19487,7 @@ func ReadSecinfo4res(r io.Reader) (m Secinfo4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readSecinfo4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -19498,7 +19498,7 @@ func readSecinfo4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeSecinfo4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -19509,7 +19509,7 @@ func writeSecinfo4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const secinfo4resStatusEncodedSizeBytes = 4
@@ -19554,7 +19554,7 @@ func (m *Secinfo4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Secinfo4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -19566,7 +19566,7 @@ func (m *Secinfo4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 type Secinfo4res_default struct {
@@ -19590,12 +19590,12 @@ func (m *Secinfo4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Secinfo4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "SETATTR4args".
@@ -19624,7 +19624,7 @@ func (m *Setattr4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Setattr4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -19646,7 +19646,7 @@ func (m *Setattr4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Setattr4args) GetEncodedSizeBytes() (nTotal int) {
@@ -19655,7 +19655,7 @@ func (m *Setattr4args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.ObjAttributes
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "SETATTR4res".
@@ -19704,7 +19704,7 @@ func (m *Setattr4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Setattr4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -19737,7 +19737,7 @@ func (m *Setattr4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Setattr4res) GetEncodedSizeBytes() (nTotal int) {
@@ -19746,7 +19746,7 @@ func (m *Setattr4res) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Attrsset
 		nTotal += 4 + 4*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "SETCLIENTID4args".
@@ -19786,7 +19786,7 @@ func (m *Setclientid4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Setclientid4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -19816,7 +19816,7 @@ func (m *Setclientid4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Setclientid4args) GetEncodedSizeBytes() (nTotal int) {
@@ -19829,7 +19829,7 @@ func (m *Setclientid4args) GetEncodedSizeBytes() (nTotal int) {
 		nTotal += m.GetEncodedSizeBytes()
 	}
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "SETCLIENTID4resok".
@@ -19860,7 +19860,7 @@ func (m *Setclientid4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Setclientid4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -19882,7 +19882,7 @@ func (m *Setclientid4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Setclientid4resokEncodedSizeBytes = 16
@@ -19947,7 +19947,7 @@ func ReadSetclientid4res(r io.Reader) (m Setclientid4res, nTotal int64, err erro
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readSetclientid4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -19958,7 +19958,7 @@ func readSetclientid4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeSetclientid4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -19969,7 +19969,7 @@ func writeSetclientid4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err erro
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const setclientid4resStatusEncodedSizeBytes = 4
@@ -20003,13 +20003,13 @@ func (m *Setclientid4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Setclientid4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 16
-	return
+	return nTotal
 }
 
 type Setclientid4res_NFS4ERR_CLID_INUSE struct {
@@ -20041,7 +20041,7 @@ func (m *Setclientid4res_NFS4ERR_CLID_INUSE) WriteTo(w io.Writer) (nTotal int64,
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Setclientid4res_NFS4ERR_CLID_INUSE) GetEncodedSizeBytes() (nTotal int) {
@@ -20050,7 +20050,7 @@ func (m *Setclientid4res_NFS4ERR_CLID_INUSE) GetEncodedSizeBytes() (nTotal int) 
 		m := &m.ClientUsing
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Setclientid4res_default struct {
@@ -20074,12 +20074,12 @@ func (m *Setclientid4res_default) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Setclientid4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "SETCLIENTID_CONFIRM4args".
@@ -20110,7 +20110,7 @@ func (m *SetclientidConfirm4args) ReadFrom(r io.Reader) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SetclientidConfirm4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -20132,7 +20132,7 @@ func (m *SetclientidConfirm4args) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const SetclientidConfirm4argsEncodedSizeBytes = 16
@@ -20156,7 +20156,7 @@ func (m *SetclientidConfirm4res) ReadFrom(r io.Reader) (nTotal int64, err error)
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SetclientidConfirm4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -20170,7 +20170,7 @@ func (m *SetclientidConfirm4res) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const SetclientidConfirm4resEncodedSizeBytes = 4
@@ -20192,7 +20192,7 @@ func (m *Verify4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Verify4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -20206,7 +20206,7 @@ func (m *Verify4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Verify4args) GetEncodedSizeBytes() (nTotal int) {
@@ -20214,7 +20214,7 @@ func (m *Verify4args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.ObjAttributes
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "VERIFY4res".
@@ -20236,7 +20236,7 @@ func (m *Verify4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Verify4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -20250,7 +20250,7 @@ func (m *Verify4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Verify4resEncodedSizeBytes = 4
@@ -20305,7 +20305,7 @@ func (m *Write4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Write4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -20343,7 +20343,7 @@ func (m *Write4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Write4args) GetEncodedSizeBytes() (nTotal int) {
@@ -20354,7 +20354,7 @@ func (m *Write4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Data
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "WRITE4resok".
@@ -20396,7 +20396,7 @@ func (m *Write4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Write4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -20426,7 +20426,7 @@ func (m *Write4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Write4resokEncodedSizeBytes = 16
@@ -20477,7 +20477,7 @@ func ReadWrite4res(r io.Reader) (m Write4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readWrite4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -20488,7 +20488,7 @@ func readWrite4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeWrite4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -20499,7 +20499,7 @@ func writeWrite4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const write4resStatusEncodedSizeBytes = 4
@@ -20533,13 +20533,13 @@ func (m *Write4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Write4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 16
-	return
+	return nTotal
 }
 
 type Write4res_default struct {
@@ -20563,12 +20563,12 @@ func (m *Write4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Write4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "RELEASE_LOCKOWNER4args".
@@ -20588,7 +20588,7 @@ func (m *ReleaseLockowner4args) ReadFrom(r io.Reader) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ReleaseLockowner4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -20602,7 +20602,7 @@ func (m *ReleaseLockowner4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ReleaseLockowner4args) GetEncodedSizeBytes() (nTotal int) {
@@ -20610,7 +20610,7 @@ func (m *ReleaseLockowner4args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.LockOwner
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "RELEASE_LOCKOWNER4res".
@@ -20632,7 +20632,7 @@ func (m *ReleaseLockowner4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ReleaseLockowner4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -20646,7 +20646,7 @@ func (m *ReleaseLockowner4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const ReleaseLockowner4resEncodedSizeBytes = 4
@@ -20670,7 +20670,7 @@ func (m *Illegal4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Illegal4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -20684,7 +20684,7 @@ func (m *Illegal4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Illegal4resEncodedSizeBytes = 4
@@ -20701,7 +20701,7 @@ func ReadGsshandle4T(r io.Reader) (m []byte, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteGsshandle4T(w io.Writer, m []byte) (nTotal int64, err error) {
@@ -20712,12 +20712,12 @@ func WriteGsshandle4T(w io.Writer, m []byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetGsshandle4TEncodedSizeBytes(m []byte) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "gss_cb_handles4".
@@ -20761,7 +20761,7 @@ func (m *GssCbHandles4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *GssCbHandles4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -20791,7 +20791,7 @@ func (m *GssCbHandles4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *GssCbHandles4) GetEncodedSizeBytes() (nTotal int) {
@@ -20804,7 +20804,7 @@ func (m *GssCbHandles4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.GcbpHandleFromClient
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "callback_sec_parms4".
@@ -20869,7 +20869,7 @@ func ReadCallbackSecParms4(r io.Reader) (m CallbackSecParms4, nTotal int64, err 
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readCallbackSecParms4CbSecflavor(r io.Reader) (m rpcv2.AuthFlavor, nTotal int64, err error) {
@@ -20880,7 +20880,7 @@ func readCallbackSecParms4CbSecflavor(r io.Reader) (m rpcv2.AuthFlavor, nTotal i
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeCallbackSecParms4CbSecflavor(w io.Writer, m rpcv2.AuthFlavor) (nTotal int64, err error) {
@@ -20891,7 +20891,7 @@ func writeCallbackSecParms4CbSecflavor(w io.Writer, m rpcv2.AuthFlavor) (nTotal 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const callbackSecParms4CbSecflavorEncodedSizeBytes = 4
@@ -20915,12 +20915,12 @@ func (m *CallbackSecParms4_AUTH_NONE) WriteTo(w io.Writer) (nTotal int64, err er
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CallbackSecParms4_AUTH_NONE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type CallbackSecParms4_AUTH_SYS struct {
@@ -20952,7 +20952,7 @@ func (m *CallbackSecParms4_AUTH_SYS) WriteTo(w io.Writer) (nTotal int64, err err
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CallbackSecParms4_AUTH_SYS) GetEncodedSizeBytes() (nTotal int) {
@@ -20961,7 +20961,7 @@ func (m *CallbackSecParms4_AUTH_SYS) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.CbspSysCred
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type CallbackSecParms4_RPCSEC_GSS struct {
@@ -20993,7 +20993,7 @@ func (m *CallbackSecParms4_RPCSEC_GSS) WriteTo(w io.Writer) (nTotal int64, err e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CallbackSecParms4_RPCSEC_GSS) GetEncodedSizeBytes() (nTotal int) {
@@ -21002,7 +21002,7 @@ func (m *CallbackSecParms4_RPCSEC_GSS) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.CbspGssHandles
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "BACKCHANNEL_CTL4args".
@@ -21051,7 +21051,7 @@ func (m *BackchannelCtl4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *BackchannelCtl4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -21084,7 +21084,7 @@ func (m *BackchannelCtl4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *BackchannelCtl4args) GetEncodedSizeBytes() (nTotal int) {
@@ -21096,7 +21096,7 @@ func (m *BackchannelCtl4args) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "BACKCHANNEL_CTL4res".
@@ -21118,7 +21118,7 @@ func (m *BackchannelCtl4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *BackchannelCtl4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -21132,7 +21132,7 @@ func (m *BackchannelCtl4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const BackchannelCtl4resEncodedSizeBytes = 4
@@ -21151,7 +21151,7 @@ func (mParent *ChannelDirFromClient4) ReadFrom(r io.Reader) (nTotal int64, err e
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m ChannelDirFromClient4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -21162,7 +21162,7 @@ func (m ChannelDirFromClient4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const ChannelDirFromClient4EncodedSizeBytes = 4
@@ -21221,7 +21221,7 @@ func (m *BindConnToSession4args) ReadFrom(r io.Reader) (nTotal int64, err error)
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *BindConnToSession4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -21251,7 +21251,7 @@ func (m *BindConnToSession4args) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const BindConnToSession4argsEncodedSizeBytes = 24
@@ -21270,7 +21270,7 @@ func (mParent *ChannelDirFromServer4) ReadFrom(r io.Reader) (nTotal int64, err e
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m ChannelDirFromServer4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -21281,7 +21281,7 @@ func (m ChannelDirFromServer4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const ChannelDirFromServer4EncodedSizeBytes = 4
@@ -21337,7 +21337,7 @@ func (m *BindConnToSession4resok) ReadFrom(r io.Reader) (nTotal int64, err error
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *BindConnToSession4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -21367,7 +21367,7 @@ func (m *BindConnToSession4resok) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const BindConnToSession4resokEncodedSizeBytes = 24
@@ -21418,7 +21418,7 @@ func ReadBindConnToSession4res(r io.Reader) (m BindConnToSession4res, nTotal int
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readBindConnToSession4resBctsrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -21429,7 +21429,7 @@ func readBindConnToSession4resBctsrStatus(r io.Reader) (m Nfsstat4, nTotal int64
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeBindConnToSession4resBctsrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -21440,7 +21440,7 @@ func writeBindConnToSession4resBctsrStatus(w io.Writer, m Nfsstat4) (nTotal int6
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const bindConnToSession4resBctsrStatusEncodedSizeBytes = 4
@@ -21474,13 +21474,13 @@ func (m *BindConnToSession4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *BindConnToSession4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 24
-	return
+	return nTotal
 }
 
 type BindConnToSession4res_default struct {
@@ -21504,12 +21504,12 @@ func (m *BindConnToSession4res_default) WriteTo(w io.Writer) (nTotal int64, err 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *BindConnToSession4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 const EXCHGID4_FLAG_SUPP_MOVED_REFER = 1
@@ -21594,7 +21594,7 @@ func (m *StateProtectOps4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *StateProtectOps4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -21638,7 +21638,7 @@ func (m *StateProtectOps4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *StateProtectOps4) GetEncodedSizeBytes() (nTotal int) {
@@ -21650,7 +21650,7 @@ func (m *StateProtectOps4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.SpoMustAllow
 		nTotal += 4 + 4*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "ssv_sp_parms4".
@@ -21746,7 +21746,7 @@ func (m *SsvSpParms4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SsvSpParms4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -21814,7 +21814,7 @@ func (m *SsvSpParms4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SsvSpParms4) GetEncodedSizeBytes() (nTotal int) {
@@ -21838,7 +21838,7 @@ func (m *SsvSpParms4) GetEncodedSizeBytes() (nTotal int) {
 	}
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "state_protect_how4".
@@ -21855,7 +21855,7 @@ func (mParent *StateProtectHow4) ReadFrom(r io.Reader) (nTotal int64, err error)
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m StateProtectHow4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -21866,7 +21866,7 @@ func (m StateProtectHow4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const StateProtectHow4EncodedSizeBytes = 4
@@ -21945,7 +21945,7 @@ func ReadStateProtect4A(r io.Reader) (m StateProtect4A, nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readStateProtect4ASpaHow(r io.Reader) (m StateProtectHow4, nTotal int64, err error) {
@@ -21956,7 +21956,7 @@ func readStateProtect4ASpaHow(r io.Reader) (m StateProtectHow4, nTotal int64, er
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeStateProtect4ASpaHow(w io.Writer, m StateProtectHow4) (nTotal int64, err error) {
@@ -21967,7 +21967,7 @@ func writeStateProtect4ASpaHow(w io.Writer, m StateProtectHow4) (nTotal int64, e
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const stateProtect4ASpaHowEncodedSizeBytes = 4
@@ -21991,12 +21991,12 @@ func (m *StateProtect4A_SP4_NONE) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *StateProtect4A_SP4_NONE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type StateProtect4A_SP4_MACH_CRED struct {
@@ -22028,7 +22028,7 @@ func (m *StateProtect4A_SP4_MACH_CRED) WriteTo(w io.Writer) (nTotal int64, err e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *StateProtect4A_SP4_MACH_CRED) GetEncodedSizeBytes() (nTotal int) {
@@ -22037,7 +22037,7 @@ func (m *StateProtect4A_SP4_MACH_CRED) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.SpaMachOps
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type StateProtect4A_SP4_SSV struct {
@@ -22069,7 +22069,7 @@ func (m *StateProtect4A_SP4_SSV) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *StateProtect4A_SP4_SSV) GetEncodedSizeBytes() (nTotal int) {
@@ -22078,7 +22078,7 @@ func (m *StateProtect4A_SP4_SSV) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.SpaSsvParms
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "EXCHANGE_ID4args".
@@ -22146,7 +22146,7 @@ func (m *ExchangeId4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ExchangeId4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -22195,7 +22195,7 @@ func (m *ExchangeId4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ExchangeId4args) GetEncodedSizeBytes() (nTotal int) {
@@ -22215,7 +22215,7 @@ func (m *ExchangeId4args) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "ssv_prot_info4".
@@ -22306,7 +22306,7 @@ func (m *SsvProtInfo4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SsvProtInfo4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -22371,7 +22371,7 @@ func (m *SsvProtInfo4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SsvProtInfo4) GetEncodedSizeBytes() (nTotal int) {
@@ -22390,7 +22390,7 @@ func (m *SsvProtInfo4) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += (len(m) + 7) &^ 3
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "state_protect4_r".
@@ -22455,7 +22455,7 @@ func ReadStateProtect4R(r io.Reader) (m StateProtect4R, nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readStateProtect4RSprHow(r io.Reader) (m StateProtectHow4, nTotal int64, err error) {
@@ -22466,7 +22466,7 @@ func readStateProtect4RSprHow(r io.Reader) (m StateProtectHow4, nTotal int64, er
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeStateProtect4RSprHow(w io.Writer, m StateProtectHow4) (nTotal int64, err error) {
@@ -22477,7 +22477,7 @@ func writeStateProtect4RSprHow(w io.Writer, m StateProtectHow4) (nTotal int64, e
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const stateProtect4RSprHowEncodedSizeBytes = 4
@@ -22501,12 +22501,12 @@ func (m *StateProtect4R_SP4_NONE) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *StateProtect4R_SP4_NONE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type StateProtect4R_SP4_MACH_CRED struct {
@@ -22538,7 +22538,7 @@ func (m *StateProtect4R_SP4_MACH_CRED) WriteTo(w io.Writer) (nTotal int64, err e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *StateProtect4R_SP4_MACH_CRED) GetEncodedSizeBytes() (nTotal int) {
@@ -22547,7 +22547,7 @@ func (m *StateProtect4R_SP4_MACH_CRED) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.SprMachOps
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type StateProtect4R_SP4_SSV struct {
@@ -22579,7 +22579,7 @@ func (m *StateProtect4R_SP4_SSV) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *StateProtect4R_SP4_SSV) GetEncodedSizeBytes() (nTotal int) {
@@ -22588,7 +22588,7 @@ func (m *StateProtect4R_SP4_SSV) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.SprSsvInfo
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "EXCHANGE_ID4resok".
@@ -22689,7 +22689,7 @@ func (m *ExchangeId4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ExchangeId4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -22762,7 +22762,7 @@ func (m *ExchangeId4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ExchangeId4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -22788,7 +22788,7 @@ func (m *ExchangeId4resok) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "EXCHANGE_ID4res".
@@ -22837,7 +22837,7 @@ func ReadExchangeId4res(r io.Reader) (m ExchangeId4res, nTotal int64, err error)
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readExchangeId4resEirStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -22848,7 +22848,7 @@ func readExchangeId4resEirStatus(r io.Reader) (m Nfsstat4, nTotal int64, err err
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeExchangeId4resEirStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -22859,7 +22859,7 @@ func writeExchangeId4resEirStatus(w io.Writer, m Nfsstat4) (nTotal int64, err er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const exchangeId4resEirStatusEncodedSizeBytes = 4
@@ -22893,7 +22893,7 @@ func (m *ExchangeId4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ExchangeId4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -22902,7 +22902,7 @@ func (m *ExchangeId4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.EirResok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type ExchangeId4res_default struct {
@@ -22926,12 +22926,12 @@ func (m *ExchangeId4res_default) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ExchangeId4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "channel_attrs4".
@@ -23035,7 +23035,7 @@ func (m *ChannelAttrs4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ChannelAttrs4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -23108,7 +23108,7 @@ func (m *ChannelAttrs4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ChannelAttrs4) GetEncodedSizeBytes() (nTotal int) {
@@ -23122,7 +23122,7 @@ func (m *ChannelAttrs4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.CaRdmaIrd
 		nTotal += 4 + 4*len(m)
 	}
-	return
+	return nTotal
 }
 
 const CREATE_SESSION4_FLAG_PERSIST = 1
@@ -23228,7 +23228,7 @@ func (m *CreateSession4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CreateSession4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -23301,7 +23301,7 @@ func (m *CreateSession4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CreateSession4args) GetEncodedSizeBytes() (nTotal int) {
@@ -23324,7 +23324,7 @@ func (m *CreateSession4args) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CREATE_SESSION4resok".
@@ -23384,7 +23384,7 @@ func (m *CreateSession4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CreateSession4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -23430,7 +23430,7 @@ func (m *CreateSession4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CreateSession4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -23445,7 +23445,7 @@ func (m *CreateSession4resok) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.CsrBackChanAttrs
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CREATE_SESSION4res".
@@ -23494,7 +23494,7 @@ func ReadCreateSession4res(r io.Reader) (m CreateSession4res, nTotal int64, err 
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readCreateSession4resCsrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -23505,7 +23505,7 @@ func readCreateSession4resCsrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err 
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeCreateSession4resCsrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -23516,7 +23516,7 @@ func writeCreateSession4resCsrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const createSession4resCsrStatusEncodedSizeBytes = 4
@@ -23550,7 +23550,7 @@ func (m *CreateSession4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CreateSession4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -23559,7 +23559,7 @@ func (m *CreateSession4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.CsrResok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type CreateSession4res_default struct {
@@ -23583,12 +23583,12 @@ func (m *CreateSession4res_default) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CreateSession4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "DESTROY_SESSION4args".
@@ -23608,7 +23608,7 @@ func (m *DestroySession4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *DestroySession4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -23622,7 +23622,7 @@ func (m *DestroySession4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const DestroySession4argsEncodedSizeBytes = 16
@@ -23646,7 +23646,7 @@ func (m *DestroySession4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *DestroySession4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -23660,7 +23660,7 @@ func (m *DestroySession4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const DestroySession4resEncodedSizeBytes = 4
@@ -23682,7 +23682,7 @@ func (m *FreeStateid4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *FreeStateid4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -23696,7 +23696,7 @@ func (m *FreeStateid4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const FreeStateid4argsEncodedSizeBytes = 16
@@ -23720,7 +23720,7 @@ func (m *FreeStateid4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *FreeStateid4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -23734,7 +23734,7 @@ func (m *FreeStateid4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const FreeStateid4resEncodedSizeBytes = 4
@@ -23751,7 +23751,7 @@ func ReadAttrNotice4(r io.Reader, m *Nfstime4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteAttrNotice4(w io.Writer, m *Nfstime4) (nTotal int64, err error) {
@@ -23762,7 +23762,7 @@ func WriteAttrNotice4(w io.Writer, m *Nfstime4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const AttrNotice4EncodedSizeBytes = 12
@@ -23885,7 +23885,7 @@ func (m *GetDirDelegation4args) ReadFrom(r io.Reader) (nTotal int64, err error) 
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *GetDirDelegation4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -23972,7 +23972,7 @@ func (m *GetDirDelegation4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *GetDirDelegation4args) GetEncodedSizeBytes() (nTotal int) {
@@ -23991,7 +23991,7 @@ func (m *GetDirDelegation4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.GddaDirAttributes
 		nTotal += 4 + 4*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "GET_DIR_DELEGATION4resok".
@@ -24101,7 +24101,7 @@ func (m *GetDirDelegation4resok) ReadFrom(r io.Reader) (nTotal int64, err error)
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *GetDirDelegation4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -24180,7 +24180,7 @@ func (m *GetDirDelegation4resok) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *GetDirDelegation4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -24198,7 +24198,7 @@ func (m *GetDirDelegation4resok) GetEncodedSizeBytes() (nTotal int) {
 		m := m.GddrDirAttributes
 		nTotal += 4 + 4*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "gddrnf4_status".
@@ -24215,7 +24215,7 @@ func (mParent *Gddrnf4Status) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m Gddrnf4Status) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -24226,7 +24226,7 @@ func (m Gddrnf4Status) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Gddrnf4StatusEncodedSizeBytes = 4
@@ -24297,7 +24297,7 @@ func ReadGetDirDelegation4resNonFatal(r io.Reader) (m GetDirDelegation4resNonFat
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readGetDirDelegation4resNonFatalGddrnfStatus(r io.Reader) (m Gddrnf4Status, nTotal int64, err error) {
@@ -24308,7 +24308,7 @@ func readGetDirDelegation4resNonFatalGddrnfStatus(r io.Reader) (m Gddrnf4Status,
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeGetDirDelegation4resNonFatalGddrnfStatus(w io.Writer, m Gddrnf4Status) (nTotal int64, err error) {
@@ -24319,7 +24319,7 @@ func writeGetDirDelegation4resNonFatalGddrnfStatus(w io.Writer, m Gddrnf4Status)
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const getDirDelegation4resNonFatalGddrnfStatusEncodedSizeBytes = 4
@@ -24353,7 +24353,7 @@ func (m *GetDirDelegation4resNonFatal_GDD4_OK) WriteTo(w io.Writer) (nTotal int6
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *GetDirDelegation4resNonFatal_GDD4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -24362,7 +24362,7 @@ func (m *GetDirDelegation4resNonFatal_GDD4_OK) GetEncodedSizeBytes() (nTotal int
 		m := &m.GddrnfResok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type GetDirDelegation4resNonFatal_GDD4_UNAVAIL struct {
@@ -24394,13 +24394,13 @@ func (m *GetDirDelegation4resNonFatal_GDD4_UNAVAIL) WriteTo(w io.Writer) (nTotal
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *GetDirDelegation4resNonFatal_GDD4_UNAVAIL) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "GET_DIR_DELEGATION4res".
@@ -24451,7 +24451,7 @@ func ReadGetDirDelegation4res(r io.Reader) (m GetDirDelegation4res, nTotal int64
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readGetDirDelegation4resGddrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -24462,7 +24462,7 @@ func readGetDirDelegation4resGddrStatus(r io.Reader) (m Nfsstat4, nTotal int64, 
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeGetDirDelegation4resGddrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -24473,7 +24473,7 @@ func writeGetDirDelegation4resGddrStatus(w io.Writer, m Nfsstat4) (nTotal int64,
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const getDirDelegation4resGddrStatusEncodedSizeBytes = 4
@@ -24507,7 +24507,7 @@ func (m *GetDirDelegation4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *GetDirDelegation4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -24516,7 +24516,7 @@ func (m *GetDirDelegation4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := m.GddrResNonFatal4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type GetDirDelegation4res_default struct {
@@ -24540,12 +24540,12 @@ func (m *GetDirDelegation4res_default) WriteTo(w io.Writer) (nTotal int64, err e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *GetDirDelegation4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "GETDEVICEINFO4args".
@@ -24614,7 +24614,7 @@ func (m *Getdeviceinfo4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getdeviceinfo4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -24663,7 +24663,7 @@ func (m *Getdeviceinfo4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getdeviceinfo4args) GetEncodedSizeBytes() (nTotal int) {
@@ -24674,7 +24674,7 @@ func (m *Getdeviceinfo4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.GdiaNotifyTypes
 		nTotal += 4 + 4*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "GETDEVICEINFO4resok".
@@ -24721,7 +24721,7 @@ func (m *Getdeviceinfo4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getdeviceinfo4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -24754,7 +24754,7 @@ func (m *Getdeviceinfo4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getdeviceinfo4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -24766,7 +24766,7 @@ func (m *Getdeviceinfo4resok) GetEncodedSizeBytes() (nTotal int) {
 		m := m.GdirNotification
 		nTotal += 4 + 4*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "GETDEVICEINFO4res".
@@ -24831,7 +24831,7 @@ func ReadGetdeviceinfo4res(r io.Reader) (m Getdeviceinfo4res, nTotal int64, err 
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readGetdeviceinfo4resGdirStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -24842,7 +24842,7 @@ func readGetdeviceinfo4resGdirStatus(r io.Reader) (m Nfsstat4, nTotal int64, err
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeGetdeviceinfo4resGdirStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -24853,7 +24853,7 @@ func writeGetdeviceinfo4resGdirStatus(w io.Writer, m Nfsstat4) (nTotal int64, er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const getdeviceinfo4resGdirStatusEncodedSizeBytes = 4
@@ -24887,7 +24887,7 @@ func (m *Getdeviceinfo4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getdeviceinfo4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -24896,7 +24896,7 @@ func (m *Getdeviceinfo4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.GdirResok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Getdeviceinfo4res_NFS4ERR_TOOSMALL struct {
@@ -24928,13 +24928,13 @@ func (m *Getdeviceinfo4res_NFS4ERR_TOOSMALL) WriteTo(w io.Writer) (nTotal int64,
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getdeviceinfo4res_NFS4ERR_TOOSMALL) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type Getdeviceinfo4res_default struct {
@@ -24958,12 +24958,12 @@ func (m *Getdeviceinfo4res_default) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getdeviceinfo4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "GETDEVICELIST4args".
@@ -25016,7 +25016,7 @@ func (m *Getdevicelist4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getdevicelist4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -25054,7 +25054,7 @@ func (m *Getdevicelist4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Getdevicelist4argsEncodedSizeBytes = 24
@@ -25124,7 +25124,7 @@ func (m *Getdevicelist4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getdevicelist4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -25173,7 +25173,7 @@ func (m *Getdevicelist4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getdevicelist4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -25184,7 +25184,7 @@ func (m *Getdevicelist4resok) GetEncodedSizeBytes() (nTotal int) {
 		nTotal += 4 + 16*len(m)
 	}
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "GETDEVICELIST4res".
@@ -25233,7 +25233,7 @@ func ReadGetdevicelist4res(r io.Reader) (m Getdevicelist4res, nTotal int64, err 
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readGetdevicelist4resGdlrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -25244,7 +25244,7 @@ func readGetdevicelist4resGdlrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeGetdevicelist4resGdlrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -25255,7 +25255,7 @@ func writeGetdevicelist4resGdlrStatus(w io.Writer, m Nfsstat4) (nTotal int64, er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const getdevicelist4resGdlrStatusEncodedSizeBytes = 4
@@ -25289,7 +25289,7 @@ func (m *Getdevicelist4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getdevicelist4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -25298,7 +25298,7 @@ func (m *Getdevicelist4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.GdlrResok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Getdevicelist4res_default struct {
@@ -25322,12 +25322,12 @@ func (m *Getdevicelist4res_default) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getdevicelist4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "newtime4".
@@ -25378,7 +25378,7 @@ func ReadNewtime4(r io.Reader) (m Newtime4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readNewtime4NtTimechanged(r io.Reader) (m bool, nTotal int64, err error) {
@@ -25389,7 +25389,7 @@ func readNewtime4NtTimechanged(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeNewtime4NtTimechanged(w io.Writer, m bool) (nTotal int64, err error) {
@@ -25400,7 +25400,7 @@ func writeNewtime4NtTimechanged(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const newtime4NtTimechangedEncodedSizeBytes = 4
@@ -25434,13 +25434,13 @@ func (m *Newtime4_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Newtime4_TRUE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 12
-	return
+	return nTotal
 }
 
 type Newtime4_FALSE struct{}
@@ -25462,12 +25462,12 @@ func (m *Newtime4_FALSE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Newtime4_FALSE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "newoffset4".
@@ -25520,7 +25520,7 @@ func ReadNewoffset4(r io.Reader) (m Newoffset4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readNewoffset4NoNewoffset(r io.Reader) (m bool, nTotal int64, err error) {
@@ -25531,7 +25531,7 @@ func readNewoffset4NoNewoffset(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeNewoffset4NoNewoffset(w io.Writer, m bool) (nTotal int64, err error) {
@@ -25542,7 +25542,7 @@ func writeNewoffset4NoNewoffset(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const newoffset4NoNewoffsetEncodedSizeBytes = 4
@@ -25576,13 +25576,13 @@ func (m *Newoffset4_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Newoffset4_TRUE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 type Newoffset4_FALSE struct{}
@@ -25604,12 +25604,12 @@ func (m *Newoffset4_FALSE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Newoffset4_FALSE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "LAYOUTCOMMIT4args".
@@ -25693,7 +25693,7 @@ func (m *Layoutcommit4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutcommit4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -25755,7 +25755,7 @@ func (m *Layoutcommit4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutcommit4args) GetEncodedSizeBytes() (nTotal int) {
@@ -25775,7 +25775,7 @@ func (m *Layoutcommit4args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.LocaLayoutupdate
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "newsize4".
@@ -25828,7 +25828,7 @@ func ReadNewsize4(r io.Reader) (m Newsize4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readNewsize4NsSizechanged(r io.Reader) (m bool, nTotal int64, err error) {
@@ -25839,7 +25839,7 @@ func readNewsize4NsSizechanged(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeNewsize4NsSizechanged(w io.Writer, m bool) (nTotal int64, err error) {
@@ -25850,7 +25850,7 @@ func writeNewsize4NsSizechanged(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const newsize4NsSizechangedEncodedSizeBytes = 4
@@ -25884,13 +25884,13 @@ func (m *Newsize4_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Newsize4_TRUE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 type Newsize4_FALSE struct{}
@@ -25912,12 +25912,12 @@ func (m *Newsize4_FALSE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Newsize4_FALSE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "LAYOUTCOMMIT4resok".
@@ -25939,7 +25939,7 @@ func (m *Layoutcommit4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutcommit4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -25953,7 +25953,7 @@ func (m *Layoutcommit4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutcommit4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -25961,7 +25961,7 @@ func (m *Layoutcommit4resok) GetEncodedSizeBytes() (nTotal int) {
 		m := m.LocrNewsize
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "LAYOUTCOMMIT4res".
@@ -26010,7 +26010,7 @@ func ReadLayoutcommit4res(r io.Reader) (m Layoutcommit4res, nTotal int64, err er
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readLayoutcommit4resLocrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -26021,7 +26021,7 @@ func readLayoutcommit4resLocrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err 
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeLayoutcommit4resLocrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -26032,7 +26032,7 @@ func writeLayoutcommit4resLocrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const layoutcommit4resLocrStatusEncodedSizeBytes = 4
@@ -26066,7 +26066,7 @@ func (m *Layoutcommit4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutcommit4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -26075,7 +26075,7 @@ func (m *Layoutcommit4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.LocrResok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Layoutcommit4res_default struct {
@@ -26099,12 +26099,12 @@ func (m *Layoutcommit4res_default) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutcommit4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "LAYOUTGET4args".
@@ -26201,7 +26201,7 @@ func (m *Layoutget4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutget4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -26271,7 +26271,7 @@ func (m *Layoutget4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Layoutget4argsEncodedSizeBytes = 56
@@ -26330,7 +26330,7 @@ func (m *Layoutget4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutget4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -26371,7 +26371,7 @@ func (m *Layoutget4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutget4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -26384,7 +26384,7 @@ func (m *Layoutget4resok) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "LAYOUTGET4res".
@@ -26449,7 +26449,7 @@ func ReadLayoutget4res(r io.Reader) (m Layoutget4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readLayoutget4resLogrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -26460,7 +26460,7 @@ func readLayoutget4resLogrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err err
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeLayoutget4resLogrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -26471,7 +26471,7 @@ func writeLayoutget4resLogrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const layoutget4resLogrStatusEncodedSizeBytes = 4
@@ -26505,7 +26505,7 @@ func (m *Layoutget4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutget4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -26514,7 +26514,7 @@ func (m *Layoutget4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.LogrResok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Layoutget4res_NFS4ERR_LAYOUTTRYLATER struct {
@@ -26546,13 +26546,13 @@ func (m *Layoutget4res_NFS4ERR_LAYOUTTRYLATER) WriteTo(w io.Writer) (nTotal int6
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutget4res_NFS4ERR_LAYOUTTRYLATER) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type Layoutget4res_default struct {
@@ -26576,12 +26576,12 @@ func (m *Layoutget4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutget4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "LAYOUTRETURN4args".
@@ -26636,7 +26636,7 @@ func (m *Layoutreturn4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutreturn4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -26674,7 +26674,7 @@ func (m *Layoutreturn4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutreturn4args) GetEncodedSizeBytes() (nTotal int) {
@@ -26685,7 +26685,7 @@ func (m *Layoutreturn4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.LoraLayoutreturn
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "layoutreturn_stateid".
@@ -26736,7 +26736,7 @@ func ReadLayoutreturnStateid(r io.Reader) (m LayoutreturnStateid, nTotal int64, 
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readLayoutreturnStateidLrsPresent(r io.Reader) (m bool, nTotal int64, err error) {
@@ -26747,7 +26747,7 @@ func readLayoutreturnStateidLrsPresent(r io.Reader) (m bool, nTotal int64, err e
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeLayoutreturnStateidLrsPresent(w io.Writer, m bool) (nTotal int64, err error) {
@@ -26758,7 +26758,7 @@ func writeLayoutreturnStateidLrsPresent(w io.Writer, m bool) (nTotal int64, err 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const layoutreturnStateidLrsPresentEncodedSizeBytes = 4
@@ -26792,13 +26792,13 @@ func (m *LayoutreturnStateid_TRUE) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *LayoutreturnStateid_TRUE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 16
-	return
+	return nTotal
 }
 
 type LayoutreturnStateid_FALSE struct{}
@@ -26820,12 +26820,12 @@ func (m *LayoutreturnStateid_FALSE) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *LayoutreturnStateid_FALSE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "LAYOUTRETURN4res".
@@ -26876,7 +26876,7 @@ func ReadLayoutreturn4res(r io.Reader) (m Layoutreturn4res, nTotal int64, err er
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readLayoutreturn4resLorrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -26887,7 +26887,7 @@ func readLayoutreturn4resLorrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err 
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeLayoutreturn4resLorrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -26898,7 +26898,7 @@ func writeLayoutreturn4resLorrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const layoutreturn4resLorrStatusEncodedSizeBytes = 4
@@ -26932,7 +26932,7 @@ func (m *Layoutreturn4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutreturn4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -26941,7 +26941,7 @@ func (m *Layoutreturn4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := m.LorrStateid
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Layoutreturn4res_default struct {
@@ -26965,12 +26965,12 @@ func (m *Layoutreturn4res_default) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutreturn4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "secinfo_style4".
@@ -26987,7 +26987,7 @@ func (mParent *SecinfoStyle4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m SecinfoStyle4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -26998,7 +26998,7 @@ func (m SecinfoStyle4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const SecinfoStyle4EncodedSizeBytes = 4
@@ -27024,7 +27024,7 @@ func ReadSecinfoNoName4args(r io.Reader) (m SecinfoStyle4, nTotal int64, err err
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteSecinfoNoName4args(w io.Writer, m SecinfoStyle4) (nTotal int64, err error) {
@@ -27035,7 +27035,7 @@ func WriteSecinfoNoName4args(w io.Writer, m SecinfoStyle4) (nTotal int64, err er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const SecinfoNoName4argsEncodedSizeBytes = 4
@@ -27052,7 +27052,7 @@ func ReadSecinfoNoName4res(r io.Reader) (m Secinfo4res, nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteSecinfoNoName4res(w io.Writer, m Secinfo4res) (nTotal int64, err error) {
@@ -27063,12 +27063,12 @@ func WriteSecinfoNoName4res(w io.Writer, m Secinfo4res) (nTotal int64, err error
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetSecinfoNoName4resEncodedSizeBytes(m Secinfo4res) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "SEQUENCE4args".
@@ -27132,7 +27132,7 @@ func (m *Sequence4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Sequence4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -27178,7 +27178,7 @@ func (m *Sequence4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Sequence4argsEncodedSizeBytes = 32
@@ -27281,7 +27281,7 @@ func (m *Sequence4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Sequence4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -27335,7 +27335,7 @@ func (m *Sequence4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Sequence4resokEncodedSizeBytes = 36
@@ -27386,7 +27386,7 @@ func ReadSequence4res(r io.Reader) (m Sequence4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readSequence4resSrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -27397,7 +27397,7 @@ func readSequence4resSrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeSequence4resSrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -27408,7 +27408,7 @@ func writeSequence4resSrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const sequence4resSrStatusEncodedSizeBytes = 4
@@ -27442,13 +27442,13 @@ func (m *Sequence4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Sequence4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 36
-	return
+	return nTotal
 }
 
 type Sequence4res_default struct {
@@ -27472,12 +27472,12 @@ func (m *Sequence4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Sequence4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "ssa_digest_input4".
@@ -27497,7 +27497,7 @@ func (m *SsaDigestInput4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SsaDigestInput4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -27511,7 +27511,7 @@ func (m *SsaDigestInput4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const SsaDigestInput4EncodedSizeBytes = 32
@@ -27546,7 +27546,7 @@ func (m *SetSsv4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SetSsv4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -27568,7 +27568,7 @@ func (m *SetSsv4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SetSsv4args) GetEncodedSizeBytes() (nTotal int) {
@@ -27580,7 +27580,7 @@ func (m *SetSsv4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.SsaDigest
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "ssr_digest_input4".
@@ -27602,7 +27602,7 @@ func (m *SsrDigestInput4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SsrDigestInput4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -27616,7 +27616,7 @@ func (m *SsrDigestInput4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SsrDigestInput4) GetEncodedSizeBytes() (nTotal int) {
@@ -27624,7 +27624,7 @@ func (m *SsrDigestInput4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.SdiSeqres
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "SET_SSV4resok".
@@ -27646,7 +27646,7 @@ func (m *SetSsv4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SetSsv4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -27660,7 +27660,7 @@ func (m *SetSsv4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SetSsv4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -27668,7 +27668,7 @@ func (m *SetSsv4resok) GetEncodedSizeBytes() (nTotal int) {
 		m := m.SsrDigest
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "SET_SSV4res".
@@ -27717,7 +27717,7 @@ func ReadSetSsv4res(r io.Reader) (m SetSsv4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readSetSsv4resSsrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -27728,7 +27728,7 @@ func readSetSsv4resSsrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeSetSsv4resSsrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -27739,7 +27739,7 @@ func writeSetSsv4resSsrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const setSsv4resSsrStatusEncodedSizeBytes = 4
@@ -27773,7 +27773,7 @@ func (m *SetSsv4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SetSsv4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -27782,7 +27782,7 @@ func (m *SetSsv4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.SsrResok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type SetSsv4res_default struct {
@@ -27806,12 +27806,12 @@ func (m *SetSsv4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SetSsv4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "TEST_STATEID4args".
@@ -27848,7 +27848,7 @@ func (m *TestStateid4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *TestStateid4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -27873,7 +27873,7 @@ func (m *TestStateid4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *TestStateid4args) GetEncodedSizeBytes() (nTotal int) {
@@ -27881,7 +27881,7 @@ func (m *TestStateid4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.TsStateids
 		nTotal += 4 + 16*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "TEST_STATEID4resok".
@@ -27919,7 +27919,7 @@ func (m *TestStateid4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *TestStateid4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -27944,7 +27944,7 @@ func (m *TestStateid4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *TestStateid4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -27952,7 +27952,7 @@ func (m *TestStateid4resok) GetEncodedSizeBytes() (nTotal int) {
 		m := m.TsrStatusCodes
 		nTotal += 4 + 4*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "TEST_STATEID4res".
@@ -28001,7 +28001,7 @@ func ReadTestStateid4res(r io.Reader) (m TestStateid4res, nTotal int64, err erro
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readTestStateid4resTsrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -28012,7 +28012,7 @@ func readTestStateid4resTsrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err er
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeTestStateid4resTsrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -28023,7 +28023,7 @@ func writeTestStateid4resTsrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err e
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const testStateid4resTsrStatusEncodedSizeBytes = 4
@@ -28057,7 +28057,7 @@ func (m *TestStateid4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *TestStateid4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -28066,7 +28066,7 @@ func (m *TestStateid4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.TsrResok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type TestStateid4res_default struct {
@@ -28090,12 +28090,12 @@ func (m *TestStateid4res_default) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *TestStateid4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "deleg_claim4".
@@ -28155,7 +28155,7 @@ func ReadDelegClaim4(r io.Reader) (m DelegClaim4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readDelegClaim4DcClaim(r io.Reader) (m OpenClaimType4, nTotal int64, err error) {
@@ -28166,7 +28166,7 @@ func readDelegClaim4DcClaim(r io.Reader) (m OpenClaimType4, nTotal int64, err er
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeDelegClaim4DcClaim(w io.Writer, m OpenClaimType4) (nTotal int64, err error) {
@@ -28177,7 +28177,7 @@ func writeDelegClaim4DcClaim(w io.Writer, m OpenClaimType4) (nTotal int64, err e
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const delegClaim4DcClaimEncodedSizeBytes = 4
@@ -28201,12 +28201,12 @@ func (m *DelegClaim4_CLAIM_FH) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *DelegClaim4_CLAIM_FH) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type DelegClaim4_CLAIM_DELEG_PREV_FH struct{}
@@ -28228,12 +28228,12 @@ func (m *DelegClaim4_CLAIM_DELEG_PREV_FH) WriteTo(w io.Writer) (nTotal int64, er
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *DelegClaim4_CLAIM_DELEG_PREV_FH) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type DelegClaim4_CLAIM_PREVIOUS struct {
@@ -28265,13 +28265,13 @@ func (m *DelegClaim4_CLAIM_PREVIOUS) WriteTo(w io.Writer) (nTotal int64, err err
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *DelegClaim4_CLAIM_PREVIOUS) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "WANT_DELEGATION4args".
@@ -28304,7 +28304,7 @@ func (m *WantDelegation4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *WantDelegation4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -28326,7 +28326,7 @@ func (m *WantDelegation4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *WantDelegation4args) GetEncodedSizeBytes() (nTotal int) {
@@ -28335,7 +28335,7 @@ func (m *WantDelegation4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.WdaClaim
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "WANT_DELEGATION4res".
@@ -28386,7 +28386,7 @@ func ReadWantDelegation4res(r io.Reader) (m WantDelegation4res, nTotal int64, er
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readWantDelegation4resWdrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -28397,7 +28397,7 @@ func readWantDelegation4resWdrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeWantDelegation4resWdrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -28408,7 +28408,7 @@ func writeWantDelegation4resWdrStatus(w io.Writer, m Nfsstat4) (nTotal int64, er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const wantDelegation4resWdrStatusEncodedSizeBytes = 4
@@ -28442,7 +28442,7 @@ func (m *WantDelegation4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err err
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *WantDelegation4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -28451,7 +28451,7 @@ func (m *WantDelegation4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := m.WdrResok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type WantDelegation4res_default struct {
@@ -28475,12 +28475,12 @@ func (m *WantDelegation4res_default) WriteTo(w io.Writer) (nTotal int64, err err
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *WantDelegation4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "DESTROY_CLIENTID4args".
@@ -28502,7 +28502,7 @@ func (m *DestroyClientid4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *DestroyClientid4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -28516,7 +28516,7 @@ func (m *DestroyClientid4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const DestroyClientid4argsEncodedSizeBytes = 8
@@ -28540,7 +28540,7 @@ func (m *DestroyClientid4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *DestroyClientid4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -28554,7 +28554,7 @@ func (m *DestroyClientid4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const DestroyClientid4resEncodedSizeBytes = 4
@@ -28578,7 +28578,7 @@ func (m *ReclaimComplete4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ReclaimComplete4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -28592,7 +28592,7 @@ func (m *ReclaimComplete4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const ReclaimComplete4argsEncodedSizeBytes = 4
@@ -28616,7 +28616,7 @@ func (m *ReclaimComplete4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ReclaimComplete4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -28630,7 +28630,7 @@ func (m *ReclaimComplete4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const ReclaimComplete4resEncodedSizeBytes = 4
@@ -28743,7 +28743,7 @@ func (m *Copy4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Copy4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -28824,7 +28824,7 @@ func (m *Copy4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Copy4args) GetEncodedSizeBytes() (nTotal int) {
@@ -28842,7 +28842,7 @@ func (m *Copy4args) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "copy_requirements4".
@@ -28875,7 +28875,7 @@ func (m *CopyRequirements4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CopyRequirements4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -28897,7 +28897,7 @@ func (m *CopyRequirements4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const CopyRequirements4EncodedSizeBytes = 8
@@ -28928,7 +28928,7 @@ func (m *Copy4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Copy4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -28950,7 +28950,7 @@ func (m *Copy4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Copy4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -28959,7 +28959,7 @@ func (m *Copy4resok) GetEncodedSizeBytes() (nTotal int) {
 		nTotal += m.GetEncodedSizeBytes()
 	}
 	nTotal += 8
-	return
+	return nTotal
 }
 
 // Type definition "COPY4res".
@@ -29022,7 +29022,7 @@ func ReadCopy4res(r io.Reader) (m Copy4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readCopy4resCrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -29033,7 +29033,7 @@ func readCopy4resCrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeCopy4resCrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -29044,7 +29044,7 @@ func writeCopy4resCrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const copy4resCrStatusEncodedSizeBytes = 4
@@ -29078,7 +29078,7 @@ func (m *Copy4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Copy4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -29087,7 +29087,7 @@ func (m *Copy4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.CrResok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Copy4res_NFS4ERR_OFFLOAD_NO_REQS struct {
@@ -29119,13 +29119,13 @@ func (m *Copy4res_NFS4ERR_OFFLOAD_NO_REQS) WriteTo(w io.Writer) (nTotal int64, e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Copy4res_NFS4ERR_OFFLOAD_NO_REQS) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 type Copy4res_default struct {
@@ -29149,12 +29149,12 @@ func (m *Copy4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Copy4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "COPY_NOTIFY4args".
@@ -29185,7 +29185,7 @@ func (m *CopyNotify4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CopyNotify4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -29207,7 +29207,7 @@ func (m *CopyNotify4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CopyNotify4args) GetEncodedSizeBytes() (nTotal int) {
@@ -29216,7 +29216,7 @@ func (m *CopyNotify4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.CnaDestinationServer
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "COPY_NOTIFY4resok".
@@ -29272,7 +29272,7 @@ func (m *CopyNotify4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CopyNotify4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -29313,7 +29313,7 @@ func (m *CopyNotify4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CopyNotify4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -29326,7 +29326,7 @@ func (m *CopyNotify4resok) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "COPY_NOTIFY4res".
@@ -29375,7 +29375,7 @@ func ReadCopyNotify4res(r io.Reader) (m CopyNotify4res, nTotal int64, err error)
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readCopyNotify4resCnrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -29386,7 +29386,7 @@ func readCopyNotify4resCnrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err err
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeCopyNotify4resCnrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -29397,7 +29397,7 @@ func writeCopyNotify4resCnrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const copyNotify4resCnrStatusEncodedSizeBytes = 4
@@ -29431,7 +29431,7 @@ func (m *CopyNotify4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CopyNotify4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -29440,7 +29440,7 @@ func (m *CopyNotify4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type CopyNotify4res_default struct {
@@ -29464,12 +29464,12 @@ func (m *CopyNotify4res_default) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CopyNotify4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "OFFLOAD_CANCEL4args".
@@ -29489,7 +29489,7 @@ func (m *OffloadCancel4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OffloadCancel4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -29503,7 +29503,7 @@ func (m *OffloadCancel4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const OffloadCancel4argsEncodedSizeBytes = 16
@@ -29527,7 +29527,7 @@ func (m *OffloadCancel4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OffloadCancel4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -29541,7 +29541,7 @@ func (m *OffloadCancel4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const OffloadCancel4resEncodedSizeBytes = 4
@@ -29563,7 +29563,7 @@ func (m *OffloadStatus4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OffloadStatus4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -29577,7 +29577,7 @@ func (m *OffloadStatus4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const OffloadStatus4argsEncodedSizeBytes = 16
@@ -29628,7 +29628,7 @@ func (m *OffloadStatus4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OffloadStatus4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -29661,7 +29661,7 @@ func (m *OffloadStatus4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OffloadStatus4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -29670,7 +29670,7 @@ func (m *OffloadStatus4resok) GetEncodedSizeBytes() (nTotal int) {
 		m := m.OsrComplete
 		nTotal += 4 + 4*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "OFFLOAD_STATUS4res".
@@ -29719,7 +29719,7 @@ func ReadOffloadStatus4res(r io.Reader) (m OffloadStatus4res, nTotal int64, err 
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readOffloadStatus4resOsrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -29730,7 +29730,7 @@ func readOffloadStatus4resOsrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err 
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeOffloadStatus4resOsrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -29741,7 +29741,7 @@ func writeOffloadStatus4resOsrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const offloadStatus4resOsrStatusEncodedSizeBytes = 4
@@ -29775,7 +29775,7 @@ func (m *OffloadStatus4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OffloadStatus4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -29784,7 +29784,7 @@ func (m *OffloadStatus4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.OsrResok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type OffloadStatus4res_default struct {
@@ -29808,12 +29808,12 @@ func (m *OffloadStatus4res_default) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OffloadStatus4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "ALLOCATE4args".
@@ -29855,7 +29855,7 @@ func (m *Allocate4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Allocate4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -29885,7 +29885,7 @@ func (m *Allocate4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Allocate4argsEncodedSizeBytes = 32
@@ -29909,7 +29909,7 @@ func (m *Allocate4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Allocate4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -29923,7 +29923,7 @@ func (m *Allocate4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Allocate4resEncodedSizeBytes = 4
@@ -29967,7 +29967,7 @@ func (m *Deallocate4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Deallocate4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -29997,7 +29997,7 @@ func (m *Deallocate4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Deallocate4argsEncodedSizeBytes = 32
@@ -30021,7 +30021,7 @@ func (m *Deallocate4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Deallocate4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -30035,7 +30035,7 @@ func (m *Deallocate4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Deallocate4resEncodedSizeBytes = 4
@@ -30054,7 +30054,7 @@ func (mParent *IoAdviseType4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m IoAdviseType4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -30065,7 +30065,7 @@ func (m IoAdviseType4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const IoAdviseType4EncodedSizeBytes = 4
@@ -30172,7 +30172,7 @@ func (m *IoAdvise4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *IoAdvise4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -30221,7 +30221,7 @@ func (m *IoAdvise4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *IoAdvise4args) GetEncodedSizeBytes() (nTotal int) {
@@ -30232,7 +30232,7 @@ func (m *IoAdvise4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.IaaHints
 		nTotal += 4 + 4*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "IO_ADVISE4resok".
@@ -30270,7 +30270,7 @@ func (m *IoAdvise4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *IoAdvise4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -30295,7 +30295,7 @@ func (m *IoAdvise4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *IoAdvise4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -30303,7 +30303,7 @@ func (m *IoAdvise4resok) GetEncodedSizeBytes() (nTotal int) {
 		m := m.IorHints
 		nTotal += 4 + 4*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "IO_ADVISE4res".
@@ -30352,7 +30352,7 @@ func ReadIoAdvise4res(r io.Reader) (m IoAdvise4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readIoAdvise4resIorStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -30363,7 +30363,7 @@ func readIoAdvise4resIorStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeIoAdvise4resIorStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -30374,7 +30374,7 @@ func writeIoAdvise4resIorStatus(w io.Writer, m Nfsstat4) (nTotal int64, err erro
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const ioAdvise4resIorStatusEncodedSizeBytes = 4
@@ -30408,7 +30408,7 @@ func (m *IoAdvise4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *IoAdvise4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -30417,7 +30417,7 @@ func (m *IoAdvise4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type IoAdvise4res_default struct {
@@ -30441,12 +30441,12 @@ func (m *IoAdvise4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *IoAdvise4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "device_error4".
@@ -30488,7 +30488,7 @@ func (m *DeviceError4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *DeviceError4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -30518,7 +30518,7 @@ func (m *DeviceError4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const DeviceError4EncodedSizeBytes = 24
@@ -30588,7 +30588,7 @@ func (m *Layouterror4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layouterror4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -30637,7 +30637,7 @@ func (m *Layouterror4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layouterror4args) GetEncodedSizeBytes() (nTotal int) {
@@ -30648,7 +30648,7 @@ func (m *Layouterror4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.LeaErrors
 		nTotal += 4 + 24*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "LAYOUTERROR4res".
@@ -30670,7 +30670,7 @@ func (m *Layouterror4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layouterror4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -30684,7 +30684,7 @@ func (m *Layouterror4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Layouterror4resEncodedSizeBytes = 4
@@ -30719,7 +30719,7 @@ func (m *IoInfo4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *IoInfo4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -30741,7 +30741,7 @@ func (m *IoInfo4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const IoInfo4EncodedSizeBytes = 16
@@ -30821,7 +30821,7 @@ func (m *Layoutstats4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutstats4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -30883,7 +30883,7 @@ func (m *Layoutstats4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutstats4args) GetEncodedSizeBytes() (nTotal int) {
@@ -30897,7 +30897,7 @@ func (m *Layoutstats4args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.LsaLayoutupdate
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "LAYOUTSTATS4res".
@@ -30919,7 +30919,7 @@ func (m *Layoutstats4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutstats4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -30933,7 +30933,7 @@ func (m *Layoutstats4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Layoutstats4resEncodedSizeBytes = 4
@@ -30977,7 +30977,7 @@ func (m *ReadPlus4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ReadPlus4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -31007,7 +31007,7 @@ func (m *ReadPlus4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const ReadPlus4argsEncodedSizeBytes = 28
@@ -31072,7 +31072,7 @@ func ReadReadPlusContent(r io.Reader) (m ReadPlusContent, nTotal int64, err erro
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readReadPlusContentRpcContent(r io.Reader) (m DataContent4, nTotal int64, err error) {
@@ -31083,7 +31083,7 @@ func readReadPlusContentRpcContent(r io.Reader) (m DataContent4, nTotal int64, e
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeReadPlusContentRpcContent(w io.Writer, m DataContent4) (nTotal int64, err error) {
@@ -31094,7 +31094,7 @@ func writeReadPlusContentRpcContent(w io.Writer, m DataContent4) (nTotal int64, 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const readPlusContentRpcContentEncodedSizeBytes = 4
@@ -31128,7 +31128,7 @@ func (m *ReadPlusContent_NFS4_CONTENT_DATA) WriteTo(w io.Writer) (nTotal int64, 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ReadPlusContent_NFS4_CONTENT_DATA) GetEncodedSizeBytes() (nTotal int) {
@@ -31137,7 +31137,7 @@ func (m *ReadPlusContent_NFS4_CONTENT_DATA) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.RpcData
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type ReadPlusContent_NFS4_CONTENT_HOLE struct {
@@ -31169,13 +31169,13 @@ func (m *ReadPlusContent_NFS4_CONTENT_HOLE) WriteTo(w io.Writer) (nTotal int64, 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ReadPlusContent_NFS4_CONTENT_HOLE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 16
-	return
+	return nTotal
 }
 
 type ReadPlusContent_default struct {
@@ -31199,12 +31199,12 @@ func (m *ReadPlusContent_default) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ReadPlusContent_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "read_plus_res4".
@@ -31253,7 +31253,7 @@ func (m *ReadPlusRes4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ReadPlusRes4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -31286,7 +31286,7 @@ func (m *ReadPlusRes4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ReadPlusRes4) GetEncodedSizeBytes() (nTotal int) {
@@ -31298,7 +31298,7 @@ func (m *ReadPlusRes4) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "READ_PLUS4res".
@@ -31347,7 +31347,7 @@ func ReadReadPlus4res(r io.Reader) (m ReadPlus4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readReadPlus4resRpStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -31358,7 +31358,7 @@ func readReadPlus4resRpStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeReadPlus4resRpStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -31369,7 +31369,7 @@ func writeReadPlus4resRpStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const readPlus4resRpStatusEncodedSizeBytes = 4
@@ -31403,7 +31403,7 @@ func (m *ReadPlus4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ReadPlus4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -31412,7 +31412,7 @@ func (m *ReadPlus4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.RpResok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type ReadPlus4res_default struct {
@@ -31436,12 +31436,12 @@ func (m *ReadPlus4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ReadPlus4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "SEEK4args".
@@ -31483,7 +31483,7 @@ func (m *Seek4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Seek4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -31513,7 +31513,7 @@ func (m *Seek4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Seek4argsEncodedSizeBytes = 28
@@ -31548,7 +31548,7 @@ func (m *SeekRes4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SeekRes4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -31570,7 +31570,7 @@ func (m *SeekRes4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const SeekRes4EncodedSizeBytes = 12
@@ -31621,7 +31621,7 @@ func ReadSeek4res(r io.Reader) (m Seek4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readSeek4resSaStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -31632,7 +31632,7 @@ func readSeek4resSaStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeSeek4resSaStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -31643,7 +31643,7 @@ func writeSeek4resSaStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const seek4resSaStatusEncodedSizeBytes = 4
@@ -31677,13 +31677,13 @@ func (m *Seek4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Seek4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 12
-	return
+	return nTotal
 }
 
 type Seek4res_default struct {
@@ -31707,12 +31707,12 @@ func (m *Seek4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Seek4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "WRITE_SAME4args".
@@ -31752,7 +31752,7 @@ func (m *WriteSame4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *WriteSame4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -31782,7 +31782,7 @@ func (m *WriteSame4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *WriteSame4args) GetEncodedSizeBytes() (nTotal int) {
@@ -31792,7 +31792,7 @@ func (m *WriteSame4args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.WsaAdb
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "WRITE_SAME4res".
@@ -31841,7 +31841,7 @@ func ReadWriteSame4res(r io.Reader) (m WriteSame4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readWriteSame4resWsrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -31852,7 +31852,7 @@ func readWriteSame4resWsrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err erro
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeWriteSame4resWsrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -31863,7 +31863,7 @@ func writeWriteSame4resWsrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err err
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const writeSame4resWsrStatusEncodedSizeBytes = 4
@@ -31897,7 +31897,7 @@ func (m *WriteSame4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *WriteSame4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -31906,7 +31906,7 @@ func (m *WriteSame4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type WriteSame4res_default struct {
@@ -31930,12 +31930,12 @@ func (m *WriteSame4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *WriteSame4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "nfs_argop4".
@@ -32891,7 +32891,7 @@ func ReadNfsArgop4(r io.Reader) (m NfsArgop4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readNfsArgop4Argop(r io.Reader) (m NfsOpnum4, nTotal int64, err error) {
@@ -32902,7 +32902,7 @@ func readNfsArgop4Argop(r io.Reader) (m NfsOpnum4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeNfsArgop4Argop(w io.Writer, m NfsOpnum4) (nTotal int64, err error) {
@@ -32913,7 +32913,7 @@ func writeNfsArgop4Argop(w io.Writer, m NfsOpnum4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const nfsArgop4ArgopEncodedSizeBytes = 4
@@ -32947,13 +32947,13 @@ func (m *NfsArgop4_OP_ACCESS) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_ACCESS) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_CLOSE struct {
@@ -32985,13 +32985,13 @@ func (m *NfsArgop4_OP_CLOSE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_CLOSE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 20
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_COMMIT struct {
@@ -33023,13 +33023,13 @@ func (m *NfsArgop4_OP_COMMIT) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_COMMIT) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 12
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_CREATE struct {
@@ -33061,7 +33061,7 @@ func (m *NfsArgop4_OP_CREATE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_CREATE) GetEncodedSizeBytes() (nTotal int) {
@@ -33070,7 +33070,7 @@ func (m *NfsArgop4_OP_CREATE) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opcreate
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_DELEGPURGE struct {
@@ -33102,13 +33102,13 @@ func (m *NfsArgop4_OP_DELEGPURGE) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_DELEGPURGE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_DELEGRETURN struct {
@@ -33140,13 +33140,13 @@ func (m *NfsArgop4_OP_DELEGRETURN) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_DELEGRETURN) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 16
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_GETATTR struct {
@@ -33178,7 +33178,7 @@ func (m *NfsArgop4_OP_GETATTR) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_GETATTR) GetEncodedSizeBytes() (nTotal int) {
@@ -33187,7 +33187,7 @@ func (m *NfsArgop4_OP_GETATTR) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opgetattr
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_GETFH struct{}
@@ -33209,12 +33209,12 @@ func (m *NfsArgop4_OP_GETFH) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_GETFH) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_LINK struct {
@@ -33246,7 +33246,7 @@ func (m *NfsArgop4_OP_LINK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_LINK) GetEncodedSizeBytes() (nTotal int) {
@@ -33255,7 +33255,7 @@ func (m *NfsArgop4_OP_LINK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Oplink
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_LOCK struct {
@@ -33287,7 +33287,7 @@ func (m *NfsArgop4_OP_LOCK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_LOCK) GetEncodedSizeBytes() (nTotal int) {
@@ -33296,7 +33296,7 @@ func (m *NfsArgop4_OP_LOCK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Oplock
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_LOCKT struct {
@@ -33328,7 +33328,7 @@ func (m *NfsArgop4_OP_LOCKT) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_LOCKT) GetEncodedSizeBytes() (nTotal int) {
@@ -33337,7 +33337,7 @@ func (m *NfsArgop4_OP_LOCKT) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Oplockt
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_LOCKU struct {
@@ -33369,13 +33369,13 @@ func (m *NfsArgop4_OP_LOCKU) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_LOCKU) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 40
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_LOOKUP struct {
@@ -33407,7 +33407,7 @@ func (m *NfsArgop4_OP_LOOKUP) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_LOOKUP) GetEncodedSizeBytes() (nTotal int) {
@@ -33416,7 +33416,7 @@ func (m *NfsArgop4_OP_LOOKUP) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Oplookup
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_LOOKUPP struct{}
@@ -33438,12 +33438,12 @@ func (m *NfsArgop4_OP_LOOKUPP) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_LOOKUPP) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_NVERIFY struct {
@@ -33475,7 +33475,7 @@ func (m *NfsArgop4_OP_NVERIFY) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_NVERIFY) GetEncodedSizeBytes() (nTotal int) {
@@ -33484,7 +33484,7 @@ func (m *NfsArgop4_OP_NVERIFY) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opnverify
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_OPEN struct {
@@ -33516,7 +33516,7 @@ func (m *NfsArgop4_OP_OPEN) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_OPEN) GetEncodedSizeBytes() (nTotal int) {
@@ -33525,7 +33525,7 @@ func (m *NfsArgop4_OP_OPEN) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opopen
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_OPENATTR struct {
@@ -33557,13 +33557,13 @@ func (m *NfsArgop4_OP_OPENATTR) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_OPENATTR) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_OPEN_CONFIRM struct {
@@ -33595,13 +33595,13 @@ func (m *NfsArgop4_OP_OPEN_CONFIRM) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_OPEN_CONFIRM) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 20
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_OPEN_DOWNGRADE struct {
@@ -33633,13 +33633,13 @@ func (m *NfsArgop4_OP_OPEN_DOWNGRADE) WriteTo(w io.Writer) (nTotal int64, err er
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_OPEN_DOWNGRADE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 28
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_PUTFH struct {
@@ -33671,7 +33671,7 @@ func (m *NfsArgop4_OP_PUTFH) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_PUTFH) GetEncodedSizeBytes() (nTotal int) {
@@ -33680,7 +33680,7 @@ func (m *NfsArgop4_OP_PUTFH) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opputfh
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_PUTPUBFH struct{}
@@ -33702,12 +33702,12 @@ func (m *NfsArgop4_OP_PUTPUBFH) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_PUTPUBFH) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_PUTROOTFH struct{}
@@ -33729,12 +33729,12 @@ func (m *NfsArgop4_OP_PUTROOTFH) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_PUTROOTFH) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_READ struct {
@@ -33766,13 +33766,13 @@ func (m *NfsArgop4_OP_READ) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_READ) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 28
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_READDIR struct {
@@ -33804,7 +33804,7 @@ func (m *NfsArgop4_OP_READDIR) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_READDIR) GetEncodedSizeBytes() (nTotal int) {
@@ -33813,7 +33813,7 @@ func (m *NfsArgop4_OP_READDIR) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opreaddir
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_READLINK struct{}
@@ -33835,12 +33835,12 @@ func (m *NfsArgop4_OP_READLINK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_READLINK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_REMOVE struct {
@@ -33872,7 +33872,7 @@ func (m *NfsArgop4_OP_REMOVE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_REMOVE) GetEncodedSizeBytes() (nTotal int) {
@@ -33881,7 +33881,7 @@ func (m *NfsArgop4_OP_REMOVE) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opremove
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_RENAME struct {
@@ -33913,7 +33913,7 @@ func (m *NfsArgop4_OP_RENAME) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_RENAME) GetEncodedSizeBytes() (nTotal int) {
@@ -33922,7 +33922,7 @@ func (m *NfsArgop4_OP_RENAME) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Oprename
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_RENEW struct {
@@ -33954,13 +33954,13 @@ func (m *NfsArgop4_OP_RENEW) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_RENEW) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_RESTOREFH struct{}
@@ -33982,12 +33982,12 @@ func (m *NfsArgop4_OP_RESTOREFH) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_RESTOREFH) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_SAVEFH struct{}
@@ -34009,12 +34009,12 @@ func (m *NfsArgop4_OP_SAVEFH) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_SAVEFH) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_SECINFO struct {
@@ -34046,7 +34046,7 @@ func (m *NfsArgop4_OP_SECINFO) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_SECINFO) GetEncodedSizeBytes() (nTotal int) {
@@ -34055,7 +34055,7 @@ func (m *NfsArgop4_OP_SECINFO) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opsecinfo
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_SETATTR struct {
@@ -34087,7 +34087,7 @@ func (m *NfsArgop4_OP_SETATTR) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_SETATTR) GetEncodedSizeBytes() (nTotal int) {
@@ -34096,7 +34096,7 @@ func (m *NfsArgop4_OP_SETATTR) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opsetattr
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_SETCLIENTID struct {
@@ -34128,7 +34128,7 @@ func (m *NfsArgop4_OP_SETCLIENTID) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_SETCLIENTID) GetEncodedSizeBytes() (nTotal int) {
@@ -34137,7 +34137,7 @@ func (m *NfsArgop4_OP_SETCLIENTID) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opsetclientid
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_SETCLIENTID_CONFIRM struct {
@@ -34169,13 +34169,13 @@ func (m *NfsArgop4_OP_SETCLIENTID_CONFIRM) WriteTo(w io.Writer) (nTotal int64, e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_SETCLIENTID_CONFIRM) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 16
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_VERIFY struct {
@@ -34207,7 +34207,7 @@ func (m *NfsArgop4_OP_VERIFY) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_VERIFY) GetEncodedSizeBytes() (nTotal int) {
@@ -34216,7 +34216,7 @@ func (m *NfsArgop4_OP_VERIFY) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opverify
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_WRITE struct {
@@ -34248,7 +34248,7 @@ func (m *NfsArgop4_OP_WRITE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_WRITE) GetEncodedSizeBytes() (nTotal int) {
@@ -34257,7 +34257,7 @@ func (m *NfsArgop4_OP_WRITE) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opwrite
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_RELEASE_LOCKOWNER struct {
@@ -34289,7 +34289,7 @@ func (m *NfsArgop4_OP_RELEASE_LOCKOWNER) WriteTo(w io.Writer) (nTotal int64, err
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_RELEASE_LOCKOWNER) GetEncodedSizeBytes() (nTotal int) {
@@ -34298,7 +34298,7 @@ func (m *NfsArgop4_OP_RELEASE_LOCKOWNER) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.OpreleaseLockowner
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_BACKCHANNEL_CTL struct {
@@ -34330,7 +34330,7 @@ func (m *NfsArgop4_OP_BACKCHANNEL_CTL) WriteTo(w io.Writer) (nTotal int64, err e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_BACKCHANNEL_CTL) GetEncodedSizeBytes() (nTotal int) {
@@ -34339,7 +34339,7 @@ func (m *NfsArgop4_OP_BACKCHANNEL_CTL) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.OpbackchannelCtl
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_BIND_CONN_TO_SESSION struct {
@@ -34371,13 +34371,13 @@ func (m *NfsArgop4_OP_BIND_CONN_TO_SESSION) WriteTo(w io.Writer) (nTotal int64, 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_BIND_CONN_TO_SESSION) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 24
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_EXCHANGE_ID struct {
@@ -34409,7 +34409,7 @@ func (m *NfsArgop4_OP_EXCHANGE_ID) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_EXCHANGE_ID) GetEncodedSizeBytes() (nTotal int) {
@@ -34418,7 +34418,7 @@ func (m *NfsArgop4_OP_EXCHANGE_ID) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.OpexchangeId
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_CREATE_SESSION struct {
@@ -34450,7 +34450,7 @@ func (m *NfsArgop4_OP_CREATE_SESSION) WriteTo(w io.Writer) (nTotal int64, err er
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_CREATE_SESSION) GetEncodedSizeBytes() (nTotal int) {
@@ -34459,7 +34459,7 @@ func (m *NfsArgop4_OP_CREATE_SESSION) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.OpcreateSession
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_DESTROY_SESSION struct {
@@ -34491,13 +34491,13 @@ func (m *NfsArgop4_OP_DESTROY_SESSION) WriteTo(w io.Writer) (nTotal int64, err e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_DESTROY_SESSION) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 16
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_FREE_STATEID struct {
@@ -34529,13 +34529,13 @@ func (m *NfsArgop4_OP_FREE_STATEID) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_FREE_STATEID) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 16
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_GET_DIR_DELEGATION struct {
@@ -34567,7 +34567,7 @@ func (m *NfsArgop4_OP_GET_DIR_DELEGATION) WriteTo(w io.Writer) (nTotal int64, er
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_GET_DIR_DELEGATION) GetEncodedSizeBytes() (nTotal int) {
@@ -34576,7 +34576,7 @@ func (m *NfsArgop4_OP_GET_DIR_DELEGATION) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.OpgetDirDelegation
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_GETDEVICEINFO struct {
@@ -34608,7 +34608,7 @@ func (m *NfsArgop4_OP_GETDEVICEINFO) WriteTo(w io.Writer) (nTotal int64, err err
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_GETDEVICEINFO) GetEncodedSizeBytes() (nTotal int) {
@@ -34617,7 +34617,7 @@ func (m *NfsArgop4_OP_GETDEVICEINFO) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opgetdeviceinfo
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_GETDEVICELIST struct {
@@ -34649,13 +34649,13 @@ func (m *NfsArgop4_OP_GETDEVICELIST) WriteTo(w io.Writer) (nTotal int64, err err
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_GETDEVICELIST) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 24
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_LAYOUTCOMMIT struct {
@@ -34687,7 +34687,7 @@ func (m *NfsArgop4_OP_LAYOUTCOMMIT) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_LAYOUTCOMMIT) GetEncodedSizeBytes() (nTotal int) {
@@ -34696,7 +34696,7 @@ func (m *NfsArgop4_OP_LAYOUTCOMMIT) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Oplayoutcommit
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_LAYOUTGET struct {
@@ -34728,13 +34728,13 @@ func (m *NfsArgop4_OP_LAYOUTGET) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_LAYOUTGET) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 56
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_LAYOUTRETURN struct {
@@ -34766,7 +34766,7 @@ func (m *NfsArgop4_OP_LAYOUTRETURN) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_LAYOUTRETURN) GetEncodedSizeBytes() (nTotal int) {
@@ -34775,7 +34775,7 @@ func (m *NfsArgop4_OP_LAYOUTRETURN) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Oplayoutreturn
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_SECINFO_NO_NAME struct {
@@ -34807,13 +34807,13 @@ func (m *NfsArgop4_OP_SECINFO_NO_NAME) WriteTo(w io.Writer) (nTotal int64, err e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_SECINFO_NO_NAME) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_SEQUENCE struct {
@@ -34845,13 +34845,13 @@ func (m *NfsArgop4_OP_SEQUENCE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_SEQUENCE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 32
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_SET_SSV struct {
@@ -34883,7 +34883,7 @@ func (m *NfsArgop4_OP_SET_SSV) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_SET_SSV) GetEncodedSizeBytes() (nTotal int) {
@@ -34892,7 +34892,7 @@ func (m *NfsArgop4_OP_SET_SSV) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.OpsetSsv
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_TEST_STATEID struct {
@@ -34924,7 +34924,7 @@ func (m *NfsArgop4_OP_TEST_STATEID) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_TEST_STATEID) GetEncodedSizeBytes() (nTotal int) {
@@ -34933,7 +34933,7 @@ func (m *NfsArgop4_OP_TEST_STATEID) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.OptestStateid
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_WANT_DELEGATION struct {
@@ -34965,7 +34965,7 @@ func (m *NfsArgop4_OP_WANT_DELEGATION) WriteTo(w io.Writer) (nTotal int64, err e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_WANT_DELEGATION) GetEncodedSizeBytes() (nTotal int) {
@@ -34974,7 +34974,7 @@ func (m *NfsArgop4_OP_WANT_DELEGATION) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.OpwantDelegation
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_DESTROY_CLIENTID struct {
@@ -35006,13 +35006,13 @@ func (m *NfsArgop4_OP_DESTROY_CLIENTID) WriteTo(w io.Writer) (nTotal int64, err 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_DESTROY_CLIENTID) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_RECLAIM_COMPLETE struct {
@@ -35044,13 +35044,13 @@ func (m *NfsArgop4_OP_RECLAIM_COMPLETE) WriteTo(w io.Writer) (nTotal int64, err 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_RECLAIM_COMPLETE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_ALLOCATE struct {
@@ -35082,13 +35082,13 @@ func (m *NfsArgop4_OP_ALLOCATE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_ALLOCATE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 32
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_COPY struct {
@@ -35120,7 +35120,7 @@ func (m *NfsArgop4_OP_COPY) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_COPY) GetEncodedSizeBytes() (nTotal int) {
@@ -35129,7 +35129,7 @@ func (m *NfsArgop4_OP_COPY) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opcopy
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_COPY_NOTIFY struct {
@@ -35161,7 +35161,7 @@ func (m *NfsArgop4_OP_COPY_NOTIFY) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_COPY_NOTIFY) GetEncodedSizeBytes() (nTotal int) {
@@ -35170,7 +35170,7 @@ func (m *NfsArgop4_OP_COPY_NOTIFY) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.OpoffloadNotify
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_DEALLOCATE struct {
@@ -35202,13 +35202,13 @@ func (m *NfsArgop4_OP_DEALLOCATE) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_DEALLOCATE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 32
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_IO_ADVISE struct {
@@ -35240,7 +35240,7 @@ func (m *NfsArgop4_OP_IO_ADVISE) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_IO_ADVISE) GetEncodedSizeBytes() (nTotal int) {
@@ -35249,7 +35249,7 @@ func (m *NfsArgop4_OP_IO_ADVISE) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.OpioAdvise
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_LAYOUTERROR struct {
@@ -35281,7 +35281,7 @@ func (m *NfsArgop4_OP_LAYOUTERROR) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_LAYOUTERROR) GetEncodedSizeBytes() (nTotal int) {
@@ -35290,7 +35290,7 @@ func (m *NfsArgop4_OP_LAYOUTERROR) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Oplayouterror
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_LAYOUTSTATS struct {
@@ -35322,7 +35322,7 @@ func (m *NfsArgop4_OP_LAYOUTSTATS) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_LAYOUTSTATS) GetEncodedSizeBytes() (nTotal int) {
@@ -35331,7 +35331,7 @@ func (m *NfsArgop4_OP_LAYOUTSTATS) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Oplayoutstats
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_OFFLOAD_CANCEL struct {
@@ -35363,13 +35363,13 @@ func (m *NfsArgop4_OP_OFFLOAD_CANCEL) WriteTo(w io.Writer) (nTotal int64, err er
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_OFFLOAD_CANCEL) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 16
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_OFFLOAD_STATUS struct {
@@ -35401,13 +35401,13 @@ func (m *NfsArgop4_OP_OFFLOAD_STATUS) WriteTo(w io.Writer) (nTotal int64, err er
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_OFFLOAD_STATUS) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 16
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_READ_PLUS struct {
@@ -35439,13 +35439,13 @@ func (m *NfsArgop4_OP_READ_PLUS) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_READ_PLUS) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 28
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_SEEK struct {
@@ -35477,13 +35477,13 @@ func (m *NfsArgop4_OP_SEEK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_SEEK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 28
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_WRITE_SAME struct {
@@ -35515,7 +35515,7 @@ func (m *NfsArgop4_OP_WRITE_SAME) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_WRITE_SAME) GetEncodedSizeBytes() (nTotal int) {
@@ -35524,7 +35524,7 @@ func (m *NfsArgop4_OP_WRITE_SAME) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.OpwriteSame
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_CLONE struct {
@@ -35556,13 +35556,13 @@ func (m *NfsArgop4_OP_CLONE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_CLONE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 56
-	return
+	return nTotal
 }
 
 type NfsArgop4_OP_ILLEGAL struct{}
@@ -35584,12 +35584,12 @@ func (m *NfsArgop4_OP_ILLEGAL) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsArgop4_OP_ILLEGAL) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "nfs_resop4".
@@ -36683,7 +36683,7 @@ func ReadNfsResop4(r io.Reader) (m NfsResop4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readNfsResop4Resop(r io.Reader) (m NfsOpnum4, nTotal int64, err error) {
@@ -36694,7 +36694,7 @@ func readNfsResop4Resop(r io.Reader) (m NfsOpnum4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeNfsResop4Resop(w io.Writer, m NfsOpnum4) (nTotal int64, err error) {
@@ -36705,7 +36705,7 @@ func writeNfsResop4Resop(w io.Writer, m NfsOpnum4) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const nfsResop4ResopEncodedSizeBytes = 4
@@ -36739,7 +36739,7 @@ func (m *NfsResop4_OP_ACCESS) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_ACCESS) GetEncodedSizeBytes() (nTotal int) {
@@ -36748,7 +36748,7 @@ func (m *NfsResop4_OP_ACCESS) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opaccess
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_CLOSE struct {
@@ -36780,7 +36780,7 @@ func (m *NfsResop4_OP_CLOSE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_CLOSE) GetEncodedSizeBytes() (nTotal int) {
@@ -36789,7 +36789,7 @@ func (m *NfsResop4_OP_CLOSE) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opclose
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_COMMIT struct {
@@ -36821,7 +36821,7 @@ func (m *NfsResop4_OP_COMMIT) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_COMMIT) GetEncodedSizeBytes() (nTotal int) {
@@ -36830,7 +36830,7 @@ func (m *NfsResop4_OP_COMMIT) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opcommit
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_CREATE struct {
@@ -36862,7 +36862,7 @@ func (m *NfsResop4_OP_CREATE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_CREATE) GetEncodedSizeBytes() (nTotal int) {
@@ -36871,7 +36871,7 @@ func (m *NfsResop4_OP_CREATE) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opcreate
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_DELEGPURGE struct {
@@ -36903,13 +36903,13 @@ func (m *NfsResop4_OP_DELEGPURGE) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_DELEGPURGE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_DELEGRETURN struct {
@@ -36941,13 +36941,13 @@ func (m *NfsResop4_OP_DELEGRETURN) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_DELEGRETURN) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_GETATTR struct {
@@ -36979,7 +36979,7 @@ func (m *NfsResop4_OP_GETATTR) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_GETATTR) GetEncodedSizeBytes() (nTotal int) {
@@ -36988,7 +36988,7 @@ func (m *NfsResop4_OP_GETATTR) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opgetattr
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_GETFH struct {
@@ -37020,7 +37020,7 @@ func (m *NfsResop4_OP_GETFH) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_GETFH) GetEncodedSizeBytes() (nTotal int) {
@@ -37029,7 +37029,7 @@ func (m *NfsResop4_OP_GETFH) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opgetfh
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_LINK struct {
@@ -37061,7 +37061,7 @@ func (m *NfsResop4_OP_LINK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_LINK) GetEncodedSizeBytes() (nTotal int) {
@@ -37070,7 +37070,7 @@ func (m *NfsResop4_OP_LINK) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Oplink
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_LOCK struct {
@@ -37102,7 +37102,7 @@ func (m *NfsResop4_OP_LOCK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_LOCK) GetEncodedSizeBytes() (nTotal int) {
@@ -37111,7 +37111,7 @@ func (m *NfsResop4_OP_LOCK) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Oplock
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_LOCKT struct {
@@ -37143,7 +37143,7 @@ func (m *NfsResop4_OP_LOCKT) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_LOCKT) GetEncodedSizeBytes() (nTotal int) {
@@ -37152,7 +37152,7 @@ func (m *NfsResop4_OP_LOCKT) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Oplockt
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_LOCKU struct {
@@ -37184,7 +37184,7 @@ func (m *NfsResop4_OP_LOCKU) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_LOCKU) GetEncodedSizeBytes() (nTotal int) {
@@ -37193,7 +37193,7 @@ func (m *NfsResop4_OP_LOCKU) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Oplocku
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_LOOKUP struct {
@@ -37225,13 +37225,13 @@ func (m *NfsResop4_OP_LOOKUP) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_LOOKUP) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_LOOKUPP struct {
@@ -37263,13 +37263,13 @@ func (m *NfsResop4_OP_LOOKUPP) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_LOOKUPP) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_NVERIFY struct {
@@ -37301,13 +37301,13 @@ func (m *NfsResop4_OP_NVERIFY) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_NVERIFY) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_OPEN struct {
@@ -37339,7 +37339,7 @@ func (m *NfsResop4_OP_OPEN) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_OPEN) GetEncodedSizeBytes() (nTotal int) {
@@ -37348,7 +37348,7 @@ func (m *NfsResop4_OP_OPEN) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opopen
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_OPENATTR struct {
@@ -37380,13 +37380,13 @@ func (m *NfsResop4_OP_OPENATTR) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_OPENATTR) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_OPEN_CONFIRM struct {
@@ -37418,7 +37418,7 @@ func (m *NfsResop4_OP_OPEN_CONFIRM) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_OPEN_CONFIRM) GetEncodedSizeBytes() (nTotal int) {
@@ -37427,7 +37427,7 @@ func (m *NfsResop4_OP_OPEN_CONFIRM) GetEncodedSizeBytes() (nTotal int) {
 		m := m.OpopenConfirm
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_OPEN_DOWNGRADE struct {
@@ -37459,7 +37459,7 @@ func (m *NfsResop4_OP_OPEN_DOWNGRADE) WriteTo(w io.Writer) (nTotal int64, err er
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_OPEN_DOWNGRADE) GetEncodedSizeBytes() (nTotal int) {
@@ -37468,7 +37468,7 @@ func (m *NfsResop4_OP_OPEN_DOWNGRADE) GetEncodedSizeBytes() (nTotal int) {
 		m := m.OpopenDowngrade
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_PUTFH struct {
@@ -37500,13 +37500,13 @@ func (m *NfsResop4_OP_PUTFH) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_PUTFH) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_PUTPUBFH struct {
@@ -37538,13 +37538,13 @@ func (m *NfsResop4_OP_PUTPUBFH) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_PUTPUBFH) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_PUTROOTFH struct {
@@ -37576,13 +37576,13 @@ func (m *NfsResop4_OP_PUTROOTFH) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_PUTROOTFH) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_READ struct {
@@ -37614,7 +37614,7 @@ func (m *NfsResop4_OP_READ) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_READ) GetEncodedSizeBytes() (nTotal int) {
@@ -37623,7 +37623,7 @@ func (m *NfsResop4_OP_READ) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opread
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_READDIR struct {
@@ -37655,7 +37655,7 @@ func (m *NfsResop4_OP_READDIR) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_READDIR) GetEncodedSizeBytes() (nTotal int) {
@@ -37664,7 +37664,7 @@ func (m *NfsResop4_OP_READDIR) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opreaddir
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_READLINK struct {
@@ -37696,7 +37696,7 @@ func (m *NfsResop4_OP_READLINK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_READLINK) GetEncodedSizeBytes() (nTotal int) {
@@ -37705,7 +37705,7 @@ func (m *NfsResop4_OP_READLINK) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opreadlink
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_REMOVE struct {
@@ -37737,7 +37737,7 @@ func (m *NfsResop4_OP_REMOVE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_REMOVE) GetEncodedSizeBytes() (nTotal int) {
@@ -37746,7 +37746,7 @@ func (m *NfsResop4_OP_REMOVE) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opremove
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_RENAME struct {
@@ -37778,7 +37778,7 @@ func (m *NfsResop4_OP_RENAME) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_RENAME) GetEncodedSizeBytes() (nTotal int) {
@@ -37787,7 +37787,7 @@ func (m *NfsResop4_OP_RENAME) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Oprename
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_RENEW struct {
@@ -37819,13 +37819,13 @@ func (m *NfsResop4_OP_RENEW) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_RENEW) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_RESTOREFH struct {
@@ -37857,13 +37857,13 @@ func (m *NfsResop4_OP_RESTOREFH) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_RESTOREFH) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_SAVEFH struct {
@@ -37895,13 +37895,13 @@ func (m *NfsResop4_OP_SAVEFH) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_SAVEFH) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_SECINFO struct {
@@ -37933,7 +37933,7 @@ func (m *NfsResop4_OP_SECINFO) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_SECINFO) GetEncodedSizeBytes() (nTotal int) {
@@ -37942,7 +37942,7 @@ func (m *NfsResop4_OP_SECINFO) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opsecinfo
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_SETATTR struct {
@@ -37974,7 +37974,7 @@ func (m *NfsResop4_OP_SETATTR) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_SETATTR) GetEncodedSizeBytes() (nTotal int) {
@@ -37983,7 +37983,7 @@ func (m *NfsResop4_OP_SETATTR) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opsetattr
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_SETCLIENTID struct {
@@ -38015,7 +38015,7 @@ func (m *NfsResop4_OP_SETCLIENTID) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_SETCLIENTID) GetEncodedSizeBytes() (nTotal int) {
@@ -38024,7 +38024,7 @@ func (m *NfsResop4_OP_SETCLIENTID) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opsetclientid
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_SETCLIENTID_CONFIRM struct {
@@ -38056,13 +38056,13 @@ func (m *NfsResop4_OP_SETCLIENTID_CONFIRM) WriteTo(w io.Writer) (nTotal int64, e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_SETCLIENTID_CONFIRM) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_VERIFY struct {
@@ -38094,13 +38094,13 @@ func (m *NfsResop4_OP_VERIFY) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_VERIFY) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_WRITE struct {
@@ -38132,7 +38132,7 @@ func (m *NfsResop4_OP_WRITE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_WRITE) GetEncodedSizeBytes() (nTotal int) {
@@ -38141,7 +38141,7 @@ func (m *NfsResop4_OP_WRITE) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opwrite
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_RELEASE_LOCKOWNER struct {
@@ -38173,13 +38173,13 @@ func (m *NfsResop4_OP_RELEASE_LOCKOWNER) WriteTo(w io.Writer) (nTotal int64, err
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_RELEASE_LOCKOWNER) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_BACKCHANNEL_CTL struct {
@@ -38211,13 +38211,13 @@ func (m *NfsResop4_OP_BACKCHANNEL_CTL) WriteTo(w io.Writer) (nTotal int64, err e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_BACKCHANNEL_CTL) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_BIND_CONN_TO_SESSION struct {
@@ -38249,7 +38249,7 @@ func (m *NfsResop4_OP_BIND_CONN_TO_SESSION) WriteTo(w io.Writer) (nTotal int64, 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_BIND_CONN_TO_SESSION) GetEncodedSizeBytes() (nTotal int) {
@@ -38258,7 +38258,7 @@ func (m *NfsResop4_OP_BIND_CONN_TO_SESSION) GetEncodedSizeBytes() (nTotal int) {
 		m := m.OpbindConnToSession
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_EXCHANGE_ID struct {
@@ -38290,7 +38290,7 @@ func (m *NfsResop4_OP_EXCHANGE_ID) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_EXCHANGE_ID) GetEncodedSizeBytes() (nTotal int) {
@@ -38299,7 +38299,7 @@ func (m *NfsResop4_OP_EXCHANGE_ID) GetEncodedSizeBytes() (nTotal int) {
 		m := m.OpexchangeId
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_CREATE_SESSION struct {
@@ -38331,7 +38331,7 @@ func (m *NfsResop4_OP_CREATE_SESSION) WriteTo(w io.Writer) (nTotal int64, err er
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_CREATE_SESSION) GetEncodedSizeBytes() (nTotal int) {
@@ -38340,7 +38340,7 @@ func (m *NfsResop4_OP_CREATE_SESSION) GetEncodedSizeBytes() (nTotal int) {
 		m := m.OpcreateSession
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_DESTROY_SESSION struct {
@@ -38372,13 +38372,13 @@ func (m *NfsResop4_OP_DESTROY_SESSION) WriteTo(w io.Writer) (nTotal int64, err e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_DESTROY_SESSION) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_FREE_STATEID struct {
@@ -38410,13 +38410,13 @@ func (m *NfsResop4_OP_FREE_STATEID) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_FREE_STATEID) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_GET_DIR_DELEGATION struct {
@@ -38448,7 +38448,7 @@ func (m *NfsResop4_OP_GET_DIR_DELEGATION) WriteTo(w io.Writer) (nTotal int64, er
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_GET_DIR_DELEGATION) GetEncodedSizeBytes() (nTotal int) {
@@ -38457,7 +38457,7 @@ func (m *NfsResop4_OP_GET_DIR_DELEGATION) GetEncodedSizeBytes() (nTotal int) {
 		m := m.OpgetDirDelegation
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_GETDEVICEINFO struct {
@@ -38489,7 +38489,7 @@ func (m *NfsResop4_OP_GETDEVICEINFO) WriteTo(w io.Writer) (nTotal int64, err err
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_GETDEVICEINFO) GetEncodedSizeBytes() (nTotal int) {
@@ -38498,7 +38498,7 @@ func (m *NfsResop4_OP_GETDEVICEINFO) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opgetdeviceinfo
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_GETDEVICELIST struct {
@@ -38530,7 +38530,7 @@ func (m *NfsResop4_OP_GETDEVICELIST) WriteTo(w io.Writer) (nTotal int64, err err
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_GETDEVICELIST) GetEncodedSizeBytes() (nTotal int) {
@@ -38539,7 +38539,7 @@ func (m *NfsResop4_OP_GETDEVICELIST) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opgetdevicelist
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_LAYOUTCOMMIT struct {
@@ -38571,7 +38571,7 @@ func (m *NfsResop4_OP_LAYOUTCOMMIT) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_LAYOUTCOMMIT) GetEncodedSizeBytes() (nTotal int) {
@@ -38580,7 +38580,7 @@ func (m *NfsResop4_OP_LAYOUTCOMMIT) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Oplayoutcommit
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_LAYOUTGET struct {
@@ -38612,7 +38612,7 @@ func (m *NfsResop4_OP_LAYOUTGET) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_LAYOUTGET) GetEncodedSizeBytes() (nTotal int) {
@@ -38621,7 +38621,7 @@ func (m *NfsResop4_OP_LAYOUTGET) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Oplayoutget
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_LAYOUTRETURN struct {
@@ -38653,7 +38653,7 @@ func (m *NfsResop4_OP_LAYOUTRETURN) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_LAYOUTRETURN) GetEncodedSizeBytes() (nTotal int) {
@@ -38662,7 +38662,7 @@ func (m *NfsResop4_OP_LAYOUTRETURN) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Oplayoutreturn
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_SECINFO_NO_NAME struct {
@@ -38694,7 +38694,7 @@ func (m *NfsResop4_OP_SECINFO_NO_NAME) WriteTo(w io.Writer) (nTotal int64, err e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_SECINFO_NO_NAME) GetEncodedSizeBytes() (nTotal int) {
@@ -38703,7 +38703,7 @@ func (m *NfsResop4_OP_SECINFO_NO_NAME) GetEncodedSizeBytes() (nTotal int) {
 		m := m.OpsecinfoNoName
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_SEQUENCE struct {
@@ -38735,7 +38735,7 @@ func (m *NfsResop4_OP_SEQUENCE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_SEQUENCE) GetEncodedSizeBytes() (nTotal int) {
@@ -38744,7 +38744,7 @@ func (m *NfsResop4_OP_SEQUENCE) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opsequence
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_SET_SSV struct {
@@ -38776,7 +38776,7 @@ func (m *NfsResop4_OP_SET_SSV) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_SET_SSV) GetEncodedSizeBytes() (nTotal int) {
@@ -38785,7 +38785,7 @@ func (m *NfsResop4_OP_SET_SSV) GetEncodedSizeBytes() (nTotal int) {
 		m := m.OpsetSsv
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_TEST_STATEID struct {
@@ -38817,7 +38817,7 @@ func (m *NfsResop4_OP_TEST_STATEID) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_TEST_STATEID) GetEncodedSizeBytes() (nTotal int) {
@@ -38826,7 +38826,7 @@ func (m *NfsResop4_OP_TEST_STATEID) GetEncodedSizeBytes() (nTotal int) {
 		m := m.OptestStateid
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_WANT_DELEGATION struct {
@@ -38858,7 +38858,7 @@ func (m *NfsResop4_OP_WANT_DELEGATION) WriteTo(w io.Writer) (nTotal int64, err e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_WANT_DELEGATION) GetEncodedSizeBytes() (nTotal int) {
@@ -38867,7 +38867,7 @@ func (m *NfsResop4_OP_WANT_DELEGATION) GetEncodedSizeBytes() (nTotal int) {
 		m := m.OpwantDelegation
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_DESTROY_CLIENTID struct {
@@ -38899,13 +38899,13 @@ func (m *NfsResop4_OP_DESTROY_CLIENTID) WriteTo(w io.Writer) (nTotal int64, err 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_DESTROY_CLIENTID) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_RECLAIM_COMPLETE struct {
@@ -38937,13 +38937,13 @@ func (m *NfsResop4_OP_RECLAIM_COMPLETE) WriteTo(w io.Writer) (nTotal int64, err 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_RECLAIM_COMPLETE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_ALLOCATE struct {
@@ -38975,13 +38975,13 @@ func (m *NfsResop4_OP_ALLOCATE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_ALLOCATE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_COPY struct {
@@ -39013,7 +39013,7 @@ func (m *NfsResop4_OP_COPY) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_COPY) GetEncodedSizeBytes() (nTotal int) {
@@ -39022,7 +39022,7 @@ func (m *NfsResop4_OP_COPY) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opcopy
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_COPY_NOTIFY struct {
@@ -39054,7 +39054,7 @@ func (m *NfsResop4_OP_COPY_NOTIFY) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_COPY_NOTIFY) GetEncodedSizeBytes() (nTotal int) {
@@ -39063,7 +39063,7 @@ func (m *NfsResop4_OP_COPY_NOTIFY) GetEncodedSizeBytes() (nTotal int) {
 		m := m.OpcopyNotify
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_DEALLOCATE struct {
@@ -39095,13 +39095,13 @@ func (m *NfsResop4_OP_DEALLOCATE) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_DEALLOCATE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_IO_ADVISE struct {
@@ -39133,7 +39133,7 @@ func (m *NfsResop4_OP_IO_ADVISE) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_IO_ADVISE) GetEncodedSizeBytes() (nTotal int) {
@@ -39142,7 +39142,7 @@ func (m *NfsResop4_OP_IO_ADVISE) GetEncodedSizeBytes() (nTotal int) {
 		m := m.OpioAdvise
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_LAYOUTERROR struct {
@@ -39174,13 +39174,13 @@ func (m *NfsResop4_OP_LAYOUTERROR) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_LAYOUTERROR) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_LAYOUTSTATS struct {
@@ -39212,13 +39212,13 @@ func (m *NfsResop4_OP_LAYOUTSTATS) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_LAYOUTSTATS) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_OFFLOAD_CANCEL struct {
@@ -39250,13 +39250,13 @@ func (m *NfsResop4_OP_OFFLOAD_CANCEL) WriteTo(w io.Writer) (nTotal int64, err er
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_OFFLOAD_CANCEL) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_OFFLOAD_STATUS struct {
@@ -39288,7 +39288,7 @@ func (m *NfsResop4_OP_OFFLOAD_STATUS) WriteTo(w io.Writer) (nTotal int64, err er
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_OFFLOAD_STATUS) GetEncodedSizeBytes() (nTotal int) {
@@ -39297,7 +39297,7 @@ func (m *NfsResop4_OP_OFFLOAD_STATUS) GetEncodedSizeBytes() (nTotal int) {
 		m := m.OpoffloadStatus
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_READ_PLUS struct {
@@ -39329,7 +39329,7 @@ func (m *NfsResop4_OP_READ_PLUS) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_READ_PLUS) GetEncodedSizeBytes() (nTotal int) {
@@ -39338,7 +39338,7 @@ func (m *NfsResop4_OP_READ_PLUS) GetEncodedSizeBytes() (nTotal int) {
 		m := m.OpreadPlus
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_SEEK struct {
@@ -39370,7 +39370,7 @@ func (m *NfsResop4_OP_SEEK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_SEEK) GetEncodedSizeBytes() (nTotal int) {
@@ -39379,7 +39379,7 @@ func (m *NfsResop4_OP_SEEK) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opseek
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_WRITE_SAME struct {
@@ -39411,7 +39411,7 @@ func (m *NfsResop4_OP_WRITE_SAME) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_WRITE_SAME) GetEncodedSizeBytes() (nTotal int) {
@@ -39420,7 +39420,7 @@ func (m *NfsResop4_OP_WRITE_SAME) GetEncodedSizeBytes() (nTotal int) {
 		m := m.OpwriteSame
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_CLONE struct {
@@ -39452,13 +39452,13 @@ func (m *NfsResop4_OP_CLONE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_CLONE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsResop4_OP_ILLEGAL struct {
@@ -39490,13 +39490,13 @@ func (m *NfsResop4_OP_ILLEGAL) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsResop4_OP_ILLEGAL) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "COMPOUND4args".
@@ -39556,7 +39556,7 @@ func (m *Compound4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Compound4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -39597,7 +39597,7 @@ func (m *Compound4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Compound4args) GetEncodedSizeBytes() (nTotal int) {
@@ -39613,7 +39613,7 @@ func (m *Compound4args) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "COMPOUND4res".
@@ -39673,7 +39673,7 @@ func (m *Compound4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Compound4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -39714,7 +39714,7 @@ func (m *Compound4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Compound4res) GetEncodedSizeBytes() (nTotal int) {
@@ -39730,7 +39730,7 @@ func (m *Compound4res) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 const NFS4_PROGRAM_PROGRAM_NUMBER uint32 = 100003
@@ -39847,7 +39847,7 @@ func (m *CbGetattr4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbGetattr4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -39880,7 +39880,7 @@ func (m *CbGetattr4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbGetattr4args) GetEncodedSizeBytes() (nTotal int) {
@@ -39892,7 +39892,7 @@ func (m *CbGetattr4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.AttrRequest
 		nTotal += 4 + 4*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CB_GETATTR4resok".
@@ -39912,7 +39912,7 @@ func (m *CbGetattr4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbGetattr4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -39926,7 +39926,7 @@ func (m *CbGetattr4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbGetattr4resok) GetEncodedSizeBytes() (nTotal int) {
@@ -39934,7 +39934,7 @@ func (m *CbGetattr4resok) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.ObjAttributes
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CB_GETATTR4res".
@@ -39983,7 +39983,7 @@ func ReadCbGetattr4res(r io.Reader) (m CbGetattr4res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readCbGetattr4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -39994,7 +39994,7 @@ func readCbGetattr4resStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeCbGetattr4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -40005,7 +40005,7 @@ func writeCbGetattr4resStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const cbGetattr4resStatusEncodedSizeBytes = 4
@@ -40039,7 +40039,7 @@ func (m *CbGetattr4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbGetattr4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -40048,7 +40048,7 @@ func (m *CbGetattr4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type CbGetattr4res_default struct {
@@ -40072,12 +40072,12 @@ func (m *CbGetattr4res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbGetattr4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "CB_RECALL4args".
@@ -40119,7 +40119,7 @@ func (m *CbRecall4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbRecall4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -40149,7 +40149,7 @@ func (m *CbRecall4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbRecall4args) GetEncodedSizeBytes() (nTotal int) {
@@ -40159,7 +40159,7 @@ func (m *CbRecall4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Fh
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CB_RECALL4res".
@@ -40181,7 +40181,7 @@ func (m *CbRecall4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbRecall4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -40195,7 +40195,7 @@ func (m *CbRecall4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const CbRecall4resEncodedSizeBytes = 4
@@ -40219,7 +40219,7 @@ func (m *CbIllegal4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbIllegal4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -40233,7 +40233,7 @@ func (m *CbIllegal4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const CbIllegal4resEncodedSizeBytes = 4
@@ -40252,7 +40252,7 @@ func (mParent *LayoutrecallType4) ReadFrom(r io.Reader) (nTotal int64, err error
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m LayoutrecallType4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -40263,7 +40263,7 @@ func (m LayoutrecallType4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const LayoutrecallType4EncodedSizeBytes = 4
@@ -40330,7 +40330,7 @@ func (m *LayoutrecallFile4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *LayoutrecallFile4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -40368,7 +40368,7 @@ func (m *LayoutrecallFile4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *LayoutrecallFile4) GetEncodedSizeBytes() (nTotal int) {
@@ -40379,7 +40379,7 @@ func (m *LayoutrecallFile4) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 8
 	nTotal += 8
 	nTotal += 16
-	return
+	return nTotal
 }
 
 // Type definition "layoutrecall4".
@@ -40444,7 +40444,7 @@ func ReadLayoutrecall4(r io.Reader) (m Layoutrecall4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readLayoutrecall4LorRecalltype(r io.Reader) (m LayoutrecallType4, nTotal int64, err error) {
@@ -40455,7 +40455,7 @@ func readLayoutrecall4LorRecalltype(r io.Reader) (m LayoutrecallType4, nTotal in
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeLayoutrecall4LorRecalltype(w io.Writer, m LayoutrecallType4) (nTotal int64, err error) {
@@ -40466,7 +40466,7 @@ func writeLayoutrecall4LorRecalltype(w io.Writer, m LayoutrecallType4) (nTotal i
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const layoutrecall4LorRecalltypeEncodedSizeBytes = 4
@@ -40500,7 +40500,7 @@ func (m *Layoutrecall4_LAYOUTRECALL4_FILE) WriteTo(w io.Writer) (nTotal int64, e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutrecall4_LAYOUTRECALL4_FILE) GetEncodedSizeBytes() (nTotal int) {
@@ -40509,7 +40509,7 @@ func (m *Layoutrecall4_LAYOUTRECALL4_FILE) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.LorLayout
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Layoutrecall4_LAYOUTRECALL4_FSID struct {
@@ -40541,13 +40541,13 @@ func (m *Layoutrecall4_LAYOUTRECALL4_FSID) WriteTo(w io.Writer) (nTotal int64, e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutrecall4_LAYOUTRECALL4_FSID) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 16
-	return
+	return nTotal
 }
 
 type Layoutrecall4_LAYOUTRECALL4_ALL struct{}
@@ -40569,12 +40569,12 @@ func (m *Layoutrecall4_LAYOUTRECALL4_ALL) WriteTo(w io.Writer) (nTotal int64, er
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Layoutrecall4_LAYOUTRECALL4_ALL) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "CB_LAYOUTRECALL4args".
@@ -40629,7 +40629,7 @@ func (m *CbLayoutrecall4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbLayoutrecall4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -40667,7 +40667,7 @@ func (m *CbLayoutrecall4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbLayoutrecall4args) GetEncodedSizeBytes() (nTotal int) {
@@ -40678,7 +40678,7 @@ func (m *CbLayoutrecall4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.CloraRecall
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CB_LAYOUTRECALL4res".
@@ -40700,7 +40700,7 @@ func (m *CbLayoutrecall4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbLayoutrecall4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -40714,7 +40714,7 @@ func (m *CbLayoutrecall4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const CbLayoutrecall4resEncodedSizeBytes = 4
@@ -40733,7 +40733,7 @@ func (mParent *NotifyType4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m NotifyType4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -40744,7 +40744,7 @@ func (m NotifyType4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NotifyType4EncodedSizeBytes = 4
@@ -40798,7 +40798,7 @@ func (m *NotifyEntry4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NotifyEntry4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -40820,7 +40820,7 @@ func (m *NotifyEntry4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NotifyEntry4) GetEncodedSizeBytes() (nTotal int) {
@@ -40832,7 +40832,7 @@ func (m *NotifyEntry4) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.NeAttrs
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "prev_entry4".
@@ -40863,7 +40863,7 @@ func (m *PrevEntry4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *PrevEntry4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -40885,7 +40885,7 @@ func (m *PrevEntry4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *PrevEntry4) GetEncodedSizeBytes() (nTotal int) {
@@ -40894,7 +40894,7 @@ func (m *PrevEntry4) GetEncodedSizeBytes() (nTotal int) {
 		nTotal += m.GetEncodedSizeBytes()
 	}
 	nTotal += 8
-	return
+	return nTotal
 }
 
 // Type definition "notify_remove4".
@@ -40925,7 +40925,7 @@ func (m *NotifyRemove4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NotifyRemove4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -40947,7 +40947,7 @@ func (m *NotifyRemove4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NotifyRemove4) GetEncodedSizeBytes() (nTotal int) {
@@ -40956,7 +40956,7 @@ func (m *NotifyRemove4) GetEncodedSizeBytes() (nTotal int) {
 		nTotal += m.GetEncodedSizeBytes()
 	}
 	nTotal += 8
-	return
+	return nTotal
 }
 
 // Type definition "notify_add4".
@@ -41066,7 +41066,7 @@ func (m *NotifyAdd4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NotifyAdd4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -41145,7 +41145,7 @@ func (m *NotifyAdd4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NotifyAdd4) GetEncodedSizeBytes() (nTotal int) {
@@ -41172,7 +41172,7 @@ func (m *NotifyAdd4) GetEncodedSizeBytes() (nTotal int) {
 		}
 	}
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "notify_attr4".
@@ -41192,7 +41192,7 @@ func (m *NotifyAttr4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NotifyAttr4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -41206,7 +41206,7 @@ func (m *NotifyAttr4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NotifyAttr4) GetEncodedSizeBytes() (nTotal int) {
@@ -41214,7 +41214,7 @@ func (m *NotifyAttr4) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.NaChangedEntry
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "notify_rename4".
@@ -41243,7 +41243,7 @@ func (m *NotifyRename4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NotifyRename4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -41265,7 +41265,7 @@ func (m *NotifyRename4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NotifyRename4) GetEncodedSizeBytes() (nTotal int) {
@@ -41277,7 +41277,7 @@ func (m *NotifyRename4) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.NrnNewEntry
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "notify_verifier4".
@@ -41306,7 +41306,7 @@ func (m *NotifyVerifier4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NotifyVerifier4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -41328,7 +41328,7 @@ func (m *NotifyVerifier4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NotifyVerifier4EncodedSizeBytes = 16
@@ -41345,7 +41345,7 @@ func ReadNotifylist4(r io.Reader) (m []byte, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNotifylist4(w io.Writer, m []byte) (nTotal int64, err error) {
@@ -41356,12 +41356,12 @@ func WriteNotifylist4(w io.Writer, m []byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetNotifylist4EncodedSizeBytes(m []byte) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "notify4".
@@ -41410,7 +41410,7 @@ func (m *Notify4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Notify4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -41443,7 +41443,7 @@ func (m *Notify4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Notify4) GetEncodedSizeBytes() (nTotal int) {
@@ -41455,7 +41455,7 @@ func (m *Notify4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.NotifyVals
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CB_NOTIFY4args".
@@ -41512,7 +41512,7 @@ func (m *CbNotify4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbNotify4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -41553,7 +41553,7 @@ func (m *CbNotify4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbNotify4args) GetEncodedSizeBytes() (nTotal int) {
@@ -41569,7 +41569,7 @@ func (m *CbNotify4args) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CB_NOTIFY4res".
@@ -41591,7 +41591,7 @@ func (m *CbNotify4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbNotify4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -41605,7 +41605,7 @@ func (m *CbNotify4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const CbNotify4resEncodedSizeBytes = 4
@@ -41640,7 +41640,7 @@ func (m *CbPushDeleg4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbPushDeleg4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -41662,7 +41662,7 @@ func (m *CbPushDeleg4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbPushDeleg4args) GetEncodedSizeBytes() (nTotal int) {
@@ -41674,7 +41674,7 @@ func (m *CbPushDeleg4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.CpdaDelegation
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CB_PUSH_DELEG4res".
@@ -41696,7 +41696,7 @@ func (m *CbPushDeleg4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbPushDeleg4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -41710,7 +41710,7 @@ func (m *CbPushDeleg4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const CbPushDeleg4resEncodedSizeBytes = 4
@@ -41779,7 +41779,7 @@ func (m *CbRecallAny4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbRecallAny4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -41812,7 +41812,7 @@ func (m *CbRecallAny4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbRecallAny4args) GetEncodedSizeBytes() (nTotal int) {
@@ -41821,7 +41821,7 @@ func (m *CbRecallAny4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.CraaTypeMask
 		nTotal += 4 + 4*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CB_RECALL_ANY4res".
@@ -41843,7 +41843,7 @@ func (m *CbRecallAny4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbRecallAny4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -41857,7 +41857,7 @@ func (m *CbRecallAny4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const CbRecallAny4resEncodedSizeBytes = 4
@@ -41874,7 +41874,7 @@ func ReadCbRecallableObjAvail4args(r io.Reader, m *CbRecallAny4args) (nTotal int
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteCbRecallableObjAvail4args(w io.Writer, m *CbRecallAny4args) (nTotal int64, err error) {
@@ -41885,12 +41885,12 @@ func WriteCbRecallableObjAvail4args(w io.Writer, m *CbRecallAny4args) (nTotal in
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetCbRecallableObjAvail4argsEncodedSizeBytes(m *CbRecallAny4args) (nTotal int) {
 	nTotal += m.GetEncodedSizeBytes()
-	return
+	return nTotal
 }
 
 // Type definition "CB_RECALLABLE_OBJ_AVAIL4res".
@@ -41912,7 +41912,7 @@ func (m *CbRecallableObjAvail4res) ReadFrom(r io.Reader) (nTotal int64, err erro
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbRecallableObjAvail4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -41926,7 +41926,7 @@ func (m *CbRecallableObjAvail4res) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const CbRecallableObjAvail4resEncodedSizeBytes = 4
@@ -41950,7 +41950,7 @@ func (m *CbRecallSlot4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbRecallSlot4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -41964,7 +41964,7 @@ func (m *CbRecallSlot4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const CbRecallSlot4argsEncodedSizeBytes = 4
@@ -41988,7 +41988,7 @@ func (m *CbRecallSlot4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbRecallSlot4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -42002,7 +42002,7 @@ func (m *CbRecallSlot4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const CbRecallSlot4resEncodedSizeBytes = 4
@@ -42037,7 +42037,7 @@ func (m *ReferringCall4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ReferringCall4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -42059,7 +42059,7 @@ func (m *ReferringCall4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const ReferringCall4EncodedSizeBytes = 8
@@ -42107,7 +42107,7 @@ func (m *ReferringCallList4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ReferringCallList4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -42140,7 +42140,7 @@ func (m *ReferringCallList4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ReferringCallList4) GetEncodedSizeBytes() (nTotal int) {
@@ -42149,7 +42149,7 @@ func (m *ReferringCallList4) GetEncodedSizeBytes() (nTotal int) {
 		m := m.RclReferringCalls
 		nTotal += 4 + 8*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CB_SEQUENCE4args".
@@ -42239,7 +42239,7 @@ func (m *CbSequence4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbSequence4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -42304,7 +42304,7 @@ func (m *CbSequence4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbSequence4args) GetEncodedSizeBytes() (nTotal int) {
@@ -42320,7 +42320,7 @@ func (m *CbSequence4args) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CB_SEQUENCE4resok".
@@ -42384,7 +42384,7 @@ func (m *CbSequence4resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbSequence4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -42430,7 +42430,7 @@ func (m *CbSequence4resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const CbSequence4resokEncodedSizeBytes = 32
@@ -42481,7 +42481,7 @@ func ReadCbSequence4res(r io.Reader) (m CbSequence4res, nTotal int64, err error)
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readCbSequence4resCsrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -42492,7 +42492,7 @@ func readCbSequence4resCsrStatus(r io.Reader) (m Nfsstat4, nTotal int64, err err
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeCbSequence4resCsrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -42503,7 +42503,7 @@ func writeCbSequence4resCsrStatus(w io.Writer, m Nfsstat4) (nTotal int64, err er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const cbSequence4resCsrStatusEncodedSizeBytes = 4
@@ -42537,13 +42537,13 @@ func (m *CbSequence4res_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbSequence4res_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 32
-	return
+	return nTotal
 }
 
 type CbSequence4res_default struct {
@@ -42567,12 +42567,12 @@ func (m *CbSequence4res_default) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbSequence4res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "CB_WANTS_CANCELLED4args".
@@ -42605,7 +42605,7 @@ func (m *CbWantsCancelled4args) ReadFrom(r io.Reader) (nTotal int64, err error) 
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbWantsCancelled4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -42627,7 +42627,7 @@ func (m *CbWantsCancelled4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const CbWantsCancelled4argsEncodedSizeBytes = 8
@@ -42651,7 +42651,7 @@ func (m *CbWantsCancelled4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbWantsCancelled4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -42665,7 +42665,7 @@ func (m *CbWantsCancelled4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const CbWantsCancelled4resEncodedSizeBytes = 4
@@ -42698,7 +42698,7 @@ func (m *CbNotifyLock4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbNotifyLock4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -42720,7 +42720,7 @@ func (m *CbNotifyLock4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbNotifyLock4args) GetEncodedSizeBytes() (nTotal int) {
@@ -42732,7 +42732,7 @@ func (m *CbNotifyLock4args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.CnlaLockOwner
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CB_NOTIFY_LOCK4res".
@@ -42754,7 +42754,7 @@ func (m *CbNotifyLock4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbNotifyLock4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -42768,7 +42768,7 @@ func (m *CbNotifyLock4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const CbNotifyLock4resEncodedSizeBytes = 4
@@ -42787,7 +42787,7 @@ func (mParent *NotifyDeviceidType4) ReadFrom(r io.Reader) (nTotal int64, err err
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m NotifyDeviceidType4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -42798,7 +42798,7 @@ func (m NotifyDeviceidType4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NotifyDeviceidType4EncodedSizeBytes = 4
@@ -42840,7 +42840,7 @@ func (m *NotifyDeviceidDelete4) ReadFrom(r io.Reader) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NotifyDeviceidDelete4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -42862,7 +42862,7 @@ func (m *NotifyDeviceidDelete4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NotifyDeviceidDelete4EncodedSizeBytes = 20
@@ -42906,7 +42906,7 @@ func (m *NotifyDeviceidChange4) ReadFrom(r io.Reader) (nTotal int64, err error) 
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NotifyDeviceidChange4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -42936,7 +42936,7 @@ func (m *NotifyDeviceidChange4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NotifyDeviceidChange4EncodedSizeBytes = 24
@@ -42975,7 +42975,7 @@ func (m *CbNotifyDeviceid4args) ReadFrom(r io.Reader) (nTotal int64, err error) 
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbNotifyDeviceid4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -43000,7 +43000,7 @@ func (m *CbNotifyDeviceid4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbNotifyDeviceid4args) GetEncodedSizeBytes() (nTotal int) {
@@ -43011,7 +43011,7 @@ func (m *CbNotifyDeviceid4args) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CB_NOTIFY_DEVICEID4res".
@@ -43033,7 +43033,7 @@ func (m *CbNotifyDeviceid4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbNotifyDeviceid4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -43047,7 +43047,7 @@ func (m *CbNotifyDeviceid4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const CbNotifyDeviceid4resEncodedSizeBytes = 4
@@ -43107,7 +43107,7 @@ func ReadOffloadInfo4(r io.Reader) (m OffloadInfo4, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readOffloadInfo4CoaStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error) {
@@ -43118,7 +43118,7 @@ func readOffloadInfo4CoaStatus(r io.Reader) (m Nfsstat4, nTotal int64, err error
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeOffloadInfo4CoaStatus(w io.Writer, m Nfsstat4) (nTotal int64, err error) {
@@ -43129,7 +43129,7 @@ func writeOffloadInfo4CoaStatus(w io.Writer, m Nfsstat4) (nTotal int64, err erro
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const offloadInfo4CoaStatusEncodedSizeBytes = 4
@@ -43163,7 +43163,7 @@ func (m *OffloadInfo4_NFS4_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OffloadInfo4_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -43172,7 +43172,7 @@ func (m *OffloadInfo4_NFS4_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.CoaResok4
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type OffloadInfo4_default struct {
@@ -43205,13 +43205,13 @@ func (m *OffloadInfo4_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OffloadInfo4_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 // Type definition "CB_OFFLOAD4args".
@@ -43253,7 +43253,7 @@ func (m *CbOffload4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbOffload4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -43283,7 +43283,7 @@ func (m *CbOffload4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbOffload4args) GetEncodedSizeBytes() (nTotal int) {
@@ -43296,7 +43296,7 @@ func (m *CbOffload4args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.CoaOffloadInfo
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CB_OFFLOAD4res".
@@ -43318,7 +43318,7 @@ func (m *CbOffload4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbOffload4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -43332,7 +43332,7 @@ func (m *CbOffload4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const CbOffload4resEncodedSizeBytes = 4
@@ -43351,7 +43351,7 @@ func (mParent *NfsCbOpnum4) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m NfsCbOpnum4) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -43362,7 +43362,7 @@ func (m NfsCbOpnum4) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const NfsCbOpnum4EncodedSizeBytes = 4
@@ -43628,7 +43628,7 @@ func ReadNfsCbArgop4(r io.Reader) (m NfsCbArgop4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readNfsCbArgop4Argop(r io.Reader) (m NfsCbOpnum4, nTotal int64, err error) {
@@ -43639,7 +43639,7 @@ func readNfsCbArgop4Argop(r io.Reader) (m NfsCbOpnum4, nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeNfsCbArgop4Argop(w io.Writer, m NfsCbOpnum4) (nTotal int64, err error) {
@@ -43650,7 +43650,7 @@ func writeNfsCbArgop4Argop(w io.Writer, m NfsCbOpnum4) (nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const nfsCbArgop4ArgopEncodedSizeBytes = 4
@@ -43684,7 +43684,7 @@ func (m *NfsCbArgop4_OP_CB_GETATTR) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbArgop4_OP_CB_GETATTR) GetEncodedSizeBytes() (nTotal int) {
@@ -43693,7 +43693,7 @@ func (m *NfsCbArgop4_OP_CB_GETATTR) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opcbgetattr
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsCbArgop4_OP_CB_RECALL struct {
@@ -43725,7 +43725,7 @@ func (m *NfsCbArgop4_OP_CB_RECALL) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbArgop4_OP_CB_RECALL) GetEncodedSizeBytes() (nTotal int) {
@@ -43734,7 +43734,7 @@ func (m *NfsCbArgop4_OP_CB_RECALL) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opcbrecall
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsCbArgop4_OP_CB_LAYOUTRECALL struct {
@@ -43766,7 +43766,7 @@ func (m *NfsCbArgop4_OP_CB_LAYOUTRECALL) WriteTo(w io.Writer) (nTotal int64, err
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbArgop4_OP_CB_LAYOUTRECALL) GetEncodedSizeBytes() (nTotal int) {
@@ -43775,7 +43775,7 @@ func (m *NfsCbArgop4_OP_CB_LAYOUTRECALL) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opcblayoutrecall
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsCbArgop4_OP_CB_NOTIFY struct {
@@ -43807,7 +43807,7 @@ func (m *NfsCbArgop4_OP_CB_NOTIFY) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbArgop4_OP_CB_NOTIFY) GetEncodedSizeBytes() (nTotal int) {
@@ -43816,7 +43816,7 @@ func (m *NfsCbArgop4_OP_CB_NOTIFY) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opcbnotify
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsCbArgop4_OP_CB_PUSH_DELEG struct {
@@ -43848,7 +43848,7 @@ func (m *NfsCbArgop4_OP_CB_PUSH_DELEG) WriteTo(w io.Writer) (nTotal int64, err e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbArgop4_OP_CB_PUSH_DELEG) GetEncodedSizeBytes() (nTotal int) {
@@ -43857,7 +43857,7 @@ func (m *NfsCbArgop4_OP_CB_PUSH_DELEG) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.OpcbpushDeleg
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsCbArgop4_OP_CB_RECALL_ANY struct {
@@ -43889,7 +43889,7 @@ func (m *NfsCbArgop4_OP_CB_RECALL_ANY) WriteTo(w io.Writer) (nTotal int64, err e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbArgop4_OP_CB_RECALL_ANY) GetEncodedSizeBytes() (nTotal int) {
@@ -43898,7 +43898,7 @@ func (m *NfsCbArgop4_OP_CB_RECALL_ANY) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.OpcbrecallAny
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsCbArgop4_OP_CB_RECALLABLE_OBJ_AVAIL struct {
@@ -43930,7 +43930,7 @@ func (m *NfsCbArgop4_OP_CB_RECALLABLE_OBJ_AVAIL) WriteTo(w io.Writer) (nTotal in
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbArgop4_OP_CB_RECALLABLE_OBJ_AVAIL) GetEncodedSizeBytes() (nTotal int) {
@@ -43939,7 +43939,7 @@ func (m *NfsCbArgop4_OP_CB_RECALLABLE_OBJ_AVAIL) GetEncodedSizeBytes() (nTotal i
 		m := &m.OpcbrecallableObjAvail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsCbArgop4_OP_CB_RECALL_SLOT struct {
@@ -43971,13 +43971,13 @@ func (m *NfsCbArgop4_OP_CB_RECALL_SLOT) WriteTo(w io.Writer) (nTotal int64, err 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbArgop4_OP_CB_RECALL_SLOT) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsCbArgop4_OP_CB_SEQUENCE struct {
@@ -44009,7 +44009,7 @@ func (m *NfsCbArgop4_OP_CB_SEQUENCE) WriteTo(w io.Writer) (nTotal int64, err err
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbArgop4_OP_CB_SEQUENCE) GetEncodedSizeBytes() (nTotal int) {
@@ -44018,7 +44018,7 @@ func (m *NfsCbArgop4_OP_CB_SEQUENCE) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opcbsequence
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsCbArgop4_OP_CB_WANTS_CANCELLED struct {
@@ -44050,13 +44050,13 @@ func (m *NfsCbArgop4_OP_CB_WANTS_CANCELLED) WriteTo(w io.Writer) (nTotal int64, 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbArgop4_OP_CB_WANTS_CANCELLED) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 type NfsCbArgop4_OP_CB_NOTIFY_LOCK struct {
@@ -44088,7 +44088,7 @@ func (m *NfsCbArgop4_OP_CB_NOTIFY_LOCK) WriteTo(w io.Writer) (nTotal int64, err 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbArgop4_OP_CB_NOTIFY_LOCK) GetEncodedSizeBytes() (nTotal int) {
@@ -44097,7 +44097,7 @@ func (m *NfsCbArgop4_OP_CB_NOTIFY_LOCK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.OpcbnotifyLock
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsCbArgop4_OP_CB_NOTIFY_DEVICEID struct {
@@ -44129,7 +44129,7 @@ func (m *NfsCbArgop4_OP_CB_NOTIFY_DEVICEID) WriteTo(w io.Writer) (nTotal int64, 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbArgop4_OP_CB_NOTIFY_DEVICEID) GetEncodedSizeBytes() (nTotal int) {
@@ -44138,7 +44138,7 @@ func (m *NfsCbArgop4_OP_CB_NOTIFY_DEVICEID) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.OpcbnotifyDeviceid
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsCbArgop4_OP_CB_OFFLOAD struct {
@@ -44170,7 +44170,7 @@ func (m *NfsCbArgop4_OP_CB_OFFLOAD) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbArgop4_OP_CB_OFFLOAD) GetEncodedSizeBytes() (nTotal int) {
@@ -44179,7 +44179,7 @@ func (m *NfsCbArgop4_OP_CB_OFFLOAD) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Opcboffload
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsCbArgop4_OP_CB_ILLEGAL struct{}
@@ -44201,12 +44201,12 @@ func (m *NfsCbArgop4_OP_CB_ILLEGAL) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbArgop4_OP_CB_ILLEGAL) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "nfs_cb_resop4".
@@ -44436,7 +44436,7 @@ func ReadNfsCbResop4(r io.Reader) (m NfsCbResop4, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readNfsCbResop4Resop(r io.Reader) (m NfsCbOpnum4, nTotal int64, err error) {
@@ -44447,7 +44447,7 @@ func readNfsCbResop4Resop(r io.Reader) (m NfsCbOpnum4, nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeNfsCbResop4Resop(w io.Writer, m NfsCbOpnum4) (nTotal int64, err error) {
@@ -44458,7 +44458,7 @@ func writeNfsCbResop4Resop(w io.Writer, m NfsCbOpnum4) (nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const nfsCbResop4ResopEncodedSizeBytes = 4
@@ -44492,7 +44492,7 @@ func (m *NfsCbResop4_OP_CB_GETATTR) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbResop4_OP_CB_GETATTR) GetEncodedSizeBytes() (nTotal int) {
@@ -44501,7 +44501,7 @@ func (m *NfsCbResop4_OP_CB_GETATTR) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opcbgetattr
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsCbResop4_OP_CB_RECALL struct {
@@ -44533,13 +44533,13 @@ func (m *NfsCbResop4_OP_CB_RECALL) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbResop4_OP_CB_RECALL) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsCbResop4_OP_CB_LAYOUTRECALL struct {
@@ -44571,13 +44571,13 @@ func (m *NfsCbResop4_OP_CB_LAYOUTRECALL) WriteTo(w io.Writer) (nTotal int64, err
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbResop4_OP_CB_LAYOUTRECALL) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsCbResop4_OP_CB_NOTIFY struct {
@@ -44609,13 +44609,13 @@ func (m *NfsCbResop4_OP_CB_NOTIFY) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbResop4_OP_CB_NOTIFY) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsCbResop4_OP_CB_PUSH_DELEG struct {
@@ -44647,13 +44647,13 @@ func (m *NfsCbResop4_OP_CB_PUSH_DELEG) WriteTo(w io.Writer) (nTotal int64, err e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbResop4_OP_CB_PUSH_DELEG) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsCbResop4_OP_CB_RECALL_ANY struct {
@@ -44685,13 +44685,13 @@ func (m *NfsCbResop4_OP_CB_RECALL_ANY) WriteTo(w io.Writer) (nTotal int64, err e
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbResop4_OP_CB_RECALL_ANY) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsCbResop4_OP_CB_RECALLABLE_OBJ_AVAIL struct {
@@ -44723,13 +44723,13 @@ func (m *NfsCbResop4_OP_CB_RECALLABLE_OBJ_AVAIL) WriteTo(w io.Writer) (nTotal in
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbResop4_OP_CB_RECALLABLE_OBJ_AVAIL) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsCbResop4_OP_CB_RECALL_SLOT struct {
@@ -44761,13 +44761,13 @@ func (m *NfsCbResop4_OP_CB_RECALL_SLOT) WriteTo(w io.Writer) (nTotal int64, err 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbResop4_OP_CB_RECALL_SLOT) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsCbResop4_OP_CB_SEQUENCE struct {
@@ -44799,7 +44799,7 @@ func (m *NfsCbResop4_OP_CB_SEQUENCE) WriteTo(w io.Writer) (nTotal int64, err err
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbResop4_OP_CB_SEQUENCE) GetEncodedSizeBytes() (nTotal int) {
@@ -44808,7 +44808,7 @@ func (m *NfsCbResop4_OP_CB_SEQUENCE) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Opcbsequence
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type NfsCbResop4_OP_CB_WANTS_CANCELLED struct {
@@ -44840,13 +44840,13 @@ func (m *NfsCbResop4_OP_CB_WANTS_CANCELLED) WriteTo(w io.Writer) (nTotal int64, 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbResop4_OP_CB_WANTS_CANCELLED) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsCbResop4_OP_CB_NOTIFY_LOCK struct {
@@ -44878,13 +44878,13 @@ func (m *NfsCbResop4_OP_CB_NOTIFY_LOCK) WriteTo(w io.Writer) (nTotal int64, err 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbResop4_OP_CB_NOTIFY_LOCK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsCbResop4_OP_CB_NOTIFY_DEVICEID struct {
@@ -44916,13 +44916,13 @@ func (m *NfsCbResop4_OP_CB_NOTIFY_DEVICEID) WriteTo(w io.Writer) (nTotal int64, 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbResop4_OP_CB_NOTIFY_DEVICEID) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsCbResop4_OP_CB_OFFLOAD struct {
@@ -44954,13 +44954,13 @@ func (m *NfsCbResop4_OP_CB_OFFLOAD) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbResop4_OP_CB_OFFLOAD) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type NfsCbResop4_OP_CB_ILLEGAL struct {
@@ -44992,13 +44992,13 @@ func (m *NfsCbResop4_OP_CB_ILLEGAL) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsCbResop4_OP_CB_ILLEGAL) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "CB_COMPOUND4args".
@@ -45069,7 +45069,7 @@ func (m *CbCompound4args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbCompound4args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -45118,7 +45118,7 @@ func (m *CbCompound4args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbCompound4args) GetEncodedSizeBytes() (nTotal int) {
@@ -45135,7 +45135,7 @@ func (m *CbCompound4args) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CB_COMPOUND4res".
@@ -45195,7 +45195,7 @@ func (m *CbCompound4res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbCompound4res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -45236,7 +45236,7 @@ func (m *CbCompound4res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CbCompound4res) GetEncodedSizeBytes() (nTotal int) {
@@ -45252,7 +45252,7 @@ func (m *CbCompound4res) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 const NFS4_CALLBACK_PROGRAM_NUMBER uint32 = 1073741824

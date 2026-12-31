@@ -22,7 +22,7 @@ func (mParent *AuthFlavor) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m AuthFlavor) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -33,7 +33,7 @@ func (m AuthFlavor) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const AuthFlavorEncodedSizeBytes = 4
@@ -86,7 +86,7 @@ func (m *OpaqueAuth) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpaqueAuth) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -108,7 +108,7 @@ func (m *OpaqueAuth) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *OpaqueAuth) GetEncodedSizeBytes() (nTotal int) {
@@ -117,7 +117,7 @@ func (m *OpaqueAuth) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Body
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "msg_type".
@@ -134,7 +134,7 @@ func (mParent *MsgType) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m MsgType) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -145,7 +145,7 @@ func (m MsgType) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const MsgTypeEncodedSizeBytes = 4
@@ -173,7 +173,7 @@ func (mParent *ReplyStat) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m ReplyStat) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -184,7 +184,7 @@ func (m ReplyStat) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const ReplyStatEncodedSizeBytes = 4
@@ -212,7 +212,7 @@ func (mParent *AcceptStat) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m AcceptStat) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -223,7 +223,7 @@ func (m AcceptStat) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const AcceptStatEncodedSizeBytes = 4
@@ -263,7 +263,7 @@ func (mParent *RejectStat) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m RejectStat) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -274,7 +274,7 @@ func (m RejectStat) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const RejectStatEncodedSizeBytes = 4
@@ -302,7 +302,7 @@ func (mParent *AuthStat) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m AuthStat) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -313,7 +313,7 @@ func (m AuthStat) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const AuthStatEncodedSizeBytes = 4
@@ -446,7 +446,7 @@ func (m *RpcMsg) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *RpcMsg) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -468,7 +468,7 @@ func (m *RpcMsg) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *RpcMsg) GetEncodedSizeBytes() (nTotal int) {
@@ -477,7 +477,7 @@ func (m *RpcMsg) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Body
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 func readRpcMsgBodyMtype(r io.Reader) (m MsgType, nTotal int64, err error) {
@@ -488,7 +488,7 @@ func readRpcMsgBodyMtype(r io.Reader) (m MsgType, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeRpcMsgBodyMtype(w io.Writer, m MsgType) (nTotal int64, err error) {
@@ -499,7 +499,7 @@ func writeRpcMsgBodyMtype(w io.Writer, m MsgType) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const rpcMsgBodyMtypeEncodedSizeBytes = 4
@@ -533,7 +533,7 @@ func (m *RpcMsgBody_CALL) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *RpcMsgBody_CALL) GetEncodedSizeBytes() (nTotal int) {
@@ -542,7 +542,7 @@ func (m *RpcMsgBody_CALL) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Cbody
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type RpcMsgBody_REPLY struct {
@@ -574,7 +574,7 @@ func (m *RpcMsgBody_REPLY) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *RpcMsgBody_REPLY) GetEncodedSizeBytes() (nTotal int) {
@@ -583,7 +583,7 @@ func (m *RpcMsgBody_REPLY) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Rbody
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "call_body".
@@ -656,7 +656,7 @@ func (m *CallBody) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CallBody) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -710,7 +710,7 @@ func (m *CallBody) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *CallBody) GetEncodedSizeBytes() (nTotal int) {
@@ -726,7 +726,7 @@ func (m *CallBody) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Verf
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "reply_body".
@@ -786,7 +786,7 @@ func ReadReplyBody(r io.Reader) (m ReplyBody, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readReplyBodyStat(r io.Reader) (m ReplyStat, nTotal int64, err error) {
@@ -797,7 +797,7 @@ func readReplyBodyStat(r io.Reader) (m ReplyStat, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeReplyBodyStat(w io.Writer, m ReplyStat) (nTotal int64, err error) {
@@ -808,7 +808,7 @@ func writeReplyBodyStat(w io.Writer, m ReplyStat) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const replyBodyStatEncodedSizeBytes = 4
@@ -842,7 +842,7 @@ func (m *ReplyBody_MSG_ACCEPTED) WriteTo(w io.Writer) (nTotal int64, err error) 
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ReplyBody_MSG_ACCEPTED) GetEncodedSizeBytes() (nTotal int) {
@@ -851,7 +851,7 @@ func (m *ReplyBody_MSG_ACCEPTED) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Areply
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type ReplyBody_MSG_DENIED struct {
@@ -883,7 +883,7 @@ func (m *ReplyBody_MSG_DENIED) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *ReplyBody_MSG_DENIED) GetEncodedSizeBytes() (nTotal int) {
@@ -892,7 +892,7 @@ func (m *ReplyBody_MSG_DENIED) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Rreply
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "accepted_reply".
@@ -923,7 +923,7 @@ func (m *AcceptedReply) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *AcceptedReply) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -945,7 +945,7 @@ func (m *AcceptedReply) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *AcceptedReply) GetEncodedSizeBytes() (nTotal int) {
@@ -957,7 +957,7 @@ func (m *AcceptedReply) GetEncodedSizeBytes() (nTotal int) {
 		m := m.ReplyData
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "accepted_reply_data".
@@ -1035,7 +1035,7 @@ func ReadAcceptedReplyData(r io.Reader) (m AcceptedReplyData, nTotal int64, err 
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readAcceptedReplyDataStat(r io.Reader) (m AcceptStat, nTotal int64, err error) {
@@ -1046,7 +1046,7 @@ func readAcceptedReplyDataStat(r io.Reader) (m AcceptStat, nTotal int64, err err
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeAcceptedReplyDataStat(w io.Writer, m AcceptStat) (nTotal int64, err error) {
@@ -1057,7 +1057,7 @@ func writeAcceptedReplyDataStat(w io.Writer, m AcceptStat) (nTotal int64, err er
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const acceptedReplyDataStatEncodedSizeBytes = 4
@@ -1091,13 +1091,13 @@ func (m *AcceptedReplyData_SUCCESS) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *AcceptedReplyData_SUCCESS) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 0
-	return
+	return nTotal
 }
 
 type AcceptedReplyData_PROG_MISMATCH struct {
@@ -1143,13 +1143,13 @@ func (m *AcceptedReplyData_PROG_MISMATCH) WriteTo(w io.Writer) (nTotal int64, er
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *AcceptedReplyData_PROG_MISMATCH) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 type AcceptedReplyData_default struct {
@@ -1173,12 +1173,12 @@ func (m *AcceptedReplyData_default) WriteTo(w io.Writer) (nTotal int64, err erro
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *AcceptedReplyData_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "rejected_reply".
@@ -1253,7 +1253,7 @@ func ReadRejectedReply(r io.Reader) (m RejectedReply, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readRejectedReplyStat(r io.Reader) (m RejectStat, nTotal int64, err error) {
@@ -1264,7 +1264,7 @@ func readRejectedReplyStat(r io.Reader) (m RejectStat, nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeRejectedReplyStat(w io.Writer, m RejectStat) (nTotal int64, err error) {
@@ -1275,7 +1275,7 @@ func writeRejectedReplyStat(w io.Writer, m RejectStat) (nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const rejectedReplyStatEncodedSizeBytes = 4
@@ -1323,13 +1323,13 @@ func (m *RejectedReply_RPC_MISMATCH) WriteTo(w io.Writer) (nTotal int64, err err
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *RejectedReply_RPC_MISMATCH) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 type RejectedReply_AUTH_ERROR struct {
@@ -1361,13 +1361,13 @@ func (m *RejectedReply_AUTH_ERROR) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *RejectedReply_AUTH_ERROR) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "authsys_parms".
@@ -1449,7 +1449,7 @@ func (m *AuthsysParms) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *AuthsysParms) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1506,7 +1506,7 @@ func (m *AuthsysParms) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *AuthsysParms) GetEncodedSizeBytes() (nTotal int) {
@@ -1521,5 +1521,5 @@ func (m *AuthsysParms) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Gids
 		nTotal += 4 + 4*len(m)
 	}
-	return
+	return nTotal
 }

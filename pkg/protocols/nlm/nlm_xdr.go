@@ -21,7 +21,7 @@ func ReadUint64(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteUint64(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -32,7 +32,7 @@ func WriteUint64(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Uint64EncodedSizeBytes = 8
@@ -49,7 +49,7 @@ func ReadInt64(r io.Reader) (m, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteInt64(w io.Writer, m int64) (nTotal int64, err error) {
@@ -60,7 +60,7 @@ func WriteInt64(w io.Writer, m int64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Int64EncodedSizeBytes = 8
@@ -77,7 +77,7 @@ func ReadUint32(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteUint32(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -88,7 +88,7 @@ func WriteUint32(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Uint32EncodedSizeBytes = 4
@@ -105,7 +105,7 @@ func ReadInt32(r io.Reader) (m int32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteInt32(w io.Writer, m int32) (nTotal int64, err error) {
@@ -116,7 +116,7 @@ func WriteInt32(w io.Writer, m int32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Int32EncodedSizeBytes = 4
@@ -135,7 +135,7 @@ func (mParent *Nlm4Stats) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m Nlm4Stats) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -146,7 +146,7 @@ func (m Nlm4Stats) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Nlm4StatsEncodedSizeBytes = 4
@@ -247,7 +247,7 @@ func (m *Nlm4Holder) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Holder) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -293,7 +293,7 @@ func (m *Nlm4Holder) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Holder) GetEncodedSizeBytes() (nTotal int) {
@@ -305,7 +305,7 @@ func (m *Nlm4Holder) GetEncodedSizeBytes() (nTotal int) {
 	}
 	nTotal += 8
 	nTotal += 8
-	return
+	return nTotal
 }
 
 // Type definition "nlm4_lock".
@@ -382,7 +382,7 @@ func (m *Nlm4Lock) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Lock) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -436,7 +436,7 @@ func (m *Nlm4Lock) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Lock) GetEncodedSizeBytes() (nTotal int) {
@@ -455,7 +455,7 @@ func (m *Nlm4Lock) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
 	nTotal += 8
-	return
+	return nTotal
 }
 
 // Type definition "nlm4_share".
@@ -521,7 +521,7 @@ func (m *Nlm4Share) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Share) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -567,7 +567,7 @@ func (m *Nlm4Share) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Share) GetEncodedSizeBytes() (nTotal int) {
@@ -585,7 +585,7 @@ func (m *Nlm4Share) GetEncodedSizeBytes() (nTotal int) {
 	}
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 const NLM_PROG_PROGRAM_NUMBER uint32 = 100021
@@ -1075,7 +1075,7 @@ func ReadNetobj(r io.Reader) (m []byte, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNetobj(w io.Writer, m []byte) (nTotal int64, err error) {
@@ -1086,12 +1086,12 @@ func WriteNetobj(w io.Writer, m []byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetNetobjEncodedSizeBytes(m []byte) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "nlm4_stat".
@@ -1113,7 +1113,7 @@ func (m *Nlm4Stat) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Stat) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1127,7 +1127,7 @@ func (m *Nlm4Stat) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Nlm4StatEncodedSizeBytes = 4
@@ -1160,7 +1160,7 @@ func (m *Nlm4Res) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Res) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1182,7 +1182,7 @@ func (m *Nlm4Res) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Res) GetEncodedSizeBytes() (nTotal int) {
@@ -1191,7 +1191,7 @@ func (m *Nlm4Res) GetEncodedSizeBytes() (nTotal int) {
 		nTotal += (len(m) + 7) &^ 3
 	}
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "nlm4_testrply".
@@ -1240,7 +1240,7 @@ func ReadNlm4Testrply(r io.Reader) (m Nlm4Testrply, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readNlm4TestrplyStat(r io.Reader) (m Nlm4Stats, nTotal int64, err error) {
@@ -1251,7 +1251,7 @@ func readNlm4TestrplyStat(r io.Reader) (m Nlm4Stats, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeNlm4TestrplyStat(w io.Writer, m Nlm4Stats) (nTotal int64, err error) {
@@ -1262,7 +1262,7 @@ func writeNlm4TestrplyStat(w io.Writer, m Nlm4Stats) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const nlm4TestrplyStatEncodedSizeBytes = 4
@@ -1296,7 +1296,7 @@ func (m *Nlm4Testrply_NLM4_DENIED) WriteTo(w io.Writer) (nTotal int64, err error
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Testrply_NLM4_DENIED) GetEncodedSizeBytes() (nTotal int) {
@@ -1305,7 +1305,7 @@ func (m *Nlm4Testrply_NLM4_DENIED) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Holder
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Nlm4Testrply_default struct {
@@ -1329,12 +1329,12 @@ func (m *Nlm4Testrply_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Testrply_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "nlm4_testres".
@@ -1367,7 +1367,7 @@ func (m *Nlm4Testres) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Testres) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1389,7 +1389,7 @@ func (m *Nlm4Testres) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Testres) GetEncodedSizeBytes() (nTotal int) {
@@ -1401,7 +1401,7 @@ func (m *Nlm4Testres) GetEncodedSizeBytes() (nTotal int) {
 		m := m.TestStat
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "nlm4_lockargs".
@@ -1476,7 +1476,7 @@ func (m *Nlm4Lockargs) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Lockargs) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1530,7 +1530,7 @@ func (m *Nlm4Lockargs) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Lockargs) GetEncodedSizeBytes() (nTotal int) {
@@ -1546,7 +1546,7 @@ func (m *Nlm4Lockargs) GetEncodedSizeBytes() (nTotal int) {
 	}
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "nlm4_cancargs".
@@ -1599,7 +1599,7 @@ func (m *Nlm4Cancargs) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Cancargs) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1637,7 +1637,7 @@ func (m *Nlm4Cancargs) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Cancargs) GetEncodedSizeBytes() (nTotal int) {
@@ -1651,7 +1651,7 @@ func (m *Nlm4Cancargs) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Alock
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "nlm4_testargs".
@@ -1693,7 +1693,7 @@ func (m *Nlm4Testargs) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Testargs) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1723,7 +1723,7 @@ func (m *Nlm4Testargs) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Testargs) GetEncodedSizeBytes() (nTotal int) {
@@ -1736,7 +1736,7 @@ func (m *Nlm4Testargs) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Alock
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "nlm4_unlockargs".
@@ -1767,7 +1767,7 @@ func (m *Nlm4Unlockargs) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Unlockargs) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1789,7 +1789,7 @@ func (m *Nlm4Unlockargs) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Unlockargs) GetEncodedSizeBytes() (nTotal int) {
@@ -1801,7 +1801,7 @@ func (m *Nlm4Unlockargs) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Alock
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "fsh4_mode".
@@ -1818,7 +1818,7 @@ func (mParent *Fsh4Mode) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m Fsh4Mode) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1829,7 +1829,7 @@ func (m Fsh4Mode) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fsh4ModeEncodedSizeBytes = 4
@@ -1863,7 +1863,7 @@ func (mParent *Fsh4Access) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m Fsh4Access) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1874,7 +1874,7 @@ func (m Fsh4Access) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fsh4AccessEncodedSizeBytes = 4
@@ -1933,7 +1933,7 @@ func (m *Nlm4Shareargs) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Shareargs) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1963,7 +1963,7 @@ func (m *Nlm4Shareargs) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Shareargs) GetEncodedSizeBytes() (nTotal int) {
@@ -1976,7 +1976,7 @@ func (m *Nlm4Shareargs) GetEncodedSizeBytes() (nTotal int) {
 		nTotal += m.GetEncodedSizeBytes()
 	}
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "nlm4_shareres".
@@ -2020,7 +2020,7 @@ func (m *Nlm4Shareres) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Shareres) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -2050,7 +2050,7 @@ func (m *Nlm4Shareres) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Shareres) GetEncodedSizeBytes() (nTotal int) {
@@ -2060,7 +2060,7 @@ func (m *Nlm4Shareres) GetEncodedSizeBytes() (nTotal int) {
 	}
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "nlm4_notify".
@@ -2093,7 +2093,7 @@ func (m *Nlm4Notify) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Notify) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -2115,7 +2115,7 @@ func (m *Nlm4Notify) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nlm4Notify) GetEncodedSizeBytes() (nTotal int) {
@@ -2124,5 +2124,5 @@ func (m *Nlm4Notify) GetEncodedSizeBytes() (nTotal int) {
 		nTotal += (len(m) + 7) &^ 3
 	}
 	nTotal += 4
-	return
+	return nTotal
 }

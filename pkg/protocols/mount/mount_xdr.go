@@ -24,7 +24,7 @@ func ReadFhandle(r io.Reader, m *[32]byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteFhandle(w io.Writer, m *[32]byte) (nTotal int64, err error) {
@@ -35,7 +35,7 @@ func WriteFhandle(w io.Writer, m *[32]byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const FhandleEncodedSizeBytes = 32
@@ -86,7 +86,7 @@ func ReadFhstatus(r io.Reader) (m Fhstatus, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readFhstatusStatus(r io.Reader) (m uint32, nTotal int64, err error) {
@@ -97,7 +97,7 @@ func readFhstatusStatus(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeFhstatusStatus(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -108,7 +108,7 @@ func writeFhstatusStatus(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const fhstatusStatusEncodedSizeBytes = 4
@@ -142,13 +142,13 @@ func (m *Fhstatus_0) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fhstatus_0) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 32
-	return
+	return nTotal
 }
 
 type Fhstatus_default struct {
@@ -172,12 +172,12 @@ func (m *Fhstatus_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fhstatus_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 const MNTPATHLEN = 1024
@@ -198,7 +198,7 @@ func ReadFhandle3(r io.Reader) (m []byte, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFhandle3(w io.Writer, m []byte) (nTotal int64, err error) {
@@ -209,12 +209,12 @@ func WriteFhandle3(w io.Writer, m []byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFhandle3EncodedSizeBytes(m []byte) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "dirpath".
@@ -229,7 +229,7 @@ func ReadDirpath(r io.Reader) (m string, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteDirpath(w io.Writer, m string) (nTotal int64, err error) {
@@ -240,12 +240,12 @@ func WriteDirpath(w io.Writer, m string) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetDirpathEncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "name".
@@ -260,7 +260,7 @@ func ReadName(r io.Reader) (m string, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteName(w io.Writer, m string) (nTotal int64, err error) {
@@ -271,12 +271,12 @@ func WriteName(w io.Writer, m string) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetNameEncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "mountstat3".
@@ -293,7 +293,7 @@ func (mParent *Mountstat3) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m Mountstat3) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -304,7 +304,7 @@ func (m Mountstat3) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Mountstat3EncodedSizeBytes = 4
@@ -667,7 +667,7 @@ func (m *Mountres3Ok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mountres3Ok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -700,7 +700,7 @@ func (m *Mountres3Ok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mountres3Ok) GetEncodedSizeBytes() (nTotal int) {
@@ -712,7 +712,7 @@ func (m *Mountres3Ok) GetEncodedSizeBytes() (nTotal int) {
 		m := m.AuthFlavors
 		nTotal += 4 + 4*len(m)
 	}
-	return
+	return nTotal
 }
 
 // Type definition "mountres3".
@@ -761,7 +761,7 @@ func ReadMountres3(r io.Reader) (m Mountres3, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readMountres3FhsStatus(r io.Reader) (m Mountstat3, nTotal int64, err error) {
@@ -772,7 +772,7 @@ func readMountres3FhsStatus(r io.Reader) (m Mountstat3, nTotal int64, err error)
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeMountres3FhsStatus(w io.Writer, m Mountstat3) (nTotal int64, err error) {
@@ -783,7 +783,7 @@ func writeMountres3FhsStatus(w io.Writer, m Mountstat3) (nTotal int64, err error
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const mountres3FhsStatusEncodedSizeBytes = 4
@@ -817,7 +817,7 @@ func (m *Mountres3_MNT3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mountres3_MNT3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -826,7 +826,7 @@ func (m *Mountres3_MNT3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Mountinfo
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Mountres3_default struct {
@@ -850,12 +850,12 @@ func (m *Mountres3_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mountres3_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "mountlist".
@@ -881,7 +881,7 @@ func ReadMountlist(r io.Reader) (m *Mountbody, nTotal int64, err error) {
 		*mParent = &m
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteMountlist(w io.Writer, m *Mountbody) (nTotal int64, err error) {
@@ -907,7 +907,7 @@ func WriteMountlist(w io.Writer, m *Mountbody) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetMountlistEncodedSizeBytes(m *Mountbody) (nTotal int) {
@@ -915,7 +915,7 @@ func GetMountlistEncodedSizeBytes(m *Mountbody) (nTotal int) {
 	if m != nil {
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "mountbody".
@@ -970,7 +970,7 @@ func (m *Mountbody) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mountbody) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1015,7 +1015,7 @@ func (m *Mountbody) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mountbody) GetEncodedSizeBytes() (nTotal int) {
@@ -1034,7 +1034,7 @@ func (m *Mountbody) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "groups".
@@ -1060,7 +1060,7 @@ func ReadGroups(r io.Reader) (m *Groupnode, nTotal int64, err error) {
 		*mParent = &m
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteGroups(w io.Writer, m *Groupnode) (nTotal int64, err error) {
@@ -1086,7 +1086,7 @@ func WriteGroups(w io.Writer, m *Groupnode) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetGroupsEncodedSizeBytes(m *Groupnode) (nTotal int) {
@@ -1094,7 +1094,7 @@ func GetGroupsEncodedSizeBytes(m *Groupnode) (nTotal int) {
 	if m != nil {
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "groupnode".
@@ -1138,7 +1138,7 @@ func (m *Groupnode) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Groupnode) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1175,7 +1175,7 @@ func (m *Groupnode) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Groupnode) GetEncodedSizeBytes() (nTotal int) {
@@ -1190,7 +1190,7 @@ func (m *Groupnode) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "exports".
@@ -1216,7 +1216,7 @@ func ReadExports(r io.Reader) (m *Exportnode, nTotal int64, err error) {
 		*mParent = &m
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteExports(w io.Writer, m *Exportnode) (nTotal int64, err error) {
@@ -1242,7 +1242,7 @@ func WriteExports(w io.Writer, m *Exportnode) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetExportsEncodedSizeBytes(m *Exportnode) (nTotal int) {
@@ -1250,7 +1250,7 @@ func GetExportsEncodedSizeBytes(m *Exportnode) (nTotal int) {
 	if m != nil {
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "exportnode".
@@ -1316,7 +1316,7 @@ func (m *Exportnode) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Exportnode) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1376,7 +1376,7 @@ func (m *Exportnode) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Exportnode) GetEncodedSizeBytes() (nTotal int) {
@@ -1398,5 +1398,5 @@ func (m *Exportnode) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }

@@ -30,7 +30,7 @@ func ReadUint64(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteUint64(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -41,7 +41,7 @@ func WriteUint64(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Uint64EncodedSizeBytes = 8
@@ -58,7 +58,7 @@ func ReadInt64(r io.Reader) (m, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteInt64(w io.Writer, m int64) (nTotal int64, err error) {
@@ -69,7 +69,7 @@ func WriteInt64(w io.Writer, m int64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Int64EncodedSizeBytes = 8
@@ -86,7 +86,7 @@ func ReadUint32(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteUint32(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -97,7 +97,7 @@ func WriteUint32(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Uint32EncodedSizeBytes = 4
@@ -114,7 +114,7 @@ func ReadInt32(r io.Reader) (m int32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteInt32(w io.Writer, m int32) (nTotal int64, err error) {
@@ -125,7 +125,7 @@ func WriteInt32(w io.Writer, m int32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Int32EncodedSizeBytes = 4
@@ -142,7 +142,7 @@ func ReadFilename3(r io.Reader) (m string, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFilename3(w io.Writer, m string) (nTotal int64, err error) {
@@ -153,12 +153,12 @@ func WriteFilename3(w io.Writer, m string) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetFilename3EncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "nfspath3".
@@ -173,7 +173,7 @@ func ReadNfspath3(r io.Reader) (m string, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteNfspath3(w io.Writer, m string) (nTotal int64, err error) {
@@ -184,12 +184,12 @@ func WriteNfspath3(w io.Writer, m string) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func GetNfspath3EncodedSizeBytes(m string) (nTotal int) {
 	nTotal += (len(m) + 7) &^ 3
-	return
+	return nTotal
 }
 
 // Type definition "fileid3".
@@ -204,7 +204,7 @@ func ReadFileid3(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteFileid3(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -215,7 +215,7 @@ func WriteFileid3(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fileid3EncodedSizeBytes = 8
@@ -232,7 +232,7 @@ func ReadCookie3(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteCookie3(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -243,7 +243,7 @@ func WriteCookie3(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Cookie3EncodedSizeBytes = 8
@@ -260,7 +260,7 @@ func ReadCookieverf3(r io.Reader, m *[8]byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteCookieverf3(w io.Writer, m *[8]byte) (nTotal int64, err error) {
@@ -271,7 +271,7 @@ func WriteCookieverf3(w io.Writer, m *[8]byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Cookieverf3EncodedSizeBytes = 8
@@ -288,7 +288,7 @@ func ReadCreateverf3(r io.Reader, m *[8]byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteCreateverf3(w io.Writer, m *[8]byte) (nTotal int64, err error) {
@@ -299,7 +299,7 @@ func WriteCreateverf3(w io.Writer, m *[8]byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Createverf3EncodedSizeBytes = 8
@@ -316,7 +316,7 @@ func ReadWriteverf3(r io.Reader, m *[8]byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func WriteWriteverf3(w io.Writer, m *[8]byte) (nTotal int64, err error) {
@@ -327,7 +327,7 @@ func WriteWriteverf3(w io.Writer, m *[8]byte) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Writeverf3EncodedSizeBytes = 8
@@ -344,7 +344,7 @@ func ReadUid3(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteUid3(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -355,7 +355,7 @@ func WriteUid3(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Uid3EncodedSizeBytes = 4
@@ -372,7 +372,7 @@ func ReadGid3(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteGid3(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -383,7 +383,7 @@ func WriteGid3(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Gid3EncodedSizeBytes = 4
@@ -400,7 +400,7 @@ func ReadSize3(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteSize3(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -411,7 +411,7 @@ func WriteSize3(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Size3EncodedSizeBytes = 8
@@ -428,7 +428,7 @@ func ReadOffset3(r io.Reader) (m uint64, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteOffset3(w io.Writer, m uint64) (nTotal int64, err error) {
@@ -439,7 +439,7 @@ func WriteOffset3(w io.Writer, m uint64) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Offset3EncodedSizeBytes = 8
@@ -456,7 +456,7 @@ func ReadMode3(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteMode3(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -467,7 +467,7 @@ func WriteMode3(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Mode3EncodedSizeBytes = 4
@@ -484,7 +484,7 @@ func ReadCount3(r io.Reader) (m uint32, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func WriteCount3(w io.Writer, m uint32) (nTotal int64, err error) {
@@ -495,7 +495,7 @@ func WriteCount3(w io.Writer, m uint32) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Count3EncodedSizeBytes = 4
@@ -514,7 +514,7 @@ func (mParent *Nfsstat3) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m Nfsstat3) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -525,7 +525,7 @@ func (m Nfsstat3) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Nfsstat3EncodedSizeBytes = 4
@@ -634,7 +634,7 @@ func (mParent *Ftype3) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m Ftype3) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -645,7 +645,7 @@ func (m Ftype3) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Ftype3EncodedSizeBytes = 4
@@ -704,7 +704,7 @@ func (m *Specdata3) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Specdata3) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -726,7 +726,7 @@ func (m *Specdata3) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Specdata3EncodedSizeBytes = 8
@@ -750,7 +750,7 @@ func (m *NfsFh3) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsFh3) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -764,7 +764,7 @@ func (m *NfsFh3) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *NfsFh3) GetEncodedSizeBytes() (nTotal int) {
@@ -772,7 +772,7 @@ func (m *NfsFh3) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Data
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "nfstime3".
@@ -805,7 +805,7 @@ func (m *Nfstime3) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Nfstime3) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -827,7 +827,7 @@ func (m *Nfstime3) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Nfstime3EncodedSizeBytes = 8
@@ -975,7 +975,7 @@ func (m *Fattr3) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fattr3) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1085,7 +1085,7 @@ func (m *Fattr3) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Fattr3EncodedSizeBytes = 84
@@ -1138,7 +1138,7 @@ func ReadPostOpAttr(r io.Reader) (m PostOpAttr, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readPostOpAttrAttributesFollow(r io.Reader) (m bool, nTotal int64, err error) {
@@ -1149,7 +1149,7 @@ func readPostOpAttrAttributesFollow(r io.Reader) (m bool, nTotal int64, err erro
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writePostOpAttrAttributesFollow(w io.Writer, m bool) (nTotal int64, err error) {
@@ -1160,7 +1160,7 @@ func writePostOpAttrAttributesFollow(w io.Writer, m bool) (nTotal int64, err err
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const postOpAttrAttributesFollowEncodedSizeBytes = 4
@@ -1194,13 +1194,13 @@ func (m *PostOpAttr_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *PostOpAttr_TRUE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 84
-	return
+	return nTotal
 }
 
 type PostOpAttr_FALSE struct{}
@@ -1222,12 +1222,12 @@ func (m *PostOpAttr_FALSE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *PostOpAttr_FALSE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "wcc_attr".
@@ -1267,7 +1267,7 @@ func (m *WccAttr) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *WccAttr) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1297,7 +1297,7 @@ func (m *WccAttr) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const WccAttrEncodedSizeBytes = 24
@@ -1350,7 +1350,7 @@ func ReadPreOpAttr(r io.Reader) (m PreOpAttr, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readPreOpAttrAttributesFollow(r io.Reader) (m bool, nTotal int64, err error) {
@@ -1361,7 +1361,7 @@ func readPreOpAttrAttributesFollow(r io.Reader) (m bool, nTotal int64, err error
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writePreOpAttrAttributesFollow(w io.Writer, m bool) (nTotal int64, err error) {
@@ -1372,7 +1372,7 @@ func writePreOpAttrAttributesFollow(w io.Writer, m bool) (nTotal int64, err erro
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const preOpAttrAttributesFollowEncodedSizeBytes = 4
@@ -1406,13 +1406,13 @@ func (m *PreOpAttr_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *PreOpAttr_TRUE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 24
-	return
+	return nTotal
 }
 
 type PreOpAttr_FALSE struct{}
@@ -1434,12 +1434,12 @@ func (m *PreOpAttr_FALSE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *PreOpAttr_FALSE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "wcc_data".
@@ -1472,7 +1472,7 @@ func (m *WccData) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *WccData) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1494,7 +1494,7 @@ func (m *WccData) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *WccData) GetEncodedSizeBytes() (nTotal int) {
@@ -1506,7 +1506,7 @@ func (m *WccData) GetEncodedSizeBytes() (nTotal int) {
 		m := m.After
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "post_op_fh3".
@@ -1557,7 +1557,7 @@ func ReadPostOpFh3(r io.Reader) (m PostOpFh3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readPostOpFh3HandleFollows(r io.Reader) (m bool, nTotal int64, err error) {
@@ -1568,7 +1568,7 @@ func readPostOpFh3HandleFollows(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writePostOpFh3HandleFollows(w io.Writer, m bool) (nTotal int64, err error) {
@@ -1579,7 +1579,7 @@ func writePostOpFh3HandleFollows(w io.Writer, m bool) (nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const postOpFh3HandleFollowsEncodedSizeBytes = 4
@@ -1613,7 +1613,7 @@ func (m *PostOpFh3_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *PostOpFh3_TRUE) GetEncodedSizeBytes() (nTotal int) {
@@ -1622,7 +1622,7 @@ func (m *PostOpFh3_TRUE) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Handle
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type PostOpFh3_FALSE struct{}
@@ -1644,12 +1644,12 @@ func (m *PostOpFh3_FALSE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *PostOpFh3_FALSE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "time_how".
@@ -1666,7 +1666,7 @@ func (mParent *TimeHow) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m TimeHow) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -1677,7 +1677,7 @@ func (m TimeHow) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const TimeHowEncodedSizeBytes = 4
@@ -1742,7 +1742,7 @@ func ReadSetMode3(r io.Reader) (m SetMode3, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readSetMode3SetIt(r io.Reader) (m bool, nTotal int64, err error) {
@@ -1753,7 +1753,7 @@ func readSetMode3SetIt(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeSetMode3SetIt(w io.Writer, m bool) (nTotal int64, err error) {
@@ -1764,7 +1764,7 @@ func writeSetMode3SetIt(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const setMode3SetItEncodedSizeBytes = 4
@@ -1798,13 +1798,13 @@ func (m *SetMode3_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SetMode3_TRUE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type SetMode3_default struct {
@@ -1828,12 +1828,12 @@ func (m *SetMode3_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SetMode3_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "set_uid3".
@@ -1884,7 +1884,7 @@ func ReadSetUid3(r io.Reader) (m SetUid3, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readSetUid3SetIt(r io.Reader) (m bool, nTotal int64, err error) {
@@ -1895,7 +1895,7 @@ func readSetUid3SetIt(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeSetUid3SetIt(w io.Writer, m bool) (nTotal int64, err error) {
@@ -1906,7 +1906,7 @@ func writeSetUid3SetIt(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const setUid3SetItEncodedSizeBytes = 4
@@ -1940,13 +1940,13 @@ func (m *SetUid3_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SetUid3_TRUE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type SetUid3_default struct {
@@ -1970,12 +1970,12 @@ func (m *SetUid3_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SetUid3_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "set_gid3".
@@ -2026,7 +2026,7 @@ func ReadSetGid3(r io.Reader) (m SetGid3, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readSetGid3SetIt(r io.Reader) (m bool, nTotal int64, err error) {
@@ -2037,7 +2037,7 @@ func readSetGid3SetIt(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeSetGid3SetIt(w io.Writer, m bool) (nTotal int64, err error) {
@@ -2048,7 +2048,7 @@ func writeSetGid3SetIt(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const setGid3SetItEncodedSizeBytes = 4
@@ -2082,13 +2082,13 @@ func (m *SetGid3_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SetGid3_TRUE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 type SetGid3_default struct {
@@ -2112,12 +2112,12 @@ func (m *SetGid3_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SetGid3_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "set_size3".
@@ -2168,7 +2168,7 @@ func ReadSetSize3(r io.Reader) (m SetSize3, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readSetSize3SetIt(r io.Reader) (m bool, nTotal int64, err error) {
@@ -2179,7 +2179,7 @@ func readSetSize3SetIt(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeSetSize3SetIt(w io.Writer, m bool) (nTotal int64, err error) {
@@ -2190,7 +2190,7 @@ func writeSetSize3SetIt(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const setSize3SetItEncodedSizeBytes = 4
@@ -2224,13 +2224,13 @@ func (m *SetSize3_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SetSize3_TRUE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 type SetSize3_default struct {
@@ -2254,12 +2254,12 @@ func (m *SetSize3_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SetSize3_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "set_atime".
@@ -2308,7 +2308,7 @@ func ReadSetAtime(r io.Reader) (m SetAtime, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readSetAtimeSetIt(r io.Reader) (m TimeHow, nTotal int64, err error) {
@@ -2319,7 +2319,7 @@ func readSetAtimeSetIt(r io.Reader) (m TimeHow, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeSetAtimeSetIt(w io.Writer, m TimeHow) (nTotal int64, err error) {
@@ -2330,7 +2330,7 @@ func writeSetAtimeSetIt(w io.Writer, m TimeHow) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const setAtimeSetItEncodedSizeBytes = 4
@@ -2364,13 +2364,13 @@ func (m *SetAtime_SET_TO_CLIENT_TIME) WriteTo(w io.Writer) (nTotal int64, err er
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SetAtime_SET_TO_CLIENT_TIME) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 type SetAtime_default struct {
@@ -2394,12 +2394,12 @@ func (m *SetAtime_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SetAtime_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "set_mtime".
@@ -2448,7 +2448,7 @@ func ReadSetMtime(r io.Reader) (m SetMtime, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readSetMtimeSetIt(r io.Reader) (m TimeHow, nTotal int64, err error) {
@@ -2459,7 +2459,7 @@ func readSetMtimeSetIt(r io.Reader) (m TimeHow, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeSetMtimeSetIt(w io.Writer, m TimeHow) (nTotal int64, err error) {
@@ -2470,7 +2470,7 @@ func writeSetMtimeSetIt(w io.Writer, m TimeHow) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const setMtimeSetItEncodedSizeBytes = 4
@@ -2504,13 +2504,13 @@ func (m *SetMtime_SET_TO_CLIENT_TIME) WriteTo(w io.Writer) (nTotal int64, err er
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SetMtime_SET_TO_CLIENT_TIME) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 type SetMtime_default struct {
@@ -2534,12 +2534,12 @@ func (m *SetMtime_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *SetMtime_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "sattr3".
@@ -2616,7 +2616,7 @@ func (m *Sattr3) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Sattr3) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -2670,7 +2670,7 @@ func (m *Sattr3) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Sattr3) GetEncodedSizeBytes() (nTotal int) {
@@ -2698,7 +2698,7 @@ func (m *Sattr3) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Mtime
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "diropargs3".
@@ -2729,7 +2729,7 @@ func (m *Diropargs3) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Diropargs3) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -2751,7 +2751,7 @@ func (m *Diropargs3) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Diropargs3) GetEncodedSizeBytes() (nTotal int) {
@@ -2763,7 +2763,7 @@ func (m *Diropargs3) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Name
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 const NFS_PROGRAM_PROGRAM_NUMBER uint32 = 100003
@@ -3431,7 +3431,7 @@ func (m *Getattr3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getattr3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -3445,7 +3445,7 @@ func (m *Getattr3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getattr3args) GetEncodedSizeBytes() (nTotal int) {
@@ -3453,7 +3453,7 @@ func (m *Getattr3args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Object
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "GETATTR3resok".
@@ -3473,7 +3473,7 @@ func (m *Getattr3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getattr3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -3487,7 +3487,7 @@ func (m *Getattr3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Getattr3resokEncodedSizeBytes = 84
@@ -3538,7 +3538,7 @@ func ReadGetattr3res(r io.Reader) (m Getattr3res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readGetattr3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -3549,7 +3549,7 @@ func readGetattr3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeGetattr3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -3560,7 +3560,7 @@ func writeGetattr3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const getattr3resStatusEncodedSizeBytes = 4
@@ -3594,13 +3594,13 @@ func (m *Getattr3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getattr3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 84
-	return
+	return nTotal
 }
 
 type Getattr3res_default struct {
@@ -3624,12 +3624,12 @@ func (m *Getattr3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Getattr3res_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "sattrguard3".
@@ -3680,7 +3680,7 @@ func ReadSattrguard3(r io.Reader) (m Sattrguard3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readSattrguard3Check(r io.Reader) (m bool, nTotal int64, err error) {
@@ -3691,7 +3691,7 @@ func readSattrguard3Check(r io.Reader) (m bool, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeSattrguard3Check(w io.Writer, m bool) (nTotal int64, err error) {
@@ -3702,7 +3702,7 @@ func writeSattrguard3Check(w io.Writer, m bool) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const sattrguard3CheckEncodedSizeBytes = 4
@@ -3736,13 +3736,13 @@ func (m *Sattrguard3_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Sattrguard3_TRUE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 type Sattrguard3_FALSE struct{}
@@ -3764,12 +3764,12 @@ func (m *Sattrguard3_FALSE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Sattrguard3_FALSE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "SETATTR3args".
@@ -3809,7 +3809,7 @@ func (m *Setattr3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Setattr3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -3839,7 +3839,7 @@ func (m *Setattr3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Setattr3args) GetEncodedSizeBytes() (nTotal int) {
@@ -3855,7 +3855,7 @@ func (m *Setattr3args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Guard
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "SETATTR3resok".
@@ -3875,7 +3875,7 @@ func (m *Setattr3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Setattr3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -3889,7 +3889,7 @@ func (m *Setattr3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Setattr3resok) GetEncodedSizeBytes() (nTotal int) {
@@ -3897,7 +3897,7 @@ func (m *Setattr3resok) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.ObjWcc
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "SETATTR3resfail".
@@ -3917,7 +3917,7 @@ func (m *Setattr3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Setattr3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -3931,7 +3931,7 @@ func (m *Setattr3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Setattr3resfail) GetEncodedSizeBytes() (nTotal int) {
@@ -3939,7 +3939,7 @@ func (m *Setattr3resfail) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.ObjWcc
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "SETATTR3res".
@@ -3995,7 +3995,7 @@ func ReadSetattr3res(r io.Reader) (m Setattr3res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readSetattr3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -4006,7 +4006,7 @@ func readSetattr3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeSetattr3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -4017,7 +4017,7 @@ func writeSetattr3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const setattr3resStatusEncodedSizeBytes = 4
@@ -4051,7 +4051,7 @@ func (m *Setattr3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Setattr3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -4060,7 +4060,7 @@ func (m *Setattr3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Setattr3res_default struct {
@@ -4093,7 +4093,7 @@ func (m *Setattr3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Setattr3res_default) GetEncodedSizeBytes() (nTotal int) {
@@ -4102,7 +4102,7 @@ func (m *Setattr3res_default) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resfail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "LOOKUP3args".
@@ -4122,7 +4122,7 @@ func (m *Lookup3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lookup3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -4136,7 +4136,7 @@ func (m *Lookup3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lookup3args) GetEncodedSizeBytes() (nTotal int) {
@@ -4144,7 +4144,7 @@ func (m *Lookup3args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.What
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "LOOKUP3resok".
@@ -4186,7 +4186,7 @@ func (m *Lookup3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lookup3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -4216,7 +4216,7 @@ func (m *Lookup3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lookup3resok) GetEncodedSizeBytes() (nTotal int) {
@@ -4232,7 +4232,7 @@ func (m *Lookup3resok) GetEncodedSizeBytes() (nTotal int) {
 		m := m.DirAttributes
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "LOOKUP3resfail".
@@ -4254,7 +4254,7 @@ func (m *Lookup3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lookup3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -4268,7 +4268,7 @@ func (m *Lookup3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lookup3resfail) GetEncodedSizeBytes() (nTotal int) {
@@ -4276,7 +4276,7 @@ func (m *Lookup3resfail) GetEncodedSizeBytes() (nTotal int) {
 		m := m.DirAttributes
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "LOOKUP3res".
@@ -4332,7 +4332,7 @@ func ReadLookup3res(r io.Reader) (m Lookup3res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readLookup3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -4343,7 +4343,7 @@ func readLookup3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeLookup3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -4354,7 +4354,7 @@ func writeLookup3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const lookup3resStatusEncodedSizeBytes = 4
@@ -4388,7 +4388,7 @@ func (m *Lookup3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lookup3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -4397,7 +4397,7 @@ func (m *Lookup3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Lookup3res_default struct {
@@ -4430,7 +4430,7 @@ func (m *Lookup3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Lookup3res_default) GetEncodedSizeBytes() (nTotal int) {
@@ -4439,7 +4439,7 @@ func (m *Lookup3res_default) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resfail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 const ACCESS3_READ = 1
@@ -4482,7 +4482,7 @@ func (m *Access3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Access3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -4504,7 +4504,7 @@ func (m *Access3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Access3args) GetEncodedSizeBytes() (nTotal int) {
@@ -4513,7 +4513,7 @@ func (m *Access3args) GetEncodedSizeBytes() (nTotal int) {
 		nTotal += m.GetEncodedSizeBytes()
 	}
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "ACCESS3resok".
@@ -4546,7 +4546,7 @@ func (m *Access3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Access3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -4568,7 +4568,7 @@ func (m *Access3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Access3resok) GetEncodedSizeBytes() (nTotal int) {
@@ -4577,7 +4577,7 @@ func (m *Access3resok) GetEncodedSizeBytes() (nTotal int) {
 		nTotal += m.GetEncodedSizeBytes()
 	}
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "ACCESS3resfail".
@@ -4599,7 +4599,7 @@ func (m *Access3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Access3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -4613,7 +4613,7 @@ func (m *Access3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Access3resfail) GetEncodedSizeBytes() (nTotal int) {
@@ -4621,7 +4621,7 @@ func (m *Access3resfail) GetEncodedSizeBytes() (nTotal int) {
 		m := m.ObjAttributes
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "ACCESS3res".
@@ -4677,7 +4677,7 @@ func ReadAccess3res(r io.Reader) (m Access3res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readAccess3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -4688,7 +4688,7 @@ func readAccess3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeAccess3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -4699,7 +4699,7 @@ func writeAccess3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const access3resStatusEncodedSizeBytes = 4
@@ -4733,7 +4733,7 @@ func (m *Access3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Access3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -4742,7 +4742,7 @@ func (m *Access3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Access3res_default struct {
@@ -4775,7 +4775,7 @@ func (m *Access3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Access3res_default) GetEncodedSizeBytes() (nTotal int) {
@@ -4784,7 +4784,7 @@ func (m *Access3res_default) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resfail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "READLINK3args".
@@ -4804,7 +4804,7 @@ func (m *Readlink3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readlink3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -4818,7 +4818,7 @@ func (m *Readlink3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readlink3args) GetEncodedSizeBytes() (nTotal int) {
@@ -4826,7 +4826,7 @@ func (m *Readlink3args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Symlink
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "READLINK3resok".
@@ -4859,7 +4859,7 @@ func (m *Readlink3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readlink3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -4881,7 +4881,7 @@ func (m *Readlink3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readlink3resok) GetEncodedSizeBytes() (nTotal int) {
@@ -4893,7 +4893,7 @@ func (m *Readlink3resok) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Data
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "READLINK3resfail".
@@ -4915,7 +4915,7 @@ func (m *Readlink3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readlink3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -4929,7 +4929,7 @@ func (m *Readlink3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readlink3resfail) GetEncodedSizeBytes() (nTotal int) {
@@ -4937,7 +4937,7 @@ func (m *Readlink3resfail) GetEncodedSizeBytes() (nTotal int) {
 		m := m.SymlinkAttributes
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "READLINK3res".
@@ -4993,7 +4993,7 @@ func ReadReadlink3res(r io.Reader) (m Readlink3res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readReadlink3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -5004,7 +5004,7 @@ func readReadlink3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeReadlink3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -5015,7 +5015,7 @@ func writeReadlink3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const readlink3resStatusEncodedSizeBytes = 4
@@ -5049,7 +5049,7 @@ func (m *Readlink3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readlink3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -5058,7 +5058,7 @@ func (m *Readlink3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Readlink3res_default struct {
@@ -5091,7 +5091,7 @@ func (m *Readlink3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readlink3res_default) GetEncodedSizeBytes() (nTotal int) {
@@ -5100,7 +5100,7 @@ func (m *Readlink3res_default) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resfail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "READ3args".
@@ -5142,7 +5142,7 @@ func (m *Read3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Read3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -5172,7 +5172,7 @@ func (m *Read3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Read3args) GetEncodedSizeBytes() (nTotal int) {
@@ -5182,7 +5182,7 @@ func (m *Read3args) GetEncodedSizeBytes() (nTotal int) {
 	}
 	nTotal += 8
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "READ3resok".
@@ -5237,7 +5237,7 @@ func (m *Read3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Read3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -5275,7 +5275,7 @@ func (m *Read3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Read3resok) GetEncodedSizeBytes() (nTotal int) {
@@ -5289,7 +5289,7 @@ func (m *Read3resok) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Data
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "READ3resfail".
@@ -5311,7 +5311,7 @@ func (m *Read3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Read3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -5325,7 +5325,7 @@ func (m *Read3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Read3resfail) GetEncodedSizeBytes() (nTotal int) {
@@ -5333,7 +5333,7 @@ func (m *Read3resfail) GetEncodedSizeBytes() (nTotal int) {
 		m := m.FileAttributes
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "READ3res".
@@ -5389,7 +5389,7 @@ func ReadRead3res(r io.Reader) (m Read3res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readRead3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -5400,7 +5400,7 @@ func readRead3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeRead3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -5411,7 +5411,7 @@ func writeRead3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const read3resStatusEncodedSizeBytes = 4
@@ -5445,7 +5445,7 @@ func (m *Read3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Read3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -5454,7 +5454,7 @@ func (m *Read3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Read3res_default struct {
@@ -5487,7 +5487,7 @@ func (m *Read3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Read3res_default) GetEncodedSizeBytes() (nTotal int) {
@@ -5496,7 +5496,7 @@ func (m *Read3res_default) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resfail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "stable_how".
@@ -5513,7 +5513,7 @@ func (mParent *StableHow) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m StableHow) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -5524,7 +5524,7 @@ func (m StableHow) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const StableHowEncodedSizeBytes = 4
@@ -5602,7 +5602,7 @@ func (m *Write3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Write3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -5648,7 +5648,7 @@ func (m *Write3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Write3args) GetEncodedSizeBytes() (nTotal int) {
@@ -5663,7 +5663,7 @@ func (m *Write3args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.Data
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "WRITE3resok".
@@ -5714,7 +5714,7 @@ func (m *Write3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Write3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -5752,7 +5752,7 @@ func (m *Write3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Write3resok) GetEncodedSizeBytes() (nTotal int) {
@@ -5763,7 +5763,7 @@ func (m *Write3resok) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 // Type definition "WRITE3resfail".
@@ -5783,7 +5783,7 @@ func (m *Write3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Write3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -5797,7 +5797,7 @@ func (m *Write3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Write3resfail) GetEncodedSizeBytes() (nTotal int) {
@@ -5805,7 +5805,7 @@ func (m *Write3resfail) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.FileWcc
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "WRITE3res".
@@ -5861,7 +5861,7 @@ func ReadWrite3res(r io.Reader) (m Write3res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readWrite3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -5872,7 +5872,7 @@ func readWrite3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeWrite3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -5883,7 +5883,7 @@ func writeWrite3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const write3resStatusEncodedSizeBytes = 4
@@ -5917,7 +5917,7 @@ func (m *Write3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Write3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -5926,7 +5926,7 @@ func (m *Write3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Write3res_default struct {
@@ -5959,7 +5959,7 @@ func (m *Write3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Write3res_default) GetEncodedSizeBytes() (nTotal int) {
@@ -5968,7 +5968,7 @@ func (m *Write3res_default) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resfail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "createmode3".
@@ -5985,7 +5985,7 @@ func (mParent *Createmode3) ReadFrom(r io.Reader) (nTotal int64, err error) {
 	}
 	*mParent = m
 done:
-	return
+	return nTotal, err
 }
 
 func (m Createmode3) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -5996,7 +5996,7 @@ func (m Createmode3) WriteTo(w io.Writer) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const Createmode3EncodedSizeBytes = 4
@@ -6082,7 +6082,7 @@ func ReadCreatehow3(r io.Reader) (m Createhow3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readCreatehow3Mode(r io.Reader) (m Createmode3, nTotal int64, err error) {
@@ -6093,7 +6093,7 @@ func readCreatehow3Mode(r io.Reader) (m Createmode3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeCreatehow3Mode(w io.Writer, m Createmode3) (nTotal int64, err error) {
@@ -6104,7 +6104,7 @@ func writeCreatehow3Mode(w io.Writer, m Createmode3) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const createhow3ModeEncodedSizeBytes = 4
@@ -6138,7 +6138,7 @@ func (m *Createhow3_UNCHECKED) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Createhow3_UNCHECKED) GetEncodedSizeBytes() (nTotal int) {
@@ -6147,7 +6147,7 @@ func (m *Createhow3_UNCHECKED) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.ObjAttributes
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Createhow3_GUARDED struct {
@@ -6179,7 +6179,7 @@ func (m *Createhow3_GUARDED) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Createhow3_GUARDED) GetEncodedSizeBytes() (nTotal int) {
@@ -6188,7 +6188,7 @@ func (m *Createhow3_GUARDED) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.ObjAttributes
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Createhow3_EXCLUSIVE struct {
@@ -6220,13 +6220,13 @@ func (m *Createhow3_EXCLUSIVE) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Createhow3_EXCLUSIVE) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 8
-	return
+	return nTotal
 }
 
 // Type definition "CREATE3args".
@@ -6257,7 +6257,7 @@ func (m *Create3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Create3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -6279,7 +6279,7 @@ func (m *Create3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Create3args) GetEncodedSizeBytes() (nTotal int) {
@@ -6291,7 +6291,7 @@ func (m *Create3args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.How
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CREATE3resok".
@@ -6333,7 +6333,7 @@ func (m *Create3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Create3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -6363,7 +6363,7 @@ func (m *Create3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Create3resok) GetEncodedSizeBytes() (nTotal int) {
@@ -6379,7 +6379,7 @@ func (m *Create3resok) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.DirWcc
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CREATE3resfail".
@@ -6399,7 +6399,7 @@ func (m *Create3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Create3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -6413,7 +6413,7 @@ func (m *Create3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Create3resfail) GetEncodedSizeBytes() (nTotal int) {
@@ -6421,7 +6421,7 @@ func (m *Create3resfail) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.DirWcc
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "CREATE3res".
@@ -6477,7 +6477,7 @@ func ReadCreate3res(r io.Reader) (m Create3res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readCreate3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -6488,7 +6488,7 @@ func readCreate3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeCreate3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -6499,7 +6499,7 @@ func writeCreate3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const create3resStatusEncodedSizeBytes = 4
@@ -6533,7 +6533,7 @@ func (m *Create3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Create3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -6542,7 +6542,7 @@ func (m *Create3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Create3res_default struct {
@@ -6575,7 +6575,7 @@ func (m *Create3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Create3res_default) GetEncodedSizeBytes() (nTotal int) {
@@ -6584,7 +6584,7 @@ func (m *Create3res_default) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resfail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "MKDIR3args".
@@ -6613,7 +6613,7 @@ func (m *Mkdir3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mkdir3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -6635,7 +6635,7 @@ func (m *Mkdir3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mkdir3args) GetEncodedSizeBytes() (nTotal int) {
@@ -6647,7 +6647,7 @@ func (m *Mkdir3args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Attributes
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "MKDIR3resok".
@@ -6689,7 +6689,7 @@ func (m *Mkdir3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mkdir3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -6719,7 +6719,7 @@ func (m *Mkdir3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mkdir3resok) GetEncodedSizeBytes() (nTotal int) {
@@ -6735,7 +6735,7 @@ func (m *Mkdir3resok) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.DirWcc
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "MKDIR3resfail".
@@ -6755,7 +6755,7 @@ func (m *Mkdir3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mkdir3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -6769,7 +6769,7 @@ func (m *Mkdir3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mkdir3resfail) GetEncodedSizeBytes() (nTotal int) {
@@ -6777,7 +6777,7 @@ func (m *Mkdir3resfail) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.DirWcc
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "MKDIR3res".
@@ -6833,7 +6833,7 @@ func ReadMkdir3res(r io.Reader) (m Mkdir3res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readMkdir3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -6844,7 +6844,7 @@ func readMkdir3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeMkdir3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -6855,7 +6855,7 @@ func writeMkdir3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const mkdir3resStatusEncodedSizeBytes = 4
@@ -6889,7 +6889,7 @@ func (m *Mkdir3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mkdir3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -6898,7 +6898,7 @@ func (m *Mkdir3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Mkdir3res_default struct {
@@ -6931,7 +6931,7 @@ func (m *Mkdir3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mkdir3res_default) GetEncodedSizeBytes() (nTotal int) {
@@ -6940,7 +6940,7 @@ func (m *Mkdir3res_default) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resfail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "symlinkdata3".
@@ -6971,7 +6971,7 @@ func (m *Symlinkdata3) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Symlinkdata3) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -6993,7 +6993,7 @@ func (m *Symlinkdata3) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Symlinkdata3) GetEncodedSizeBytes() (nTotal int) {
@@ -7005,7 +7005,7 @@ func (m *Symlinkdata3) GetEncodedSizeBytes() (nTotal int) {
 		m := m.SymlinkData
 		nTotal += (len(m) + 7) &^ 3
 	}
-	return
+	return nTotal
 }
 
 // Type definition "SYMLINK3args".
@@ -7034,7 +7034,7 @@ func (m *Symlink3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Symlink3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -7056,7 +7056,7 @@ func (m *Symlink3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Symlink3args) GetEncodedSizeBytes() (nTotal int) {
@@ -7068,7 +7068,7 @@ func (m *Symlink3args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Symlink
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "SYMLINK3resok".
@@ -7110,7 +7110,7 @@ func (m *Symlink3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Symlink3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -7140,7 +7140,7 @@ func (m *Symlink3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Symlink3resok) GetEncodedSizeBytes() (nTotal int) {
@@ -7156,7 +7156,7 @@ func (m *Symlink3resok) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.DirWcc
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "SYMLINK3resfail".
@@ -7176,7 +7176,7 @@ func (m *Symlink3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Symlink3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -7190,7 +7190,7 @@ func (m *Symlink3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Symlink3resfail) GetEncodedSizeBytes() (nTotal int) {
@@ -7198,7 +7198,7 @@ func (m *Symlink3resfail) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.DirWcc
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "SYMLINK3res".
@@ -7254,7 +7254,7 @@ func ReadSymlink3res(r io.Reader) (m Symlink3res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readSymlink3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -7265,7 +7265,7 @@ func readSymlink3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeSymlink3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -7276,7 +7276,7 @@ func writeSymlink3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const symlink3resStatusEncodedSizeBytes = 4
@@ -7310,7 +7310,7 @@ func (m *Symlink3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Symlink3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -7319,7 +7319,7 @@ func (m *Symlink3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Symlink3res_default struct {
@@ -7352,7 +7352,7 @@ func (m *Symlink3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Symlink3res_default) GetEncodedSizeBytes() (nTotal int) {
@@ -7361,7 +7361,7 @@ func (m *Symlink3res_default) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resfail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "devicedata3".
@@ -7390,7 +7390,7 @@ func (m *Devicedata3) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Devicedata3) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -7412,7 +7412,7 @@ func (m *Devicedata3) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Devicedata3) GetEncodedSizeBytes() (nTotal int) {
@@ -7421,7 +7421,7 @@ func (m *Devicedata3) GetEncodedSizeBytes() (nTotal int) {
 		nTotal += m.GetEncodedSizeBytes()
 	}
 	nTotal += 8
-	return
+	return nTotal
 }
 
 // Type definition "mknoddata3".
@@ -7512,7 +7512,7 @@ func ReadMknoddata3(r io.Reader) (m Mknoddata3, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readMknoddata3Type(r io.Reader) (m Ftype3, nTotal int64, err error) {
@@ -7523,7 +7523,7 @@ func readMknoddata3Type(r io.Reader) (m Ftype3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeMknoddata3Type(w io.Writer, m Ftype3) (nTotal int64, err error) {
@@ -7534,7 +7534,7 @@ func writeMknoddata3Type(w io.Writer, m Ftype3) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const mknoddata3TypeEncodedSizeBytes = 4
@@ -7568,7 +7568,7 @@ func (m *Mknoddata3_NF3CHR) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mknoddata3_NF3CHR) GetEncodedSizeBytes() (nTotal int) {
@@ -7577,7 +7577,7 @@ func (m *Mknoddata3_NF3CHR) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Device
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Mknoddata3_NF3BLK struct {
@@ -7609,7 +7609,7 @@ func (m *Mknoddata3_NF3BLK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mknoddata3_NF3BLK) GetEncodedSizeBytes() (nTotal int) {
@@ -7618,7 +7618,7 @@ func (m *Mknoddata3_NF3BLK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Device
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Mknoddata3_NF3SOCK struct {
@@ -7650,7 +7650,7 @@ func (m *Mknoddata3_NF3SOCK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mknoddata3_NF3SOCK) GetEncodedSizeBytes() (nTotal int) {
@@ -7659,7 +7659,7 @@ func (m *Mknoddata3_NF3SOCK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.PipeAttributes
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Mknoddata3_NF3FIFO struct {
@@ -7691,7 +7691,7 @@ func (m *Mknoddata3_NF3FIFO) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mknoddata3_NF3FIFO) GetEncodedSizeBytes() (nTotal int) {
@@ -7700,7 +7700,7 @@ func (m *Mknoddata3_NF3FIFO) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.PipeAttributes
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Mknoddata3_default struct {
@@ -7724,12 +7724,12 @@ func (m *Mknoddata3_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mknoddata3_default) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "MKNOD3args".
@@ -7760,7 +7760,7 @@ func (m *Mknod3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mknod3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -7782,7 +7782,7 @@ func (m *Mknod3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mknod3args) GetEncodedSizeBytes() (nTotal int) {
@@ -7794,7 +7794,7 @@ func (m *Mknod3args) GetEncodedSizeBytes() (nTotal int) {
 		m := m.What
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "MKNOD3resok".
@@ -7836,7 +7836,7 @@ func (m *Mknod3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mknod3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -7866,7 +7866,7 @@ func (m *Mknod3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mknod3resok) GetEncodedSizeBytes() (nTotal int) {
@@ -7882,7 +7882,7 @@ func (m *Mknod3resok) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.DirWcc
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "MKNOD3resfail".
@@ -7902,7 +7902,7 @@ func (m *Mknod3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mknod3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -7916,7 +7916,7 @@ func (m *Mknod3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mknod3resfail) GetEncodedSizeBytes() (nTotal int) {
@@ -7924,7 +7924,7 @@ func (m *Mknod3resfail) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.DirWcc
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "MKNOD3res".
@@ -7980,7 +7980,7 @@ func ReadMknod3res(r io.Reader) (m Mknod3res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readMknod3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -7991,7 +7991,7 @@ func readMknod3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeMknod3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -8002,7 +8002,7 @@ func writeMknod3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const mknod3resStatusEncodedSizeBytes = 4
@@ -8036,7 +8036,7 @@ func (m *Mknod3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mknod3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -8045,7 +8045,7 @@ func (m *Mknod3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Mknod3res_default struct {
@@ -8078,7 +8078,7 @@ func (m *Mknod3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Mknod3res_default) GetEncodedSizeBytes() (nTotal int) {
@@ -8087,7 +8087,7 @@ func (m *Mknod3res_default) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resfail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "REMOVE3args".
@@ -8107,7 +8107,7 @@ func (m *Remove3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Remove3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8121,7 +8121,7 @@ func (m *Remove3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Remove3args) GetEncodedSizeBytes() (nTotal int) {
@@ -8129,7 +8129,7 @@ func (m *Remove3args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Object
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "REMOVE3resok".
@@ -8149,7 +8149,7 @@ func (m *Remove3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Remove3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8163,7 +8163,7 @@ func (m *Remove3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Remove3resok) GetEncodedSizeBytes() (nTotal int) {
@@ -8171,7 +8171,7 @@ func (m *Remove3resok) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.DirWcc
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "REMOVE3resfail".
@@ -8191,7 +8191,7 @@ func (m *Remove3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Remove3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8205,7 +8205,7 @@ func (m *Remove3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Remove3resfail) GetEncodedSizeBytes() (nTotal int) {
@@ -8213,7 +8213,7 @@ func (m *Remove3resfail) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.DirWcc
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "REMOVE3res".
@@ -8269,7 +8269,7 @@ func ReadRemove3res(r io.Reader) (m Remove3res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readRemove3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -8280,7 +8280,7 @@ func readRemove3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeRemove3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -8291,7 +8291,7 @@ func writeRemove3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const remove3resStatusEncodedSizeBytes = 4
@@ -8325,7 +8325,7 @@ func (m *Remove3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Remove3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -8334,7 +8334,7 @@ func (m *Remove3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Remove3res_default struct {
@@ -8367,7 +8367,7 @@ func (m *Remove3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Remove3res_default) GetEncodedSizeBytes() (nTotal int) {
@@ -8376,7 +8376,7 @@ func (m *Remove3res_default) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resfail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "RMDIR3args".
@@ -8396,7 +8396,7 @@ func (m *Rmdir3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rmdir3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8410,7 +8410,7 @@ func (m *Rmdir3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rmdir3args) GetEncodedSizeBytes() (nTotal int) {
@@ -8418,7 +8418,7 @@ func (m *Rmdir3args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Object
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "RMDIR3resok".
@@ -8438,7 +8438,7 @@ func (m *Rmdir3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rmdir3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8452,7 +8452,7 @@ func (m *Rmdir3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rmdir3resok) GetEncodedSizeBytes() (nTotal int) {
@@ -8460,7 +8460,7 @@ func (m *Rmdir3resok) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.DirWcc
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "RMDIR3resfail".
@@ -8480,7 +8480,7 @@ func (m *Rmdir3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rmdir3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8494,7 +8494,7 @@ func (m *Rmdir3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rmdir3resfail) GetEncodedSizeBytes() (nTotal int) {
@@ -8502,7 +8502,7 @@ func (m *Rmdir3resfail) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.DirWcc
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "RMDIR3res".
@@ -8558,7 +8558,7 @@ func ReadRmdir3res(r io.Reader) (m Rmdir3res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readRmdir3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -8569,7 +8569,7 @@ func readRmdir3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeRmdir3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -8580,7 +8580,7 @@ func writeRmdir3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const rmdir3resStatusEncodedSizeBytes = 4
@@ -8614,7 +8614,7 @@ func (m *Rmdir3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rmdir3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -8623,7 +8623,7 @@ func (m *Rmdir3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Rmdir3res_default struct {
@@ -8656,7 +8656,7 @@ func (m *Rmdir3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rmdir3res_default) GetEncodedSizeBytes() (nTotal int) {
@@ -8665,7 +8665,7 @@ func (m *Rmdir3res_default) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resfail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "RENAME3args".
@@ -8694,7 +8694,7 @@ func (m *Rename3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rename3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8716,7 +8716,7 @@ func (m *Rename3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rename3args) GetEncodedSizeBytes() (nTotal int) {
@@ -8728,7 +8728,7 @@ func (m *Rename3args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.To
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "RENAME3resok".
@@ -8757,7 +8757,7 @@ func (m *Rename3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rename3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8779,7 +8779,7 @@ func (m *Rename3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rename3resok) GetEncodedSizeBytes() (nTotal int) {
@@ -8791,7 +8791,7 @@ func (m *Rename3resok) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.TodirWcc
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "RENAME3resfail".
@@ -8820,7 +8820,7 @@ func (m *Rename3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rename3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -8842,7 +8842,7 @@ func (m *Rename3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rename3resfail) GetEncodedSizeBytes() (nTotal int) {
@@ -8854,7 +8854,7 @@ func (m *Rename3resfail) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.TodirWcc
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "RENAME3res".
@@ -8910,7 +8910,7 @@ func ReadRename3res(r io.Reader) (m Rename3res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readRename3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -8921,7 +8921,7 @@ func readRename3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeRename3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -8932,7 +8932,7 @@ func writeRename3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const rename3resStatusEncodedSizeBytes = 4
@@ -8966,7 +8966,7 @@ func (m *Rename3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rename3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -8975,7 +8975,7 @@ func (m *Rename3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Rename3res_default struct {
@@ -9008,7 +9008,7 @@ func (m *Rename3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Rename3res_default) GetEncodedSizeBytes() (nTotal int) {
@@ -9017,7 +9017,7 @@ func (m *Rename3res_default) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resfail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "LINK3args".
@@ -9046,7 +9046,7 @@ func (m *Link3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Link3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -9068,7 +9068,7 @@ func (m *Link3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Link3args) GetEncodedSizeBytes() (nTotal int) {
@@ -9080,7 +9080,7 @@ func (m *Link3args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Link
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "LINK3resok".
@@ -9111,7 +9111,7 @@ func (m *Link3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Link3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -9133,7 +9133,7 @@ func (m *Link3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Link3resok) GetEncodedSizeBytes() (nTotal int) {
@@ -9145,7 +9145,7 @@ func (m *Link3resok) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.LinkdirWcc
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "LINK3resfail".
@@ -9176,7 +9176,7 @@ func (m *Link3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Link3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -9198,7 +9198,7 @@ func (m *Link3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Link3resfail) GetEncodedSizeBytes() (nTotal int) {
@@ -9210,7 +9210,7 @@ func (m *Link3resfail) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.LinkdirWcc
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "LINK3res".
@@ -9266,7 +9266,7 @@ func ReadLink3res(r io.Reader) (m Link3res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readLink3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -9277,7 +9277,7 @@ func readLink3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeLink3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -9288,7 +9288,7 @@ func writeLink3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const link3resStatusEncodedSizeBytes = 4
@@ -9322,7 +9322,7 @@ func (m *Link3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Link3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -9331,7 +9331,7 @@ func (m *Link3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Link3res_default struct {
@@ -9364,7 +9364,7 @@ func (m *Link3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Link3res_default) GetEncodedSizeBytes() (nTotal int) {
@@ -9373,7 +9373,7 @@ func (m *Link3res_default) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resfail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "READDIR3args".
@@ -9424,7 +9424,7 @@ func (m *Readdir3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdir3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -9462,7 +9462,7 @@ func (m *Readdir3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdir3args) GetEncodedSizeBytes() (nTotal int) {
@@ -9473,7 +9473,7 @@ func (m *Readdir3args) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 8
 	nTotal += 8
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "entry3".
@@ -9539,7 +9539,7 @@ func (m *Entry3) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Entry3) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -9592,7 +9592,7 @@ func (m *Entry3) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Entry3) GetEncodedSizeBytes() (nTotal int) {
@@ -9609,7 +9609,7 @@ func (m *Entry3) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "dirlist3".
@@ -9653,7 +9653,7 @@ func (m *Dirlist3) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Dirlist3) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -9690,7 +9690,7 @@ func (m *Dirlist3) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Dirlist3) GetEncodedSizeBytes() (nTotal int) {
@@ -9702,7 +9702,7 @@ func (m *Dirlist3) GetEncodedSizeBytes() (nTotal int) {
 		}
 	}
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "READDIR3resok".
@@ -9742,7 +9742,7 @@ func (m *Readdir3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdir3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -9772,7 +9772,7 @@ func (m *Readdir3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdir3resok) GetEncodedSizeBytes() (nTotal int) {
@@ -9785,7 +9785,7 @@ func (m *Readdir3resok) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Reply
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "READDIR3resfail".
@@ -9807,7 +9807,7 @@ func (m *Readdir3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdir3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -9821,7 +9821,7 @@ func (m *Readdir3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdir3resfail) GetEncodedSizeBytes() (nTotal int) {
@@ -9829,7 +9829,7 @@ func (m *Readdir3resfail) GetEncodedSizeBytes() (nTotal int) {
 		m := m.DirAttributes
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "READDIR3res".
@@ -9885,7 +9885,7 @@ func ReadReaddir3res(r io.Reader) (m Readdir3res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readReaddir3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -9896,7 +9896,7 @@ func readReaddir3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeReaddir3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -9907,7 +9907,7 @@ func writeReaddir3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const readdir3resStatusEncodedSizeBytes = 4
@@ -9941,7 +9941,7 @@ func (m *Readdir3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdir3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -9950,7 +9950,7 @@ func (m *Readdir3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Readdir3res_default struct {
@@ -9983,7 +9983,7 @@ func (m *Readdir3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdir3res_default) GetEncodedSizeBytes() (nTotal int) {
@@ -9992,7 +9992,7 @@ func (m *Readdir3res_default) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resfail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "READDIRPLUS3args".
@@ -10054,7 +10054,7 @@ func (m *Readdirplus3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdirplus3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -10100,7 +10100,7 @@ func (m *Readdirplus3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdirplus3args) GetEncodedSizeBytes() (nTotal int) {
@@ -10112,7 +10112,7 @@ func (m *Readdirplus3args) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 8
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "entryplus3".
@@ -10200,7 +10200,7 @@ func (m *Entryplus3) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Entryplus3) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -10269,7 +10269,7 @@ func (m *Entryplus3) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Entryplus3) GetEncodedSizeBytes() (nTotal int) {
@@ -10294,7 +10294,7 @@ func (m *Entryplus3) GetEncodedSizeBytes() (nTotal int) {
 			nTotal += m.GetEncodedSizeBytes()
 		}
 	}
-	return
+	return nTotal
 }
 
 // Type definition "dirlistplus3".
@@ -10338,7 +10338,7 @@ func (m *Dirlistplus3) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Dirlistplus3) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -10375,7 +10375,7 @@ func (m *Dirlistplus3) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Dirlistplus3) GetEncodedSizeBytes() (nTotal int) {
@@ -10387,7 +10387,7 @@ func (m *Dirlistplus3) GetEncodedSizeBytes() (nTotal int) {
 		}
 	}
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "READDIRPLUS3resok".
@@ -10427,7 +10427,7 @@ func (m *Readdirplus3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdirplus3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -10457,7 +10457,7 @@ func (m *Readdirplus3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdirplus3resok) GetEncodedSizeBytes() (nTotal int) {
@@ -10470,7 +10470,7 @@ func (m *Readdirplus3resok) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Reply
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "READDIRPLUS3resfail".
@@ -10492,7 +10492,7 @@ func (m *Readdirplus3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdirplus3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -10506,7 +10506,7 @@ func (m *Readdirplus3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdirplus3resfail) GetEncodedSizeBytes() (nTotal int) {
@@ -10514,7 +10514,7 @@ func (m *Readdirplus3resfail) GetEncodedSizeBytes() (nTotal int) {
 		m := m.DirAttributes
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "READDIRPLUS3res".
@@ -10570,7 +10570,7 @@ func ReadReaddirplus3res(r io.Reader) (m Readdirplus3res, nTotal int64, err erro
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readReaddirplus3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -10581,7 +10581,7 @@ func readReaddirplus3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeReaddirplus3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -10592,7 +10592,7 @@ func writeReaddirplus3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err erro
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const readdirplus3resStatusEncodedSizeBytes = 4
@@ -10626,7 +10626,7 @@ func (m *Readdirplus3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdirplus3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -10635,7 +10635,7 @@ func (m *Readdirplus3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Readdirplus3res_default struct {
@@ -10668,7 +10668,7 @@ func (m *Readdirplus3res_default) WriteTo(w io.Writer) (nTotal int64, err error)
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Readdirplus3res_default) GetEncodedSizeBytes() (nTotal int) {
@@ -10677,7 +10677,7 @@ func (m *Readdirplus3res_default) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resfail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "FSSTAT3args".
@@ -10697,7 +10697,7 @@ func (m *Fsstat3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fsstat3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -10711,7 +10711,7 @@ func (m *Fsstat3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fsstat3args) GetEncodedSizeBytes() (nTotal int) {
@@ -10719,7 +10719,7 @@ func (m *Fsstat3args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Fsroot
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "FSSTAT3resok".
@@ -10818,7 +10818,7 @@ func (m *Fsstat3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fsstat3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -10888,7 +10888,7 @@ func (m *Fsstat3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fsstat3resok) GetEncodedSizeBytes() (nTotal int) {
@@ -10903,7 +10903,7 @@ func (m *Fsstat3resok) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 8
 	nTotal += 8
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "FSSTAT3resfail".
@@ -10925,7 +10925,7 @@ func (m *Fsstat3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fsstat3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -10939,7 +10939,7 @@ func (m *Fsstat3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fsstat3resfail) GetEncodedSizeBytes() (nTotal int) {
@@ -10947,7 +10947,7 @@ func (m *Fsstat3resfail) GetEncodedSizeBytes() (nTotal int) {
 		m := m.ObjAttributes
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "FSSTAT3res".
@@ -11003,7 +11003,7 @@ func ReadFsstat3res(r io.Reader) (m Fsstat3res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readFsstat3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -11014,7 +11014,7 @@ func readFsstat3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeFsstat3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -11025,7 +11025,7 @@ func writeFsstat3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const fsstat3resStatusEncodedSizeBytes = 4
@@ -11059,7 +11059,7 @@ func (m *Fsstat3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fsstat3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -11068,7 +11068,7 @@ func (m *Fsstat3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Fsstat3res_default struct {
@@ -11101,7 +11101,7 @@ func (m *Fsstat3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fsstat3res_default) GetEncodedSizeBytes() (nTotal int) {
@@ -11110,7 +11110,7 @@ func (m *Fsstat3res_default) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resfail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 const FSF3_LINK = 1
@@ -11138,7 +11138,7 @@ func (m *Fsinfo3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fsinfo3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -11152,7 +11152,7 @@ func (m *Fsinfo3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fsinfo3args) GetEncodedSizeBytes() (nTotal int) {
@@ -11160,7 +11160,7 @@ func (m *Fsinfo3args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Fsroot
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "FSINFO3resok".
@@ -11290,7 +11290,7 @@ func (m *Fsinfo3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fsinfo3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -11384,7 +11384,7 @@ func (m *Fsinfo3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fsinfo3resok) GetEncodedSizeBytes() (nTotal int) {
@@ -11402,7 +11402,7 @@ func (m *Fsinfo3resok) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 8
 	nTotal += 8
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "FSINFO3resfail".
@@ -11424,7 +11424,7 @@ func (m *Fsinfo3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fsinfo3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -11438,7 +11438,7 @@ func (m *Fsinfo3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fsinfo3resfail) GetEncodedSizeBytes() (nTotal int) {
@@ -11446,7 +11446,7 @@ func (m *Fsinfo3resfail) GetEncodedSizeBytes() (nTotal int) {
 		m := m.ObjAttributes
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "FSINFO3res".
@@ -11502,7 +11502,7 @@ func ReadFsinfo3res(r io.Reader) (m Fsinfo3res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readFsinfo3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -11513,7 +11513,7 @@ func readFsinfo3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeFsinfo3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -11524,7 +11524,7 @@ func writeFsinfo3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const fsinfo3resStatusEncodedSizeBytes = 4
@@ -11558,7 +11558,7 @@ func (m *Fsinfo3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fsinfo3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -11567,7 +11567,7 @@ func (m *Fsinfo3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Fsinfo3res_default struct {
@@ -11600,7 +11600,7 @@ func (m *Fsinfo3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Fsinfo3res_default) GetEncodedSizeBytes() (nTotal int) {
@@ -11609,7 +11609,7 @@ func (m *Fsinfo3res_default) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resfail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "PATHCONF3args".
@@ -11629,7 +11629,7 @@ func (m *Pathconf3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Pathconf3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -11643,7 +11643,7 @@ func (m *Pathconf3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Pathconf3args) GetEncodedSizeBytes() (nTotal int) {
@@ -11651,7 +11651,7 @@ func (m *Pathconf3args) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Object
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "PATHCONF3resok".
@@ -11739,7 +11739,7 @@ func (m *Pathconf3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Pathconf3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -11801,7 +11801,7 @@ func (m *Pathconf3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Pathconf3resok) GetEncodedSizeBytes() (nTotal int) {
@@ -11815,7 +11815,7 @@ func (m *Pathconf3resok) GetEncodedSizeBytes() (nTotal int) {
 	nTotal += 4
 	nTotal += 4
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "PATHCONF3resfail".
@@ -11837,7 +11837,7 @@ func (m *Pathconf3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Pathconf3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -11851,7 +11851,7 @@ func (m *Pathconf3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Pathconf3resfail) GetEncodedSizeBytes() (nTotal int) {
@@ -11859,7 +11859,7 @@ func (m *Pathconf3resfail) GetEncodedSizeBytes() (nTotal int) {
 		m := m.ObjAttributes
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "PATHCONF3res".
@@ -11915,7 +11915,7 @@ func ReadPathconf3res(r io.Reader) (m Pathconf3res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readPathconf3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -11926,7 +11926,7 @@ func readPathconf3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writePathconf3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -11937,7 +11937,7 @@ func writePathconf3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) 
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const pathconf3resStatusEncodedSizeBytes = 4
@@ -11971,7 +11971,7 @@ func (m *Pathconf3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Pathconf3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -11980,7 +11980,7 @@ func (m *Pathconf3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Pathconf3res_default struct {
@@ -12013,7 +12013,7 @@ func (m *Pathconf3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Pathconf3res_default) GetEncodedSizeBytes() (nTotal int) {
@@ -12022,7 +12022,7 @@ func (m *Pathconf3res_default) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resfail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "COMMIT3args".
@@ -12064,7 +12064,7 @@ func (m *Commit3args) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		*mSave = m
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Commit3args) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -12094,7 +12094,7 @@ func (m *Commit3args) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Commit3args) GetEncodedSizeBytes() (nTotal int) {
@@ -12104,7 +12104,7 @@ func (m *Commit3args) GetEncodedSizeBytes() (nTotal int) {
 	}
 	nTotal += 8
 	nTotal += 4
-	return
+	return nTotal
 }
 
 // Type definition "COMMIT3resok".
@@ -12133,7 +12133,7 @@ func (m *Commit3resok) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Commit3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -12155,7 +12155,7 @@ func (m *Commit3resok) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Commit3resok) GetEncodedSizeBytes() (nTotal int) {
@@ -12164,7 +12164,7 @@ func (m *Commit3resok) GetEncodedSizeBytes() (nTotal int) {
 		nTotal += m.GetEncodedSizeBytes()
 	}
 	nTotal += 8
-	return
+	return nTotal
 }
 
 // Type definition "COMMIT3resfail".
@@ -12184,7 +12184,7 @@ func (m *Commit3resfail) ReadFrom(r io.Reader) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Commit3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
@@ -12198,7 +12198,7 @@ func (m *Commit3resfail) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Commit3resfail) GetEncodedSizeBytes() (nTotal int) {
@@ -12206,7 +12206,7 @@ func (m *Commit3resfail) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.FileWcc
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 // Type definition "COMMIT3res".
@@ -12262,7 +12262,7 @@ func ReadCommit3res(r io.Reader) (m Commit3res, nTotal int64, err error) {
 		m = &mArm
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func readCommit3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
@@ -12273,7 +12273,7 @@ func readCommit3resStatus(r io.Reader) (m Nfsstat3, nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return m, nTotal, err
 }
 
 func writeCommit3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
@@ -12284,7 +12284,7 @@ func writeCommit3resStatus(w io.Writer, m Nfsstat3) (nTotal int64, err error) {
 		goto done
 	}
 done:
-	return
+	return nTotal, err
 }
 
 const commit3resStatusEncodedSizeBytes = 4
@@ -12318,7 +12318,7 @@ func (m *Commit3res_NFS3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Commit3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
@@ -12327,7 +12327,7 @@ func (m *Commit3res_NFS3_OK) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resok
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
 
 type Commit3res_default struct {
@@ -12360,7 +12360,7 @@ func (m *Commit3res_default) WriteTo(w io.Writer) (nTotal int64, err error) {
 		}
 	}
 done:
-	return
+	return nTotal, err
 }
 
 func (m *Commit3res_default) GetEncodedSizeBytes() (nTotal int) {
@@ -12369,5 +12369,5 @@ func (m *Commit3res_default) GetEncodedSizeBytes() (nTotal int) {
 		m := &m.Resfail
 		nTotal += m.GetEncodedSizeBytes()
 	}
-	return
+	return nTotal
 }
