@@ -2,334 +2,344 @@
 package nested
 
 import (
-	"fmt"
-	"io"
-
-	"github.com/buildbarn/go-xdr/pkg/runtime"
+	"github.com/buildbarn/go-xdr/pkg/wire"
 )
 
-// Type definition "a".
+// Type definition "a_b_c_d".
 
-type A struct {
-	B struct {
-		C struct {
-			D aBCD
-			E interface {
-				isABCE()
-				GetI() aBCEI
-				io.WriterTo
-			}
-		}
-	}
-}
+type ABCD int32
 
-func (m *A) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.B
-		{
-			m := &m.C
-			{
-				mSave := &m.D
-				var m aBCD
-				*(*int32)(&m), nField, err = runtime.ReadInt(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-				*mSave = m
-			}
-			{
-				mSave := &m.E
-				var m interface {
-					isABCE()
-					GetI() aBCEI
-					io.WriterTo
-				}
-				var discriminant aBCEI
-				{
-					var m aBCEI
-					*(*int32)(&m), nField, err = runtime.ReadInt(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
-					discriminant = m
-				}
-				switch discriminant {
-				case 3:
-					var mArm ABCE_ABRA
-					{
-						m := &mArm
-						{
-							mSave := &m.J
-							var m aBCEJ
-							*(*int32)(&m), nField, err = runtime.ReadInt(r)
-							nTotal += nField
-							if err != nil {
-								goto done
-							}
-							*mSave = m
-						}
-					}
-					m = &mArm
-				case 4:
-					var mArm ABCE_CADABRA
-					{
-						m := &mArm
-						{
-							m := &m.K
-							{
-								mSave := &m.L
-								var m int32
-								m, nField, err = runtime.ReadInt(r)
-								nTotal += nField
-								if err != nil {
-									goto done
-								}
-								*mSave = m
-							}
-						}
-					}
-					m = &mArm
-				default:
-					err = fmt.Errorf("discriminant a.b.c.e.i has unknown value %d", discriminant)
-					goto done
-				}
-				*mSave = m
-			}
-		}
-	}
-done:
-	return nTotal, err
-}
+const BAR ABCD = 2
 
-func (m *A) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.B
-		{
-			m := &m.C
-			{
-				m := m.D
-				nField, err = runtime.WriteInt(w, int32(m))
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-			{
-				m := m.E
-				nField, err = m.WriteTo(w)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-	}
-done:
-	return nTotal, err
-}
+const FOO ABCD = 1
 
-const AEncodedSizeBytes = 12
-
-type aBCD int32
-
-const BAR aBCD = 2
-
-const FOO aBCD = 1
-
-var aBCD_name = map[aBCD]string{
+var ABCD_name = map[ABCD]string{
 	2: "BAR",
 	1: "FOO",
 }
 
-type aBCEI int32
-
-func (mParent *aBCEI) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	var m aBCEI
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	*mParent = m
-done:
-	return nTotal, err
+func DecodeABCD(d *wire.Decoder) ABCD {
+	return ABCD(d.Int32())
 }
 
-func (m aBCEI) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeABCD(e *wire.Encoder, v ABCD) {
+	e.Int32(int32(v))
 }
 
-const aBCEIEncodedSizeBytes = 4
+// Type definition "a_b_c_e_i".
 
-const ABRA aBCEI = 3
+type ABCEI int32
 
-const CADABRA aBCEI = 4
+const ABRA ABCEI = 3
 
-var aBCEI_name = map[aBCEI]string{
+const CADABRA ABCEI = 4
+
+var ABCEI_name = map[ABCEI]string{
 	3: "ABRA",
 	4: "CADABRA",
 }
 
-type aBCEJ int32
+func DecodeABCEI(d *wire.Decoder) ABCEI {
+	return ABCEI(d.Int32())
+}
 
-const BOAT aBCEJ = 2
+func EncodeABCEI(e *wire.Encoder, v ABCEI) {
+	e.Int32(int32(v))
+}
 
-const CAR aBCEJ = 1
+// Type definition "a_b_c_e_j".
 
-var aBCEJ_name = map[aBCEJ]string{
+type ABCEJ int32
+
+const BOAT ABCEJ = 2
+
+const CAR ABCEJ = 1
+
+var ABCEJ_name = map[ABCEJ]string{
 	2: "BOAT",
 	1: "CAR",
 }
 
-type ABCE_ABRA struct {
-	J aBCEJ
+func DecodeABCEJ(d *wire.Decoder) ABCEJ {
+	return ABCEJ(d.Int32())
 }
 
-func (m *ABCE_ABRA) isABCE() {}
-
-func (m *ABCE_ABRA) GetI() aBCEI {
-	return 3
+func EncodeABCEJ(e *wire.Encoder, v ABCEJ) {
+	e.Int32(int32(v))
 }
 
-func (m *ABCE_ABRA) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m aBCEI = 3
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.J
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
+// Type definition "a_b_c_e_k".
+type ABCEK struct {
+	L int32
 }
 
-type ABCE_CADABRA struct {
-	K struct {
-		L int32
+func DecodeABCEK(d *wire.Decoder) (v ABCEK) {
+	v.L = d.Int32()
+	return v
+}
+
+func EncodeABCEK(e *wire.Encoder, v ABCEK) {
+	e.Int32(v.L)
+}
+
+// Type definition "a_b_c_e".
+
+type ABCE struct {
+	discriminant ABCEI
+	arm          []byte
+}
+
+func DecodeABCE(d *wire.Decoder) (v ABCE) {
+	v.discriminant = DecodeABCEI(d)
+	b := d.Rest()
+	switch v.discriminant {
+	case 3:
+		var v ABCEJ
+		v = DecodeABCEJ(d)
+		_ = v
+	case 4:
+		var v ABCEK
+		v = DecodeABCEK(d)
+		_ = v
+	default:
+		d.FailUnknownDiscriminant("a_b_c_e", int64(v.discriminant))
+	}
+	v.arm = d.ConsumedSince(b)
+	return v
+}
+
+func (v ABCE) GetI() ABCEI {
+	return v.discriminant
+}
+
+func (v ABCE) AsABRA() (a ABCEJ, ok bool) {
+	if v.discriminant != 3 {
+		return a, ok
+	}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeABCEJ(d)
+	return a, true
+}
+
+func (v ABCE) AsCADABRA() (a ABCEK, ok bool) {
+	if v.discriminant != 4 {
+		return a, ok
+	}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeABCEK(d)
+	return a, true
+}
+
+// ABCEVisitor can be used to process all possible values of ABCE.
+type ABCEVisitor interface {
+	ABRA(ABCEJ)
+	CADABRA(ABCEK)
+}
+
+// Visit calls the method of the visitor that corresponds to the value.
+func (v ABCE) Visit(visitor ABCEVisitor) {
+	switch v.discriminant {
+	case 3:
+		a, _ := v.AsABRA()
+		visitor.ABRA(a)
+	case 4:
+		a, _ := v.AsCADABRA()
+		visitor.CADABRA(a)
 	}
 }
 
-func (m *ABCE_CADABRA) isABCE() {}
-
-func (m *ABCE_CADABRA) GetI() aBCEI {
-	return 4
+// ABCEWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type ABCEWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *ABCE_CADABRA) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m aBCEI = 4
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.K
-		{
-			m := m.L
-			nField, err = runtime.WriteInt(w, m)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-done:
-	return nTotal, err
+func NewABCEWriter(e *wire.Encoder) ABCEWriter {
+	return ABCEWriter{e: e, start: e.Len()}
+}
+
+func (w ABCEWriter) ABRA(v ABCEJ) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeABCEI(e, 3)
+	EncodeABCEJ(e, v)
+}
+
+func (w ABCEWriter) CADABRA(v ABCEK) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeABCEI(e, 4)
+	EncodeABCEK(e, v)
+}
+
+// Type definition "a_b_c".
+type ABC struct {
+	D ABCD
+	E ABCE
+}
+
+func DecodeABC(d *wire.Decoder) (v ABC) {
+	v.D = DecodeABCD(d)
+	v.E = DecodeABCE(d)
+	return v
+}
+
+type ABCWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewABCWriter(e *wire.Encoder) ABCWriter {
+	return ABCWriter{e: e, start: e.Zero(4)}
+}
+
+func (w ABCWriter) SetD(v ABCD) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	EncodeABCD(e, v)
+}
+
+func (w ABCWriter) E() ABCEWriter {
+	e := w.e
+	e.Truncate(w.start + 4)
+	return NewABCEWriter(e)
+}
+
+// Type definition "a_b".
+type AB struct {
+	C ABC
+}
+
+func DecodeAB(d *wire.Decoder) (v AB) {
+	v.C = DecodeABC(d)
+	return v
+}
+
+type ABWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewABWriter(e *wire.Encoder) ABWriter {
+	return ABWriter{e: e, start: e.Zero(0)}
+}
+
+func (w ABWriter) C() ABCWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewABCWriter(e)
+}
+
+// Type definition "a".
+type A struct {
+	B AB
+}
+
+func DecodeA(d *wire.Decoder) (v A) {
+	v.B = DecodeAB(d)
+	return v
+}
+
+type AWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewAWriter(e *wire.Encoder) AWriter {
+	return AWriter{e: e, start: e.Zero(0)}
+}
+
+func (w AWriter) B() ABWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewABWriter(e)
+}
+
+// Type definition "pointer_to_enum_element".
+
+type PointerToEnumElement int32
+
+const CAT PointerToEnumElement = 1
+
+const DOG PointerToEnumElement = 0
+
+var PointerToEnumElement_name = map[PointerToEnumElement]string{
+	1: "CAT",
+	0: "DOG",
+}
+
+func DecodePointerToEnumElement(d *wire.Decoder) PointerToEnumElement {
+	return PointerToEnumElement(d.Int32())
+}
+
+func EncodePointerToEnumElement(e *wire.Encoder, v PointerToEnumElement) {
+	e.Int32(int32(v))
 }
 
 // Type definition "pointer_to_enum".
 
-type PointerToEnum = *pointerToEnumImpl
+type PointerToEnum = PointerToEnumElementOptional
 
-func ReadPointerToEnum(r io.Reader) (m *pointerToEnumImpl, nTotal int64, err error) {
-	var nField int64
-	var isSet bool
-	isSet, nField, err = runtime.ReadBool(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	if isSet {
-		mParent := &m
-		var m pointerToEnumImpl
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mParent = &m
-	}
-done:
-	return m, nTotal, err
+func DecodePointerToEnum(d *wire.Decoder) (v PointerToEnumElementOptional) {
+	v = DecodePointerToEnumElementOptional(d)
+	return v
 }
 
-func WritePointerToEnum(w io.Writer, m *pointerToEnumImpl) (nTotal int64, err error) {
-	var nField int64
-	if m == nil {
-		nField, err = runtime.WriteBool(w, false)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	} else {
-		nField, err = runtime.WriteBool(w, true)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		{
-			m := *m
-			nField, err = runtime.WriteInt(w, int32(m))
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-done:
-	return nTotal, err
+type PointerToEnumWriter = PointerToEnumElementOptionalWriter
+
+func NewPointerToEnumWriter(e *wire.Encoder) PointerToEnumElementOptionalWriter {
+	return NewPointerToEnumElementOptionalWriter(e)
 }
 
-func GetPointerToEnumEncodedSizeBytes(m *pointerToEnumImpl) (nTotal int) {
-	nTotal += 4
-	if m != nil {
-		nTotal += 4
-	}
-	return nTotal
+// PointerToEnumElementOptional is an optional value that is decoded when accessed. As the
+// value is validated up front, accessing it cannot fail.
+type PointerToEnumElementOptional struct {
+	b []byte
 }
 
-type pointerToEnumImpl int32
+func DecodePointerToEnumElementOptional(d *wire.Decoder) PointerToEnumElementOptional {
+	b := d.Rest()
+	if d.Bool() {
+		var v PointerToEnumElement
+		v = DecodePointerToEnumElement(d)
+		_ = v
+	}
+	return PointerToEnumElementOptional{b: d.ConsumedSince(b)}
+}
 
-const CAT pointerToEnumImpl = 1
+// Get returns the value, if set.
+func (o PointerToEnumElementOptional) Get() (v PointerToEnumElement, ok bool) {
+	dec := wire.NewDecoder(o.b)
+	d := &dec
+	if !d.Bool() {
+		return v, ok
+	}
+	v = DecodePointerToEnumElement(d)
+	return v, true
+}
 
-const DOG pointerToEnumImpl = 0
+// PointerToEnumElementOptionalWriter writes an optional value. Either Set() or Unset() must be
+// called. If both are called, the last one takes effect.
+type PointerToEnumElementOptionalWriter struct {
+	e     *wire.Encoder
+	start int
+}
 
-var pointerToEnumImpl_name = map[pointerToEnumImpl]string{
-	1: "CAT",
-	0: "DOG",
+func NewPointerToEnumElementOptionalWriter(e *wire.Encoder) PointerToEnumElementOptionalWriter {
+	return PointerToEnumElementOptionalWriter{e: e, start: e.Len()}
+}
+
+func (w PointerToEnumElementOptionalWriter) Set(v PointerToEnumElement) {
+	e := w.e
+	e.Truncate(w.start)
+	e.Bool(true)
+	EncodePointerToEnumElement(e, v)
+}
+
+func (w PointerToEnumElementOptionalWriter) Unset() {
+	w.e.Truncate(w.start)
+	w.e.Bool(false)
 }

@@ -1,4 +1,4 @@
-load("@rules_go//go:def.bzl", "go_library")
+load("@rules_go//go:def.bzl", "go_library", "go_test")
 load("//:xdr.bzl", "go_xdr_library")
 load("//tools:write_go_file.bzl", "write_go_file")
 
@@ -24,6 +24,17 @@ go_library(
     visibility = ["//visibility:public"],
     deps = [
         "//pkg/protocols/rpcv2",  # keep
-        "//pkg/runtime",  # keep
+        "//pkg/wire",  # keep
+    ],
+)
+
+go_test(
+    name = "nfsv4_test",
+    srcs = ["nfsv4_test.go"],
+    deps = [
+        ":nfsv4",
+        "//pkg/protocols/rpcv2",
+        "//pkg/wire",
+        "@com_github_stretchr_testify//require",
     ],
 )

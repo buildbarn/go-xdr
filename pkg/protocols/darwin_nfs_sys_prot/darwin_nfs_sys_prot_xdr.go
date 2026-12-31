@@ -2,10 +2,8 @@
 package darwin_nfs_sys_prot
 
 import (
-	"fmt"
-	"io"
-
-	"github.com/buildbarn/go-xdr/pkg/runtime"
+	"github.com/buildbarn/go-xdr/pkg/protocols/nfsv4"
+	"github.com/buildbarn/go-xdr/pkg/wire"
 )
 
 const NFS_ARGSVERSION_XDR = 88
@@ -14,392 +12,128 @@ const NFS_MAXPATHLEN = 1024
 
 // Type definition "bitmap".
 
-type Bitmap = []uint32
+type Bitmap = Uint32TArray
 
-func ReadBitmap(r io.Reader) (m []uint32, nTotal int64, err error) {
-	var nField int64
-	var nElements uint32
-	nElements, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	if nElements > 4294967295 {
-		err = fmt.Errorf("size of %d elements exceeds bitmap's maximum of 4294967295 elements", nElements)
-		goto done
-	}
-	for nElements > 0 {
-		nElements--
-		mParent := &m
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mParent = append(*mParent, m)
-	}
-done:
-	return m, nTotal, err
+func DecodeBitmap(d *wire.Decoder) (v Uint32TArray) {
+	v = decodeUint32TArray(d, 4294967295)
+	return v
 }
 
-func WriteBitmap(w io.Writer, m []uint32) (nTotal int64, err error) {
-	var nField int64
-	if uint(len(m)) > 4294967295 {
-		err = fmt.Errorf("size of %d elements exceeds bitmap's maximum of 4294967295 elements", len(m))
-		goto done
-	}
-	nField, err = runtime.WriteUnsignedInt(w, uint32(len(m)))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	for _, m := range m {
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
-}
+type BitmapWriter = Uint32TArrayWriter
 
-func GetBitmapEncodedSizeBytes(m []uint32) (nTotal int) {
-	nTotal += 4 + 4*len(m)
-	return nTotal
+func NewBitmapWriter(e *wire.Encoder) Uint32TArrayWriter {
+	return newUint32TArrayWriter(e)
 }
 
 // Type definition "component".
 
-type Component = string
+type Component = []byte
 
-func ReadComponent(r io.Reader) (m string, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUTF8String(r, 4294967295)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeComponent(d *wire.Decoder) (v []byte) {
+	v = nfsv4.DecodeUtf8strCs(d)
+	return v
 }
 
-func WriteComponent(w io.Writer, m string) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUTF8String(w, 4294967295, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
-
-func GetComponentEncodedSizeBytes(m string) (nTotal int) {
-	nTotal += (len(m) + 7) &^ 3
-	return nTotal
+func EncodeComponent(e *wire.Encoder, v []byte) {
+	nfsv4.EncodeUtf8strCs(e, v)
 }
 
 // Type definition "pathname".
 
-type Pathname = []string
+type Pathname = ComponentArray
 
-func ReadPathname(r io.Reader) (m []string, nTotal int64, err error) {
-	var nField int64
-	var nElements uint32
-	nElements, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	if nElements > 4294967295 {
-		err = fmt.Errorf("size of %d elements exceeds pathname's maximum of 4294967295 elements", nElements)
-		goto done
-	}
-	for nElements > 0 {
-		nElements--
-		mParent := &m
-		var m string
-		m, nField, err = runtime.ReadUTF8String(r, 4294967295)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mParent = append(*mParent, m)
-	}
-done:
-	return m, nTotal, err
+func DecodePathname(d *wire.Decoder) (v ComponentArray) {
+	v = decodeComponentArray(d, 4294967295)
+	return v
 }
 
-func WritePathname(w io.Writer, m []string) (nTotal int64, err error) {
-	var nField int64
-	if uint(len(m)) > 4294967295 {
-		err = fmt.Errorf("size of %d elements exceeds pathname's maximum of 4294967295 elements", len(m))
-		goto done
-	}
-	nField, err = runtime.WriteUnsignedInt(w, uint32(len(m)))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	for _, m := range m {
-		nField, err = runtime.WriteUTF8String(w, 4294967295, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
-}
+type PathnameWriter = ComponentArrayWriter
 
-func GetPathnameEncodedSizeBytes(m []string) (nTotal int) {
-	nTotal += 4
-	for _, m := range m {
-		nTotal += (len(m) + 7) &^ 3
-	}
-	return nTotal
+func NewPathnameWriter(e *wire.Encoder) ComponentArrayWriter {
+	return newComponentArrayWriter(e)
 }
 
 // Type definition "attrlist".
 
 type Attrlist = []byte
 
-func ReadAttrlist(r io.Reader) (m []byte, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadVariableLengthOpaque(r, 4294967295)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeAttrlist(d *wire.Decoder) (v []byte) {
+	v = d.VariableLengthOpaque(4294967295)
+	return v
 }
 
-func WriteAttrlist(w io.Writer, m []byte) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteVariableLengthOpaque(w, 4294967295, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
-
-func GetAttrlistEncodedSizeBytes(m []byte) (nTotal int) {
-	nTotal += (len(m) + 7) &^ 3
-	return nTotal
+func EncodeAttrlist(e *wire.Encoder, v []byte) {
+	e.VariableLengthOpaque(v)
 }
 
 // Type definition "nfstime32".
-
 type Nfstime32 struct {
 	Seconds  int32
 	Nseconds uint32
 }
 
-func (m *Nfstime32) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Seconds
-		var m int32
-		m, nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Nseconds
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return nTotal, err
+func DecodeNfstime32(d *wire.Decoder) (v Nfstime32) {
+	v.Seconds = nfsv4.DecodeInt32T(d)
+	v.Nseconds = nfsv4.DecodeUint32T(d)
+	return v
 }
 
-func (m *Nfstime32) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Seconds
-		nField, err = runtime.WriteInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Nseconds
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
+func EncodeNfstime32(e *wire.Encoder, v Nfstime32) {
+	nfsv4.EncodeInt32T(e, v.Seconds)
+	nfsv4.EncodeUint32T(e, v.Nseconds)
 }
-
-const Nfstime32EncodedSizeBytes = 8
 
 // Type definition "nfs_flag_set".
-
 type NfsFlagSet struct {
-	Mask  []uint32
-	Value []uint32
+	Mask  Uint32TArray
+	Value Uint32TArray
 }
 
-func (m *NfsFlagSet) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Mask
-		var m []uint32
-		var nElements uint32
-		nElements, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if nElements > 4294967295 {
-			err = fmt.Errorf("size of %d elements exceeds bitmap's maximum of 4294967295 elements", nElements)
-			goto done
-		}
-		for nElements > 0 {
-			nElements--
-			mParent := &m
-			var m uint32
-			m, nField, err = runtime.ReadUnsignedInt(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			*mParent = append(*mParent, m)
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Value
-		var m []uint32
-		var nElements uint32
-		nElements, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if nElements > 4294967295 {
-			err = fmt.Errorf("size of %d elements exceeds bitmap's maximum of 4294967295 elements", nElements)
-			goto done
-		}
-		for nElements > 0 {
-			nElements--
-			mParent := &m
-			var m uint32
-			m, nField, err = runtime.ReadUnsignedInt(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			*mParent = append(*mParent, m)
-		}
-		*mSave = m
-	}
-done:
-	return nTotal, err
+func DecodeNfsFlagSet(d *wire.Decoder) (v NfsFlagSet) {
+	v.Mask = DecodeBitmap(d)
+	v.Value = DecodeBitmap(d)
+	return v
 }
 
-func (m *NfsFlagSet) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Mask
-		if uint(len(m)) > 4294967295 {
-			err = fmt.Errorf("size of %d elements exceeds bitmap's maximum of 4294967295 elements", len(m))
-			goto done
-		}
-		nField, err = runtime.WriteUnsignedInt(w, uint32(len(m)))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		for _, m := range m {
-			nField, err = runtime.WriteUnsignedInt(w, m)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-	{
-		m := m.Value
-		if uint(len(m)) > 4294967295 {
-			err = fmt.Errorf("size of %d elements exceeds bitmap's maximum of 4294967295 elements", len(m))
-			goto done
-		}
-		nField, err = runtime.WriteUnsignedInt(w, uint32(len(m)))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		for _, m := range m {
-			nField, err = runtime.WriteUnsignedInt(w, m)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-done:
-	return nTotal, err
+type NfsFlagSetWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *NfsFlagSet) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Mask
-		nTotal += 4 + 4*len(m)
-	}
-	{
-		m := m.Value
-		nTotal += 4 + 4*len(m)
-	}
-	return nTotal
+func NewNfsFlagSetWriter(e *wire.Encoder) NfsFlagSetWriter {
+	return NfsFlagSetWriter{e: e, start: e.Zero(0)}
+}
+
+func (w NfsFlagSetWriter) Mask() Uint32TArrayWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewBitmapWriter(e)
+}
+
+// AfterMask returns a writer for the fields following Mask. It must
+// be called exactly once, after Mask has been written.
+func (w NfsFlagSetWriter) AfterMask() NfsFlagSetAfterMaskWriter {
+	return newNfsFlagSetAfterMaskWriter(w.e)
+}
+
+type NfsFlagSetAfterMaskWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNfsFlagSetAfterMaskWriter(e *wire.Encoder) NfsFlagSetAfterMaskWriter {
+	return NfsFlagSetAfterMaskWriter{e: e, start: e.Zero(0)}
+}
+
+func (w NfsFlagSetAfterMaskWriter) Value() Uint32TArrayWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewBitmapWriter(e)
 }
 
 // Type definition "nfs_lock_mode".
 
 type NfsLockMode int32
-
-func (mParent *NfsLockMode) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	var m NfsLockMode
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	*mParent = m
-done:
-	return nTotal, err
-}
-
-func (m NfsLockMode) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
-
-const NfsLockModeEncodedSizeBytes = 4
 
 const NFS_LOCK_MODE_DISABLED NfsLockMode = 1
 
@@ -413,706 +147,438 @@ var NfsLockMode_name = map[NfsLockMode]string{
 	2: "NFS_LOCK_MODE_LOCAL",
 }
 
-// Type definition "nfs_fs_server_info".
+func DecodeNfsLockMode(d *wire.Decoder) NfsLockMode {
+	return NfsLockMode(d.Int32())
+}
 
+func EncodeNfsLockMode(e *wire.Encoder, v NfsLockMode) {
+	e.Int32(int32(v))
+}
+
+// Type definition "nfs_fs_server_info".
 type NfsFsServerInfo struct {
 	NfssiCurrency int32
 	NfssiInfo     []byte
 }
 
-func (m *NfsFsServerInfo) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.NfssiCurrency
-		var m int32
-		m, nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.NfssiInfo
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 4294967295)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return nTotal, err
+func DecodeNfsFsServerInfo(d *wire.Decoder) (v NfsFsServerInfo) {
+	v.NfssiCurrency = nfsv4.DecodeInt32T(d)
+	v.NfssiInfo = d.VariableLengthOpaque(4294967295)
+	return v
 }
 
-func (m *NfsFsServerInfo) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.NfssiCurrency
-		nField, err = runtime.WriteInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.NfssiInfo
-		nField, err = runtime.WriteVariableLengthOpaque(w, 4294967295, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
+func EncodeNfsFsServerInfo(e *wire.Encoder, v NfsFsServerInfo) {
+	nfsv4.EncodeInt32T(e, v.NfssiCurrency)
+	e.VariableLengthOpaque(v.NfssiInfo)
 }
 
-func (m *NfsFsServerInfo) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := m.NfssiInfo
-		nTotal += (len(m) + 7) &^ 3
-	}
-	return nTotal
+type NfsFsServerInfoWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewNfsFsServerInfoWriter(e *wire.Encoder) NfsFsServerInfoWriter {
+	return NfsFsServerInfoWriter{e: e, start: e.Zero(4)}
+}
+
+func (w NfsFsServerInfoWriter) SetNfssiCurrency(v int32) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	nfsv4.EncodeInt32T(e, v)
+}
+
+func (w NfsFsServerInfoWriter) NfssiInfo(v []byte) {
+	e := w.e
+	e.Truncate(w.start + 4)
+	e.VariableLengthOpaque(v)
+}
+
+// NfssiInfoBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitNfssiInfo(). Its initial contents
+// are unspecified.
+func (w NfsFsServerInfoWriter) NfssiInfoBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start + 4)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitNfssiInfo sets the actual size of the data written into the buffer.
+func (w NfsFsServerInfoWriter) CommitNfssiInfo(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start+4, sizeBytes)
+}
+
+// BeginNfssiInfo returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndNfssiInfo().
+func (w NfsFsServerInfoWriter) BeginNfssiInfo() *wire.Encoder {
+	w.e.Truncate(w.start + 4)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w NfsFsServerInfoWriter) EndNfssiInfo() {
+	w.e.CommitVariableLengthOpaque(w.start+4, w.e.Len()-(w.start+4+4))
+}
+
+// WriteValue writes all fields at once.
+func (w NfsFsServerInfoWriter) WriteValue(v NfsFsServerInfo) {
+	w.e.Truncate(w.start)
+	EncodeNfsFsServerInfo(w.e, v)
 }
 
 // Type definition "nfs_fs_server".
-
 type NfsFsServer struct {
-	NfssName       string
-	NfssAddress    []string
+	NfssName       []byte
+	NfssAddress    Utf8strCisArray
 	NfssServerInfo []byte
 }
 
-func (m *NfsFsServer) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.NfssName
-		var m string
-		m, nField, err = runtime.ReadUTF8String(r, 4294967295)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.NfssAddress
-		var m []string
-		var nElements uint32
-		nElements, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if nElements > 4294967295 {
-			err = fmt.Errorf("size of %d elements exceeds nfs_fs_server.nfss_address's maximum of 4294967295 elements", nElements)
-			goto done
-		}
-		for nElements > 0 {
-			nElements--
-			mParent := &m
-			var m string
-			m, nField, err = runtime.ReadUTF8String(r, 4294967295)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			*mParent = append(*mParent, m)
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.NfssServerInfo
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 4294967295)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return nTotal, err
+func DecodeNfsFsServer(d *wire.Decoder) (v NfsFsServer) {
+	v.NfssName = nfsv4.DecodeUtf8strCis(d)
+	v.NfssAddress = decodeUtf8strCisArray(d, 4294967295)
+	v.NfssServerInfo = d.VariableLengthOpaque(4294967295)
+	return v
 }
 
-func (m *NfsFsServer) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.NfssName
-		nField, err = runtime.WriteUTF8String(w, 4294967295, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.NfssAddress
-		if uint(len(m)) > 4294967295 {
-			err = fmt.Errorf("size of %d elements exceeds nfs_fs_server.nfss_address's maximum of 4294967295 elements", len(m))
-			goto done
-		}
-		nField, err = runtime.WriteUnsignedInt(w, uint32(len(m)))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		for _, m := range m {
-			nField, err = runtime.WriteUTF8String(w, 4294967295, m)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-	{
-		m := m.NfssServerInfo
-		nField, err = runtime.WriteVariableLengthOpaque(w, 4294967295, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
+type NfsFsServerWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *NfsFsServer) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.NfssName
-		nTotal += (len(m) + 7) &^ 3
-	}
-	{
-		m := m.NfssAddress
-		nTotal += 4
-		for _, m := range m {
-			nTotal += (len(m) + 7) &^ 3
-		}
-	}
-	{
-		m := m.NfssServerInfo
-		nTotal += (len(m) + 7) &^ 3
-	}
-	return nTotal
+func NewNfsFsServerWriter(e *wire.Encoder) NfsFsServerWriter {
+	return NfsFsServerWriter{e: e, start: e.Zero(0)}
+}
+
+func (w NfsFsServerWriter) NfssName(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	nfsv4.EncodeUtf8strCis(e, v)
+}
+
+// AfterNfssName returns a writer for the fields following NfssName. It must
+// be called exactly once, after NfssName has been written.
+func (w NfsFsServerWriter) AfterNfssName() NfsFsServerAfterNfssNameWriter {
+	return newNfsFsServerAfterNfssNameWriter(w.e)
+}
+
+type NfsFsServerAfterNfssNameWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNfsFsServerAfterNfssNameWriter(e *wire.Encoder) NfsFsServerAfterNfssNameWriter {
+	return NfsFsServerAfterNfssNameWriter{e: e, start: e.Zero(0)}
+}
+
+func (w NfsFsServerAfterNfssNameWriter) NfssAddress() Utf8strCisArrayWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return newUtf8strCisArrayWriter(e)
+}
+
+// AfterNfssAddress returns a writer for the fields following NfssAddress. It must
+// be called exactly once, after NfssAddress has been written.
+func (w NfsFsServerAfterNfssNameWriter) AfterNfssAddress() NfsFsServerAfterNfssAddressWriter {
+	return newNfsFsServerAfterNfssAddressWriter(w.e)
+}
+
+type NfsFsServerAfterNfssAddressWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNfsFsServerAfterNfssAddressWriter(e *wire.Encoder) NfsFsServerAfterNfssAddressWriter {
+	return NfsFsServerAfterNfssAddressWriter{e: e, start: e.Zero(0)}
+}
+
+func (w NfsFsServerAfterNfssAddressWriter) NfssServerInfo(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	e.VariableLengthOpaque(v)
+}
+
+// NfssServerInfoBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitNfssServerInfo(). Its initial contents
+// are unspecified.
+func (w NfsFsServerAfterNfssAddressWriter) NfssServerInfoBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitNfssServerInfo sets the actual size of the data written into the buffer.
+func (w NfsFsServerAfterNfssAddressWriter) CommitNfssServerInfo(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start, sizeBytes)
+}
+
+// BeginNfssServerInfo returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndNfssServerInfo().
+func (w NfsFsServerAfterNfssAddressWriter) BeginNfssServerInfo() *wire.Encoder {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w NfsFsServerAfterNfssAddressWriter) EndNfssServerInfo() {
+	w.e.CommitVariableLengthOpaque(w.start, w.e.Len()-(w.start+4))
 }
 
 // Type definition "nfs_fs_location".
-
 type NfsFsLocation struct {
-	NfslServer   []NfsFsServer
-	NfslRootpath []string
+	NfslServer   NfsFsServerArray
+	NfslRootpath ComponentArray
 }
 
-func (m *NfsFsLocation) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.NfslServer
-		var m []NfsFsServer
-		var nElements uint32
-		nElements, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if nElements > 4294967295 {
-			err = fmt.Errorf("size of %d elements exceeds nfs_fs_location.nfsl_server's maximum of 4294967295 elements", nElements)
-			goto done
-		}
-		for nElements > 0 {
-			nElements--
-			m = append(m, NfsFsServer{})
-			m := &m[len(m)-1]
-			nField, err = m.ReadFrom(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.NfslRootpath
-		var m []string
-		var nElements uint32
-		nElements, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if nElements > 4294967295 {
-			err = fmt.Errorf("size of %d elements exceeds pathname's maximum of 4294967295 elements", nElements)
-			goto done
-		}
-		for nElements > 0 {
-			nElements--
-			mParent := &m
-			var m string
-			m, nField, err = runtime.ReadUTF8String(r, 4294967295)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			*mParent = append(*mParent, m)
-		}
-		*mSave = m
-	}
-done:
-	return nTotal, err
+func DecodeNfsFsLocation(d *wire.Decoder) (v NfsFsLocation) {
+	v.NfslServer = decodeNfsFsServerArray(d, 4294967295)
+	v.NfslRootpath = DecodePathname(d)
+	return v
 }
 
-func (m *NfsFsLocation) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.NfslServer
-		if uint(len(m)) > 4294967295 {
-			err = fmt.Errorf("size of %d elements exceeds nfs_fs_location.nfsl_server's maximum of 4294967295 elements", len(m))
-			goto done
-		}
-		nField, err = runtime.WriteUnsignedInt(w, uint32(len(m)))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		for _, m := range m {
-			nField, err = m.WriteTo(w)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-	{
-		m := m.NfslRootpath
-		if uint(len(m)) > 4294967295 {
-			err = fmt.Errorf("size of %d elements exceeds pathname's maximum of 4294967295 elements", len(m))
-			goto done
-		}
-		nField, err = runtime.WriteUnsignedInt(w, uint32(len(m)))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		for _, m := range m {
-			nField, err = runtime.WriteUTF8String(w, 4294967295, m)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-done:
-	return nTotal, err
+type NfsFsLocationWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *NfsFsLocation) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.NfslServer
-		nTotal += 4
-		for _, m := range m {
-			nTotal += m.GetEncodedSizeBytes()
-		}
-	}
-	{
-		m := m.NfslRootpath
-		nTotal += 4
-		for _, m := range m {
-			nTotal += (len(m) + 7) &^ 3
-		}
-	}
-	return nTotal
+func NewNfsFsLocationWriter(e *wire.Encoder) NfsFsLocationWriter {
+	return NfsFsLocationWriter{e: e, start: e.Zero(0)}
+}
+
+func (w NfsFsLocationWriter) NfslServer() NfsFsServerArrayWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return newNfsFsServerArrayWriter(e)
+}
+
+// AfterNfslServer returns a writer for the fields following NfslServer. It must
+// be called exactly once, after NfslServer has been written.
+func (w NfsFsLocationWriter) AfterNfslServer() NfsFsLocationAfterNfslServerWriter {
+	return newNfsFsLocationAfterNfslServerWriter(w.e)
+}
+
+type NfsFsLocationAfterNfslServerWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNfsFsLocationAfterNfslServerWriter(e *wire.Encoder) NfsFsLocationAfterNfslServerWriter {
+	return NfsFsLocationAfterNfslServerWriter{e: e, start: e.Zero(0)}
+}
+
+func (w NfsFsLocationAfterNfslServerWriter) NfslRootpath() ComponentArrayWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewPathnameWriter(e)
 }
 
 // Type definition "nfs_fs_locations_info".
-
 type NfsFsLocationsInfo struct {
 	NfsliFlags    uint32
 	NfsliValidFor int32
-	NfsliRoot     []string
+	NfsliRoot     ComponentArray
 }
 
-func (m *NfsFsLocationsInfo) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.NfsliFlags
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.NfsliValidFor
-		var m int32
-		m, nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.NfsliRoot
-		var m []string
-		var nElements uint32
-		nElements, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if nElements > 4294967295 {
-			err = fmt.Errorf("size of %d elements exceeds pathname's maximum of 4294967295 elements", nElements)
-			goto done
-		}
-		for nElements > 0 {
-			nElements--
-			mParent := &m
-			var m string
-			m, nField, err = runtime.ReadUTF8String(r, 4294967295)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			*mParent = append(*mParent, m)
-		}
-		*mSave = m
-	}
-done:
-	return nTotal, err
+func DecodeNfsFsLocationsInfo(d *wire.Decoder) (v NfsFsLocationsInfo) {
+	v.NfsliFlags = nfsv4.DecodeUint32T(d)
+	v.NfsliValidFor = nfsv4.DecodeInt32T(d)
+	v.NfsliRoot = DecodePathname(d)
+	return v
 }
 
-func (m *NfsFsLocationsInfo) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.NfsliFlags
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.NfsliValidFor
-		nField, err = runtime.WriteInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.NfsliRoot
-		if uint(len(m)) > 4294967295 {
-			err = fmt.Errorf("size of %d elements exceeds pathname's maximum of 4294967295 elements", len(m))
-			goto done
-		}
-		nField, err = runtime.WriteUnsignedInt(w, uint32(len(m)))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		for _, m := range m {
-			nField, err = runtime.WriteUTF8String(w, 4294967295, m)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-done:
-	return nTotal, err
+type NfsFsLocationsInfoWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *NfsFsLocationsInfo) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 4
-	{
-		m := m.NfsliRoot
-		nTotal += 4
-		for _, m := range m {
-			nTotal += (len(m) + 7) &^ 3
-		}
-	}
-	return nTotal
+func NewNfsFsLocationsInfoWriter(e *wire.Encoder) NfsFsLocationsInfoWriter {
+	return NfsFsLocationsInfoWriter{e: e, start: e.Zero(8)}
+}
+
+func (w NfsFsLocationsInfoWriter) SetNfsliFlags(v uint32) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	nfsv4.EncodeUint32T(e, v)
+}
+
+func (w NfsFsLocationsInfoWriter) SetNfsliValidFor(v int32) {
+	p := w.e.Patch(w.start+4, 4)
+	e := &p
+	nfsv4.EncodeInt32T(e, v)
+}
+
+func (w NfsFsLocationsInfoWriter) NfsliRoot() ComponentArrayWriter {
+	e := w.e
+	e.Truncate(w.start + 8)
+	return NewPathnameWriter(e)
 }
 
 // Type definition "nfs_fs_locations".
-
 type NfsFsLocations struct {
-	NfslLocation      []NfsFsLocation
+	NfslLocation      NfsFsLocationArray
 	NfslLocationsInfo []byte
 }
 
-func (m *NfsFsLocations) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.NfslLocation
-		var m []NfsFsLocation
-		var nElements uint32
-		nElements, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if nElements > 4294967295 {
-			err = fmt.Errorf("size of %d elements exceeds nfs_fs_locations.nfsl_location's maximum of 4294967295 elements", nElements)
-			goto done
-		}
-		for nElements > 0 {
-			nElements--
-			m = append(m, NfsFsLocation{})
-			m := &m[len(m)-1]
-			nField, err = m.ReadFrom(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.NfslLocationsInfo
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 4294967295)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return nTotal, err
+func DecodeNfsFsLocations(d *wire.Decoder) (v NfsFsLocations) {
+	v.NfslLocation = decodeNfsFsLocationArray(d, 4294967295)
+	v.NfslLocationsInfo = d.VariableLengthOpaque(4294967295)
+	return v
 }
 
-func (m *NfsFsLocations) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.NfslLocation
-		if uint(len(m)) > 4294967295 {
-			err = fmt.Errorf("size of %d elements exceeds nfs_fs_locations.nfsl_location's maximum of 4294967295 elements", len(m))
-			goto done
-		}
-		nField, err = runtime.WriteUnsignedInt(w, uint32(len(m)))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		for _, m := range m {
-			nField, err = m.WriteTo(w)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-	{
-		m := m.NfslLocationsInfo
-		nField, err = runtime.WriteVariableLengthOpaque(w, 4294967295, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
+type NfsFsLocationsWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *NfsFsLocations) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.NfslLocation
-		nTotal += 4
-		for _, m := range m {
-			nTotal += m.GetEncodedSizeBytes()
-		}
-	}
-	{
-		m := m.NfslLocationsInfo
-		nTotal += (len(m) + 7) &^ 3
-	}
-	return nTotal
+func NewNfsFsLocationsWriter(e *wire.Encoder) NfsFsLocationsWriter {
+	return NfsFsLocationsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w NfsFsLocationsWriter) NfslLocation() NfsFsLocationArrayWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return newNfsFsLocationArrayWriter(e)
+}
+
+// AfterNfslLocation returns a writer for the fields following NfslLocation. It must
+// be called exactly once, after NfslLocation has been written.
+func (w NfsFsLocationsWriter) AfterNfslLocation() NfsFsLocationsAfterNfslLocationWriter {
+	return newNfsFsLocationsAfterNfslLocationWriter(w.e)
+}
+
+type NfsFsLocationsAfterNfslLocationWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNfsFsLocationsAfterNfslLocationWriter(e *wire.Encoder) NfsFsLocationsAfterNfslLocationWriter {
+	return NfsFsLocationsAfterNfslLocationWriter{e: e, start: e.Zero(0)}
+}
+
+func (w NfsFsLocationsAfterNfslLocationWriter) NfslLocationsInfo(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	e.VariableLengthOpaque(v)
+}
+
+// NfslLocationsInfoBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitNfslLocationsInfo(). Its initial contents
+// are unspecified.
+func (w NfsFsLocationsAfterNfslLocationWriter) NfslLocationsInfoBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitNfslLocationsInfo sets the actual size of the data written into the buffer.
+func (w NfsFsLocationsAfterNfslLocationWriter) CommitNfslLocationsInfo(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start, sizeBytes)
+}
+
+// BeginNfslLocationsInfo returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndNfslLocationsInfo().
+func (w NfsFsLocationsAfterNfslLocationWriter) BeginNfslLocationsInfo() *wire.Encoder {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w NfsFsLocationsAfterNfslLocationWriter) EndNfslLocationsInfo() {
+	w.e.CommitVariableLengthOpaque(w.start, w.e.Len()-(w.start+4))
 }
 
 // Type definition "nfs_mattr".
-
 type NfsMattr struct {
-	Attrmask []uint32
+	Attrmask Uint32TArray
 	AttrVals []byte
 }
 
-func (m *NfsMattr) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Attrmask
-		var m []uint32
-		var nElements uint32
-		nElements, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if nElements > 4294967295 {
-			err = fmt.Errorf("size of %d elements exceeds bitmap's maximum of 4294967295 elements", nElements)
-			goto done
-		}
-		for nElements > 0 {
-			nElements--
-			mParent := &m
-			var m uint32
-			m, nField, err = runtime.ReadUnsignedInt(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			*mParent = append(*mParent, m)
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.AttrVals
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 4294967295)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return nTotal, err
+func DecodeNfsMattr(d *wire.Decoder) (v NfsMattr) {
+	v.Attrmask = DecodeBitmap(d)
+	v.AttrVals = DecodeAttrlist(d)
+	return v
 }
 
-func (m *NfsMattr) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Attrmask
-		if uint(len(m)) > 4294967295 {
-			err = fmt.Errorf("size of %d elements exceeds bitmap's maximum of 4294967295 elements", len(m))
-			goto done
-		}
-		nField, err = runtime.WriteUnsignedInt(w, uint32(len(m)))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		for _, m := range m {
-			nField, err = runtime.WriteUnsignedInt(w, m)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-	{
-		m := m.AttrVals
-		nField, err = runtime.WriteVariableLengthOpaque(w, 4294967295, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
+type NfsMattrWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *NfsMattr) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Attrmask
-		nTotal += 4 + 4*len(m)
-	}
-	{
-		m := m.AttrVals
-		nTotal += (len(m) + 7) &^ 3
-	}
-	return nTotal
+func NewNfsMattrWriter(e *wire.Encoder) NfsMattrWriter {
+	return NfsMattrWriter{e: e, start: e.Zero(0)}
+}
+
+func (w NfsMattrWriter) Attrmask() Uint32TArrayWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewBitmapWriter(e)
+}
+
+// AfterAttrmask returns a writer for the fields following Attrmask. It must
+// be called exactly once, after Attrmask has been written.
+func (w NfsMattrWriter) AfterAttrmask() NfsMattrAfterAttrmaskWriter {
+	return newNfsMattrAfterAttrmaskWriter(w.e)
+}
+
+type NfsMattrAfterAttrmaskWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNfsMattrAfterAttrmaskWriter(e *wire.Encoder) NfsMattrAfterAttrmaskWriter {
+	return NfsMattrAfterAttrmaskWriter{e: e, start: e.Zero(0)}
+}
+
+func (w NfsMattrAfterAttrmaskWriter) AttrVals(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeAttrlist(e, v)
+}
+
+// AttrValsBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitAttrVals(). Its initial contents
+// are unspecified.
+func (w NfsMattrAfterAttrmaskWriter) AttrValsBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitAttrVals sets the actual size of the data written into the buffer.
+func (w NfsMattrAfterAttrmaskWriter) CommitAttrVals(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start, sizeBytes)
+}
+
+// BeginAttrVals returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndAttrVals().
+func (w NfsMattrAfterAttrmaskWriter) BeginAttrVals() *wire.Encoder {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w NfsMattrAfterAttrmaskWriter) EndAttrVals() {
+	w.e.CommitVariableLengthOpaque(w.start, w.e.Len()-(w.start+4))
 }
 
 // Type definition "nfs_version_range".
-
 type NfsVersionRange struct {
 	MinVers uint32
 	MaxVers uint32
 }
 
-func (m *NfsVersionRange) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.MinVers
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.MaxVers
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return nTotal, err
+func DecodeNfsVersionRange(d *wire.Decoder) (v NfsVersionRange) {
+	v.MinVers = nfsv4.DecodeUint32T(d)
+	v.MaxVers = nfsv4.DecodeUint32T(d)
+	return v
 }
 
-func (m *NfsVersionRange) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.MinVers
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.MaxVers
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
+func EncodeNfsVersionRange(e *wire.Encoder, v NfsVersionRange) {
+	nfsv4.EncodeUint32T(e, v.MinVers)
+	nfsv4.EncodeUint32T(e, v.MaxVers)
 }
-
-const NfsVersionRangeEncodedSizeBytes = 8
 
 // Type definition "nfs_supported_kerberos_etypes".
 
 type NfsSupportedKerberosEtypes int32
-
-func (mParent *NfsSupportedKerberosEtypes) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	var m NfsSupportedKerberosEtypes
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	*mParent = m
-done:
-	return nTotal, err
-}
-
-func (m NfsSupportedKerberosEtypes) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
-
-const NfsSupportedKerberosEtypesEncodedSizeBytes = 4
 
 const NFS_AES128_CTS_HMAC_SHA1_96 NfsSupportedKerberosEtypes = 17
 
@@ -1126,118 +592,43 @@ var NfsSupportedKerberosEtypes_name = map[NfsSupportedKerberosEtypes]string{
 	16: "NFS_DES3_CBC_SHA1_KD",
 }
 
+func DecodeNfsSupportedKerberosEtypes(d *wire.Decoder) NfsSupportedKerberosEtypes {
+	return NfsSupportedKerberosEtypes(d.Int32())
+}
+
+func EncodeNfsSupportedKerberosEtypes(e *wire.Encoder, v NfsSupportedKerberosEtypes) {
+	e.Int32(int32(v))
+}
+
 const NFS_MAX_ETYPES = 3
 
 // Type definition "nfs_etype".
-
 type NfsEtype struct {
 	Count    uint32
 	Selected uint32
 	Etypes   [3]NfsSupportedKerberosEtypes
 }
 
-func (m *NfsEtype) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Count
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
+func DecodeNfsEtype(d *wire.Decoder) (v NfsEtype) {
+	v.Count = nfsv4.DecodeUint32T(d)
+	v.Selected = nfsv4.DecodeUint32T(d)
+	for i := range v.Etypes {
+		v.Etypes[i] = DecodeNfsSupportedKerberosEtypes(d)
 	}
-	{
-		mSave := &m.Selected
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.Etypes
-		mParent := m
-		for i := 0; i < len(m); i++ {
-			var m NfsSupportedKerberosEtypes
-			*(*int32)(&m), nField, err = runtime.ReadInt(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			mParent[i] = m
-		}
-	}
-done:
-	return nTotal, err
+	return v
 }
 
-func (m *NfsEtype) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Count
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+func EncodeNfsEtype(e *wire.Encoder, v NfsEtype) {
+	nfsv4.EncodeUint32T(e, v.Count)
+	nfsv4.EncodeUint32T(e, v.Selected)
+	for i := range v.Etypes {
+		EncodeNfsSupportedKerberosEtypes(e, v.Etypes[i])
 	}
-	{
-		m := m.Selected
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Etypes
-		for _, m := range m {
-			nField, err = runtime.WriteInt(w, int32(m))
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-done:
-	return nTotal, err
 }
-
-const NfsEtypeEncodedSizeBytes = 20
 
 // Type definition "nfs_readlink_cache_mode".
 
 type NfsReadlinkCacheMode int32
-
-func (mParent *NfsReadlinkCacheMode) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	var m NfsReadlinkCacheMode
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	*mParent = m
-done:
-	return nTotal, err
-}
-
-func (m NfsReadlinkCacheMode) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
-
-const NfsReadlinkCacheModeEncodedSizeBytes = 4
 
 const NFS_READLINK_CACHE_MODE_CACHED NfsReadlinkCacheMode = 0
 
@@ -1251,6 +642,14 @@ var NfsReadlinkCacheMode_name = map[NfsReadlinkCacheMode]string{
 	1: "NFS_READLINK_CACHE_MODE_PARTIALLY_CACHED",
 }
 
+func DecodeNfsReadlinkCacheMode(d *wire.Decoder) NfsReadlinkCacheMode {
+	return NfsReadlinkCacheMode(d.Int32())
+}
+
+func EncodeNfsReadlinkCacheMode(e *wire.Encoder, v NfsReadlinkCacheMode) {
+	e.Int32(int32(v))
+}
+
 const NFS_XDRARGS_VERSION_0 = 0
 
 const NFS_MATTR_BITMAP_LEN = 2
@@ -1261,1069 +660,475 @@ const NFS_MFLAG_BITMAP_LEN = 1
 
 type NfsMattrFlags = NfsFlagSet
 
-func ReadNfsMattrFlags(r io.Reader, m *NfsFlagSet) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.ReadFrom(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func DecodeNfsMattrFlags(d *wire.Decoder) (v NfsFlagSet) {
+	v = DecodeNfsFlagSet(d)
+	return v
 }
 
-func WriteNfsMattrFlags(w io.Writer, m *NfsFlagSet) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.WriteTo(w)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
+type NfsMattrFlagsWriter = NfsFlagSetWriter
 
-func GetNfsMattrFlagsEncodedSizeBytes(m *NfsFlagSet) (nTotal int) {
-	nTotal += m.GetEncodedSizeBytes()
-	return nTotal
+func NewNfsMattrFlagsWriter(e *wire.Encoder) NfsFlagSetWriter {
+	return NewNfsFlagSetWriter(e)
 }
 
 // Type definition "nfs_mattr_nfs_version".
 
 type NfsMattrNfsVersion = uint32
 
-func ReadNfsMattrNfsVersion(r io.Reader) (m uint32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrNfsVersion(d *wire.Decoder) (v uint32) {
+	v = nfsv4.DecodeUint32T(d)
+	return v
 }
 
-func WriteNfsMattrNfsVersion(w io.Writer, m uint32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrNfsVersion(e *wire.Encoder, v uint32) {
+	nfsv4.EncodeUint32T(e, v)
 }
-
-const NfsMattrNfsVersionEncodedSizeBytes = 4
 
 // Type definition "nfs_mattr_nfs_minor_version".
 
 type NfsMattrNfsMinorVersion = uint32
 
-func ReadNfsMattrNfsMinorVersion(r io.Reader) (m uint32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrNfsMinorVersion(d *wire.Decoder) (v uint32) {
+	v = nfsv4.DecodeUint32T(d)
+	return v
 }
 
-func WriteNfsMattrNfsMinorVersion(w io.Writer, m uint32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrNfsMinorVersion(e *wire.Encoder, v uint32) {
+	nfsv4.EncodeUint32T(e, v)
 }
-
-const NfsMattrNfsMinorVersionEncodedSizeBytes = 4
 
 // Type definition "nfs_mattr_rsize".
 
 type NfsMattrRsize = uint32
 
-func ReadNfsMattrRsize(r io.Reader) (m uint32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrRsize(d *wire.Decoder) (v uint32) {
+	v = nfsv4.DecodeUint32T(d)
+	return v
 }
 
-func WriteNfsMattrRsize(w io.Writer, m uint32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrRsize(e *wire.Encoder, v uint32) {
+	nfsv4.EncodeUint32T(e, v)
 }
-
-const NfsMattrRsizeEncodedSizeBytes = 4
 
 // Type definition "nfs_mattr_wsize".
 
 type NfsMattrWsize = uint32
 
-func ReadNfsMattrWsize(r io.Reader) (m uint32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrWsize(d *wire.Decoder) (v uint32) {
+	v = nfsv4.DecodeUint32T(d)
+	return v
 }
 
-func WriteNfsMattrWsize(w io.Writer, m uint32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrWsize(e *wire.Encoder, v uint32) {
+	nfsv4.EncodeUint32T(e, v)
 }
-
-const NfsMattrWsizeEncodedSizeBytes = 4
 
 // Type definition "nfs_mattr_readdirsize".
 
 type NfsMattrReaddirsize = uint32
 
-func ReadNfsMattrReaddirsize(r io.Reader) (m uint32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrReaddirsize(d *wire.Decoder) (v uint32) {
+	v = nfsv4.DecodeUint32T(d)
+	return v
 }
 
-func WriteNfsMattrReaddirsize(w io.Writer, m uint32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrReaddirsize(e *wire.Encoder, v uint32) {
+	nfsv4.EncodeUint32T(e, v)
 }
-
-const NfsMattrReaddirsizeEncodedSizeBytes = 4
 
 // Type definition "nfs_mattr_readahead".
 
 type NfsMattrReadahead = uint32
 
-func ReadNfsMattrReadahead(r io.Reader) (m uint32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrReadahead(d *wire.Decoder) (v uint32) {
+	v = nfsv4.DecodeUint32T(d)
+	return v
 }
 
-func WriteNfsMattrReadahead(w io.Writer, m uint32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrReadahead(e *wire.Encoder, v uint32) {
+	nfsv4.EncodeUint32T(e, v)
 }
-
-const NfsMattrReadaheadEncodedSizeBytes = 4
 
 // Type definition "nfs_mattr_acregmin".
 
 type NfsMattrAcregmin = Nfstime32
 
-func ReadNfsMattrAcregmin(r io.Reader, m *Nfstime32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.ReadFrom(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func DecodeNfsMattrAcregmin(d *wire.Decoder) (v Nfstime32) {
+	v = DecodeNfstime32(d)
+	return v
 }
 
-func WriteNfsMattrAcregmin(w io.Writer, m *Nfstime32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.WriteTo(w)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrAcregmin(e *wire.Encoder, v Nfstime32) {
+	EncodeNfstime32(e, v)
 }
-
-const NfsMattrAcregminEncodedSizeBytes = 8
 
 // Type definition "nfs_mattr_acregmax".
 
 type NfsMattrAcregmax = Nfstime32
 
-func ReadNfsMattrAcregmax(r io.Reader, m *Nfstime32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.ReadFrom(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func DecodeNfsMattrAcregmax(d *wire.Decoder) (v Nfstime32) {
+	v = DecodeNfstime32(d)
+	return v
 }
 
-func WriteNfsMattrAcregmax(w io.Writer, m *Nfstime32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.WriteTo(w)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrAcregmax(e *wire.Encoder, v Nfstime32) {
+	EncodeNfstime32(e, v)
 }
-
-const NfsMattrAcregmaxEncodedSizeBytes = 8
 
 // Type definition "nfs_mattr_acdirmin".
 
 type NfsMattrAcdirmin = Nfstime32
 
-func ReadNfsMattrAcdirmin(r io.Reader, m *Nfstime32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.ReadFrom(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func DecodeNfsMattrAcdirmin(d *wire.Decoder) (v Nfstime32) {
+	v = DecodeNfstime32(d)
+	return v
 }
 
-func WriteNfsMattrAcdirmin(w io.Writer, m *Nfstime32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.WriteTo(w)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrAcdirmin(e *wire.Encoder, v Nfstime32) {
+	EncodeNfstime32(e, v)
 }
-
-const NfsMattrAcdirminEncodedSizeBytes = 8
 
 // Type definition "nfs_mattr_acdirmax".
 
 type NfsMattrAcdirmax = Nfstime32
 
-func ReadNfsMattrAcdirmax(r io.Reader, m *Nfstime32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.ReadFrom(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func DecodeNfsMattrAcdirmax(d *wire.Decoder) (v Nfstime32) {
+	v = DecodeNfstime32(d)
+	return v
 }
 
-func WriteNfsMattrAcdirmax(w io.Writer, m *Nfstime32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.WriteTo(w)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrAcdirmax(e *wire.Encoder, v Nfstime32) {
+	EncodeNfstime32(e, v)
 }
-
-const NfsMattrAcdirmaxEncodedSizeBytes = 8
 
 // Type definition "nfs_mattr_acrootdirmin".
 
 type NfsMattrAcrootdirmin = Nfstime32
 
-func ReadNfsMattrAcrootdirmin(r io.Reader, m *Nfstime32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.ReadFrom(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func DecodeNfsMattrAcrootdirmin(d *wire.Decoder) (v Nfstime32) {
+	v = DecodeNfstime32(d)
+	return v
 }
 
-func WriteNfsMattrAcrootdirmin(w io.Writer, m *Nfstime32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.WriteTo(w)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrAcrootdirmin(e *wire.Encoder, v Nfstime32) {
+	EncodeNfstime32(e, v)
 }
-
-const NfsMattrAcrootdirminEncodedSizeBytes = 8
 
 // Type definition "nfs_mattr_acrootdirmax".
 
 type NfsMattrAcrootdirmax = Nfstime32
 
-func ReadNfsMattrAcrootdirmax(r io.Reader, m *Nfstime32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.ReadFrom(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func DecodeNfsMattrAcrootdirmax(d *wire.Decoder) (v Nfstime32) {
+	v = DecodeNfstime32(d)
+	return v
 }
 
-func WriteNfsMattrAcrootdirmax(w io.Writer, m *Nfstime32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.WriteTo(w)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrAcrootdirmax(e *wire.Encoder, v Nfstime32) {
+	EncodeNfstime32(e, v)
 }
-
-const NfsMattrAcrootdirmaxEncodedSizeBytes = 8
 
 // Type definition "nfs_mattr_lock_mode".
 
 type NfsMattrLockMode = NfsLockMode
 
-func ReadNfsMattrLockMode(r io.Reader) (m NfsLockMode, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrLockMode(d *wire.Decoder) (v NfsLockMode) {
+	v = DecodeNfsLockMode(d)
+	return v
 }
 
-func WriteNfsMattrLockMode(w io.Writer, m NfsLockMode) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrLockMode(e *wire.Encoder, v NfsLockMode) {
+	EncodeNfsLockMode(e, v)
 }
-
-const NfsMattrLockModeEncodedSizeBytes = 4
 
 // Type definition "nfs_mattr_security".
 
-type NfsMattrSecurity = []uint32
+type NfsMattrSecurity = Uint32TArray
 
-func ReadNfsMattrSecurity(r io.Reader) (m []uint32, nTotal int64, err error) {
-	var nField int64
-	var nElements uint32
-	nElements, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	if nElements > 4294967295 {
-		err = fmt.Errorf("size of %d elements exceeds nfs_mattr_security's maximum of 4294967295 elements", nElements)
-		goto done
-	}
-	for nElements > 0 {
-		nElements--
-		mParent := &m
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mParent = append(*mParent, m)
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrSecurity(d *wire.Decoder) (v Uint32TArray) {
+	v = decodeUint32TArray(d, 4294967295)
+	return v
 }
 
-func WriteNfsMattrSecurity(w io.Writer, m []uint32) (nTotal int64, err error) {
-	var nField int64
-	if uint(len(m)) > 4294967295 {
-		err = fmt.Errorf("size of %d elements exceeds nfs_mattr_security's maximum of 4294967295 elements", len(m))
-		goto done
-	}
-	nField, err = runtime.WriteUnsignedInt(w, uint32(len(m)))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	for _, m := range m {
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
-}
+type NfsMattrSecurityWriter = Uint32TArrayWriter
 
-func GetNfsMattrSecurityEncodedSizeBytes(m []uint32) (nTotal int) {
-	nTotal += 4 + 4*len(m)
-	return nTotal
+func NewNfsMattrSecurityWriter(e *wire.Encoder) Uint32TArrayWriter {
+	return newUint32TArrayWriter(e)
 }
 
 // Type definition "nfs_mattr_maxgrouplist".
 
 type NfsMattrMaxgrouplist = uint32
 
-func ReadNfsMattrMaxgrouplist(r io.Reader) (m uint32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrMaxgrouplist(d *wire.Decoder) (v uint32) {
+	v = nfsv4.DecodeUint32T(d)
+	return v
 }
 
-func WriteNfsMattrMaxgrouplist(w io.Writer, m uint32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrMaxgrouplist(e *wire.Encoder, v uint32) {
+	nfsv4.EncodeUint32T(e, v)
 }
-
-const NfsMattrMaxgrouplistEncodedSizeBytes = 4
 
 // Type definition "nfs_mattr_socket_type".
 
-type NfsMattrSocketType = string
+type NfsMattrSocketType = []byte
 
-func ReadNfsMattrSocketType(r io.Reader) (m string, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadASCIIString(r, 4294967295)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrSocketType(d *wire.Decoder) (v []byte) {
+	v = d.ASCIIString(4294967295)
+	return v
 }
 
-func WriteNfsMattrSocketType(w io.Writer, m string) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteASCIIString(w, 4294967295, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
-
-func GetNfsMattrSocketTypeEncodedSizeBytes(m string) (nTotal int) {
-	nTotal += (len(m) + 7) &^ 3
-	return nTotal
+func EncodeNfsMattrSocketType(e *wire.Encoder, v []byte) {
+	e.VariableLengthOpaque(v)
 }
 
 // Type definition "nfs_mattr_nfs_port".
 
 type NfsMattrNfsPort = uint32
 
-func ReadNfsMattrNfsPort(r io.Reader) (m uint32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrNfsPort(d *wire.Decoder) (v uint32) {
+	v = nfsv4.DecodeUint32T(d)
+	return v
 }
 
-func WriteNfsMattrNfsPort(w io.Writer, m uint32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrNfsPort(e *wire.Encoder, v uint32) {
+	nfsv4.EncodeUint32T(e, v)
 }
-
-const NfsMattrNfsPortEncodedSizeBytes = 4
 
 // Type definition "nfs_mattr_mount_port".
 
 type NfsMattrMountPort = uint32
 
-func ReadNfsMattrMountPort(r io.Reader) (m uint32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrMountPort(d *wire.Decoder) (v uint32) {
+	v = nfsv4.DecodeUint32T(d)
+	return v
 }
 
-func WriteNfsMattrMountPort(w io.Writer, m uint32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrMountPort(e *wire.Encoder, v uint32) {
+	nfsv4.EncodeUint32T(e, v)
 }
-
-const NfsMattrMountPortEncodedSizeBytes = 4
 
 // Type definition "nfs_mattr_request_timeout".
 
 type NfsMattrRequestTimeout = Nfstime32
 
-func ReadNfsMattrRequestTimeout(r io.Reader, m *Nfstime32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.ReadFrom(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func DecodeNfsMattrRequestTimeout(d *wire.Decoder) (v Nfstime32) {
+	v = DecodeNfstime32(d)
+	return v
 }
 
-func WriteNfsMattrRequestTimeout(w io.Writer, m *Nfstime32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.WriteTo(w)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrRequestTimeout(e *wire.Encoder, v Nfstime32) {
+	EncodeNfstime32(e, v)
 }
-
-const NfsMattrRequestTimeoutEncodedSizeBytes = 8
 
 // Type definition "nfs_mattr_soft_retry_count".
 
 type NfsMattrSoftRetryCount = uint32
 
-func ReadNfsMattrSoftRetryCount(r io.Reader) (m uint32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrSoftRetryCount(d *wire.Decoder) (v uint32) {
+	v = nfsv4.DecodeUint32T(d)
+	return v
 }
 
-func WriteNfsMattrSoftRetryCount(w io.Writer, m uint32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrSoftRetryCount(e *wire.Encoder, v uint32) {
+	nfsv4.EncodeUint32T(e, v)
 }
-
-const NfsMattrSoftRetryCountEncodedSizeBytes = 4
 
 // Type definition "nfs_mattr_dead_timeout".
 
 type NfsMattrDeadTimeout = Nfstime32
 
-func ReadNfsMattrDeadTimeout(r io.Reader, m *Nfstime32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.ReadFrom(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func DecodeNfsMattrDeadTimeout(d *wire.Decoder) (v Nfstime32) {
+	v = DecodeNfstime32(d)
+	return v
 }
 
-func WriteNfsMattrDeadTimeout(w io.Writer, m *Nfstime32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.WriteTo(w)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrDeadTimeout(e *wire.Encoder, v Nfstime32) {
+	EncodeNfstime32(e, v)
 }
-
-const NfsMattrDeadTimeoutEncodedSizeBytes = 8
 
 // Type definition "nfs_mattr_fh".
 
 type NfsMattrFh = []byte
 
-func ReadNfsMattrFh(r io.Reader) (m []byte, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadVariableLengthOpaque(r, 128)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrFh(d *wire.Decoder) (v []byte) {
+	v = d.VariableLengthOpaque(128)
+	return v
 }
 
-func WriteNfsMattrFh(w io.Writer, m []byte) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteVariableLengthOpaque(w, 128, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
-
-func GetNfsMattrFhEncodedSizeBytes(m []byte) (nTotal int) {
-	nTotal += (len(m) + 7) &^ 3
-	return nTotal
+func EncodeNfsMattrFh(e *wire.Encoder, v []byte) {
+	e.VariableLengthOpaque(v)
 }
 
 // Type definition "nfs_mattr_fs_locations".
 
 type NfsMattrFsLocations = NfsFsLocations
 
-func ReadNfsMattrFsLocations(r io.Reader, m *NfsFsLocations) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.ReadFrom(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func DecodeNfsMattrFsLocations(d *wire.Decoder) (v NfsFsLocations) {
+	v = DecodeNfsFsLocations(d)
+	return v
 }
 
-func WriteNfsMattrFsLocations(w io.Writer, m *NfsFsLocations) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.WriteTo(w)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
+type NfsMattrFsLocationsWriter = NfsFsLocationsWriter
 
-func GetNfsMattrFsLocationsEncodedSizeBytes(m *NfsFsLocations) (nTotal int) {
-	nTotal += m.GetEncodedSizeBytes()
-	return nTotal
+func NewNfsMattrFsLocationsWriter(e *wire.Encoder) NfsFsLocationsWriter {
+	return NewNfsFsLocationsWriter(e)
 }
 
 // Type definition "nfs_mattr_mntflags".
 
 type NfsMattrMntflags = uint32
 
-func ReadNfsMattrMntflags(r io.Reader) (m uint32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrMntflags(d *wire.Decoder) (v uint32) {
+	v = nfsv4.DecodeUint32T(d)
+	return v
 }
 
-func WriteNfsMattrMntflags(w io.Writer, m uint32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrMntflags(e *wire.Encoder, v uint32) {
+	nfsv4.EncodeUint32T(e, v)
 }
-
-const NfsMattrMntflagsEncodedSizeBytes = 4
 
 // Type definition "nfs_mattr_mntfrom".
 
-type NfsMattrMntfrom = string
+type NfsMattrMntfrom = []byte
 
-func ReadNfsMattrMntfrom(r io.Reader) (m string, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadASCIIString(r, 1024)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrMntfrom(d *wire.Decoder) (v []byte) {
+	v = d.ASCIIString(1024)
+	return v
 }
 
-func WriteNfsMattrMntfrom(w io.Writer, m string) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteASCIIString(w, 1024, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
-
-func GetNfsMattrMntfromEncodedSizeBytes(m string) (nTotal int) {
-	nTotal += (len(m) + 7) &^ 3
-	return nTotal
+func EncodeNfsMattrMntfrom(e *wire.Encoder, v []byte) {
+	e.VariableLengthOpaque(v)
 }
 
 // Type definition "nfs_mattr_realm".
 
-type NfsMattrRealm = string
+type NfsMattrRealm = []byte
 
-func ReadNfsMattrRealm(r io.Reader) (m string, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadASCIIString(r, 1024)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrRealm(d *wire.Decoder) (v []byte) {
+	v = d.ASCIIString(1024)
+	return v
 }
 
-func WriteNfsMattrRealm(w io.Writer, m string) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteASCIIString(w, 1024, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
-
-func GetNfsMattrRealmEncodedSizeBytes(m string) (nTotal int) {
-	nTotal += (len(m) + 7) &^ 3
-	return nTotal
+func EncodeNfsMattrRealm(e *wire.Encoder, v []byte) {
+	e.VariableLengthOpaque(v)
 }
 
 // Type definition "nfs_mattr_principal".
 
-type NfsMattrPrincipal = string
+type NfsMattrPrincipal = []byte
 
-func ReadNfsMattrPrincipal(r io.Reader) (m string, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadASCIIString(r, 1024)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrPrincipal(d *wire.Decoder) (v []byte) {
+	v = d.ASCIIString(1024)
+	return v
 }
 
-func WriteNfsMattrPrincipal(w io.Writer, m string) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteASCIIString(w, 1024, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
-
-func GetNfsMattrPrincipalEncodedSizeBytes(m string) (nTotal int) {
-	nTotal += (len(m) + 7) &^ 3
-	return nTotal
+func EncodeNfsMattrPrincipal(e *wire.Encoder, v []byte) {
+	e.VariableLengthOpaque(v)
 }
 
 // Type definition "nfs_mattr_svcpinc".
 
-type NfsMattrSvcpinc = string
+type NfsMattrSvcpinc = []byte
 
-func ReadNfsMattrSvcpinc(r io.Reader) (m string, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadASCIIString(r, 1024)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrSvcpinc(d *wire.Decoder) (v []byte) {
+	v = d.ASCIIString(1024)
+	return v
 }
 
-func WriteNfsMattrSvcpinc(w io.Writer, m string) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteASCIIString(w, 1024, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
-
-func GetNfsMattrSvcpincEncodedSizeBytes(m string) (nTotal int) {
-	nTotal += (len(m) + 7) &^ 3
-	return nTotal
+func EncodeNfsMattrSvcpinc(e *wire.Encoder, v []byte) {
+	e.VariableLengthOpaque(v)
 }
 
 // Type definition "nfs_mattr_version_range".
 
 type NfsMattrVersionRange = NfsVersionRange
 
-func ReadNfsMattrVersionRange(r io.Reader, m *NfsVersionRange) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.ReadFrom(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func DecodeNfsMattrVersionRange(d *wire.Decoder) (v NfsVersionRange) {
+	v = DecodeNfsVersionRange(d)
+	return v
 }
 
-func WriteNfsMattrVersionRange(w io.Writer, m *NfsVersionRange) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.WriteTo(w)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrVersionRange(e *wire.Encoder, v NfsVersionRange) {
+	EncodeNfsVersionRange(e, v)
 }
-
-const NfsMattrVersionRangeEncodedSizeBytes = 8
 
 // Type definition "nfs_mattr_kerb_etype".
 
 type NfsMattrKerbEtype = NfsEtype
 
-func ReadNfsMattrKerbEtype(r io.Reader, m *NfsEtype) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.ReadFrom(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func DecodeNfsMattrKerbEtype(d *wire.Decoder) (v NfsEtype) {
+	v = DecodeNfsEtype(d)
+	return v
 }
 
-func WriteNfsMattrKerbEtype(w io.Writer, m *NfsEtype) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.WriteTo(w)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrKerbEtype(e *wire.Encoder, v NfsEtype) {
+	EncodeNfsEtype(e, v)
 }
-
-const NfsMattrKerbEtypeEncodedSizeBytes = 20
 
 // Type definition "nfs_mattr_local_nfs_port".
 
-type NfsMattrLocalNfsPort = string
+type NfsMattrLocalNfsPort = []byte
 
-func ReadNfsMattrLocalNfsPort(r io.Reader) (m string, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadASCIIString(r, 1024)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrLocalNfsPort(d *wire.Decoder) (v []byte) {
+	v = d.ASCIIString(1024)
+	return v
 }
 
-func WriteNfsMattrLocalNfsPort(w io.Writer, m string) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteASCIIString(w, 1024, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
-
-func GetNfsMattrLocalNfsPortEncodedSizeBytes(m string) (nTotal int) {
-	nTotal += (len(m) + 7) &^ 3
-	return nTotal
+func EncodeNfsMattrLocalNfsPort(e *wire.Encoder, v []byte) {
+	e.VariableLengthOpaque(v)
 }
 
 // Type definition "nfs_mattr_local_mount_port".
 
-type NfsMattrLocalMountPort = string
+type NfsMattrLocalMountPort = []byte
 
-func ReadNfsMattrLocalMountPort(r io.Reader) (m string, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadASCIIString(r, 1024)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrLocalMountPort(d *wire.Decoder) (v []byte) {
+	v = d.ASCIIString(1024)
+	return v
 }
 
-func WriteNfsMattrLocalMountPort(w io.Writer, m string) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteASCIIString(w, 1024, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
-
-func GetNfsMattrLocalMountPortEncodedSizeBytes(m string) (nTotal int) {
-	nTotal += (len(m) + 7) &^ 3
-	return nTotal
+func EncodeNfsMattrLocalMountPort(e *wire.Encoder, v []byte) {
+	e.VariableLengthOpaque(v)
 }
 
 // Type definition "nfs_mattr_set_mount_owner".
 
 type NfsMattrSetMountOwner = uint32
 
-func ReadNfsMattrSetMountOwner(r io.Reader) (m uint32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrSetMountOwner(d *wire.Decoder) (v uint32) {
+	v = nfsv4.DecodeUint32T(d)
+	return v
 }
 
-func WriteNfsMattrSetMountOwner(w io.Writer, m uint32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrSetMountOwner(e *wire.Encoder, v uint32) {
+	nfsv4.EncodeUint32T(e, v)
 }
-
-const NfsMattrSetMountOwnerEncodedSizeBytes = 4
 
 // Type definition "nfs_mattr_readlink_nocache".
 
 type NfsMattrReadlinkNocache = NfsReadlinkCacheMode
 
-func ReadNfsMattrReadlinkNocache(r io.Reader) (m NfsReadlinkCacheMode, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrReadlinkNocache(d *wire.Decoder) (v NfsReadlinkCacheMode) {
+	v = DecodeNfsReadlinkCacheMode(d)
+	return v
 }
 
-func WriteNfsMattrReadlinkNocache(w io.Writer, m NfsReadlinkCacheMode) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrReadlinkNocache(e *wire.Encoder, v NfsReadlinkCacheMode) {
+	EncodeNfsReadlinkCacheMode(e, v)
 }
-
-const NfsMattrReadlinkNocacheEncodedSizeBytes = 4
 
 // Type definition "nfs_mattr_access_cache".
 
 type NfsMattrAccessCache = uint32
 
-func ReadNfsMattrAccessCache(r io.Reader) (m uint32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeNfsMattrAccessCache(d *wire.Decoder) (v uint32) {
+	v = nfsv4.DecodeUint32T(d)
+	return v
 }
 
-func WriteNfsMattrAccessCache(w io.Writer, m uint32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeNfsMattrAccessCache(e *wire.Encoder, v uint32) {
+	nfsv4.EncodeUint32T(e, v)
 }
-
-const NfsMattrAccessCacheEncodedSizeBytes = 4
 
 const NFS_MATTR_FLAGS = 0
 
@@ -2438,7 +1243,6 @@ const NFS_MFLAG_NOOPAQUE_AUTH = 19
 const NFS_MFLAG_SKIP_RENEW = 20
 
 // Type definition "nfs_mount_args".
-
 type NfsMountArgs struct {
 	ArgsVersion    uint32
 	ArgsLength     uint32
@@ -2446,164 +1250,78 @@ type NfsMountArgs struct {
 	NfsMountAttrs  NfsMattr
 }
 
-func (m *NfsMountArgs) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.ArgsVersion
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.ArgsLength
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.XdrArgsVersion
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.NfsMountAttrs
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
+func DecodeNfsMountArgs(d *wire.Decoder) (v NfsMountArgs) {
+	v.ArgsVersion = nfsv4.DecodeUint32T(d)
+	v.ArgsLength = nfsv4.DecodeUint32T(d)
+	v.XdrArgsVersion = nfsv4.DecodeUint32T(d)
+	v.NfsMountAttrs = DecodeNfsMattr(d)
+	return v
 }
 
-func (m *NfsMountArgs) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.ArgsVersion
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.ArgsLength
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.XdrArgsVersion
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.NfsMountAttrs
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
+type NfsMountArgsWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *NfsMountArgs) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 4
-	nTotal += 4
-	{
-		m := &m.NfsMountAttrs
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return nTotal
+func NewNfsMountArgsWriter(e *wire.Encoder) NfsMountArgsWriter {
+	return NfsMountArgsWriter{e: e, start: e.Zero(12)}
+}
+
+func (w NfsMountArgsWriter) SetArgsVersion(v uint32) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	nfsv4.EncodeUint32T(e, v)
+}
+
+func (w NfsMountArgsWriter) SetArgsLength(v uint32) {
+	p := w.e.Patch(w.start+4, 4)
+	e := &p
+	nfsv4.EncodeUint32T(e, v)
+}
+
+func (w NfsMountArgsWriter) SetXdrArgsVersion(v uint32) {
+	p := w.e.Patch(w.start+8, 4)
+	e := &p
+	nfsv4.EncodeUint32T(e, v)
+}
+
+func (w NfsMountArgsWriter) NfsMountAttrs() NfsMattrWriter {
+	e := w.e
+	e.Truncate(w.start + 12)
+	return NewNfsMattrWriter(e)
 }
 
 // Type definition "nfs_miattr_flags".
 
 type NfsMiattrFlags = NfsFlagSet
 
-func ReadNfsMiattrFlags(r io.Reader, m *NfsFlagSet) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.ReadFrom(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func DecodeNfsMiattrFlags(d *wire.Decoder) (v NfsFlagSet) {
+	v = DecodeNfsFlagSet(d)
+	return v
 }
 
-func WriteNfsMiattrFlags(w io.Writer, m *NfsFlagSet) (nTotal int64, err error) {
-	var nField int64
-	nField, err = m.WriteTo(w)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
+type NfsMiattrFlagsWriter = NfsFlagSetWriter
 
-func GetNfsMiattrFlagsEncodedSizeBytes(m *NfsFlagSet) (nTotal int) {
-	nTotal += m.GetEncodedSizeBytes()
-	return nTotal
+func NewNfsMiattrFlagsWriter(e *wire.Encoder) NfsFlagSetWriter {
+	return NewNfsFlagSetWriter(e)
 }
 
 // Type definition "nfs_miattr_cur_loc_index".
 
 type NfsMiattrCurLocIndex = [4]uint32
 
-func ReadNfsMiattrCurLocIndex(r io.Reader, m *[4]uint32) (nTotal int64, err error) {
-	var nField int64
-	mParent := m
-	for i := 0; i < len(m); i++ {
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		mParent[i] = m
+func DecodeNfsMiattrCurLocIndex(d *wire.Decoder) (v [4]uint32) {
+	for i := range v {
+		v[i] = nfsv4.DecodeUint32T(d)
 	}
-done:
-	return nTotal, err
+	return v
 }
 
-func WriteNfsMiattrCurLocIndex(w io.Writer, m *[4]uint32) (nTotal int64, err error) {
-	var nField int64
-	for _, m := range m {
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+func EncodeNfsMiattrCurLocIndex(e *wire.Encoder, v [4]uint32) {
+	for i := range v {
+		nfsv4.EncodeUint32T(e, v[i])
 	}
-done:
-	return nTotal, err
 }
-
-const NfsMiattrCurLocIndexEncodedSizeBytes = 16
 
 const NFS_MIATTR_FLAGS = 0
 
@@ -2620,97 +1338,77 @@ const NFS_MIFLAG_NOTRESP = 1
 const NFS_MIFLAG_RECOVERY = 2
 
 // Type definition "nfs_miattr".
-
 type NfsMiattr struct {
-	Attrmask []uint32
+	Attrmask Uint32TArray
 	AttrVals []byte
 }
 
-func (m *NfsMiattr) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Attrmask
-		var m []uint32
-		var nElements uint32
-		nElements, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if nElements > 4294967295 {
-			err = fmt.Errorf("size of %d elements exceeds bitmap's maximum of 4294967295 elements", nElements)
-			goto done
-		}
-		for nElements > 0 {
-			nElements--
-			mParent := &m
-			var m uint32
-			m, nField, err = runtime.ReadUnsignedInt(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			*mParent = append(*mParent, m)
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.AttrVals
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 4294967295)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return nTotal, err
+func DecodeNfsMiattr(d *wire.Decoder) (v NfsMiattr) {
+	v.Attrmask = DecodeBitmap(d)
+	v.AttrVals = DecodeAttrlist(d)
+	return v
 }
 
-func (m *NfsMiattr) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Attrmask
-		if uint(len(m)) > 4294967295 {
-			err = fmt.Errorf("size of %d elements exceeds bitmap's maximum of 4294967295 elements", len(m))
-			goto done
-		}
-		nField, err = runtime.WriteUnsignedInt(w, uint32(len(m)))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		for _, m := range m {
-			nField, err = runtime.WriteUnsignedInt(w, m)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-	{
-		m := m.AttrVals
-		nField, err = runtime.WriteVariableLengthOpaque(w, 4294967295, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
+type NfsMiattrWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *NfsMiattr) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Attrmask
-		nTotal += 4 + 4*len(m)
-	}
-	{
-		m := m.AttrVals
-		nTotal += (len(m) + 7) &^ 3
-	}
-	return nTotal
+func NewNfsMiattrWriter(e *wire.Encoder) NfsMiattrWriter {
+	return NfsMiattrWriter{e: e, start: e.Zero(0)}
+}
+
+func (w NfsMiattrWriter) Attrmask() Uint32TArrayWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewBitmapWriter(e)
+}
+
+// AfterAttrmask returns a writer for the fields following Attrmask. It must
+// be called exactly once, after Attrmask has been written.
+func (w NfsMiattrWriter) AfterAttrmask() NfsMiattrAfterAttrmaskWriter {
+	return newNfsMiattrAfterAttrmaskWriter(w.e)
+}
+
+type NfsMiattrAfterAttrmaskWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNfsMiattrAfterAttrmaskWriter(e *wire.Encoder) NfsMiattrAfterAttrmaskWriter {
+	return NfsMiattrAfterAttrmaskWriter{e: e, start: e.Zero(0)}
+}
+
+func (w NfsMiattrAfterAttrmaskWriter) AttrVals(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeAttrlist(e, v)
+}
+
+// AttrValsBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitAttrVals(). Its initial contents
+// are unspecified.
+func (w NfsMiattrAfterAttrmaskWriter) AttrValsBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitAttrVals sets the actual size of the data written into the buffer.
+func (w NfsMiattrAfterAttrmaskWriter) CommitAttrVals(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start, sizeBytes)
+}
+
+// BeginAttrVals returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndAttrVals().
+func (w NfsMiattrAfterAttrmaskWriter) BeginAttrVals() *wire.Encoder {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w NfsMiattrAfterAttrmaskWriter) EndAttrVals() {
+	w.e.CommitVariableLengthOpaque(w.start, w.e.Len()-(w.start+4))
 }
 
 const NFS_MOUNT_INFO_VERSION = 0
@@ -2720,83 +1418,411 @@ const NFS_MIATTR_BITMAP_LEN = 1
 const NFS_MIFLAG_BITMAP_LEN = 1
 
 // Type definition "nfs_mount_info".
-
 type NfsMountInfo struct {
 	InfoVersion       uint32
 	InfoLength        uint32
 	NfsMountinfoAttrs NfsMiattr
 }
 
-func (m *NfsMountInfo) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.InfoVersion
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.InfoLength
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		m := &m.NfsMountinfoAttrs
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
+func DecodeNfsMountInfo(d *wire.Decoder) (v NfsMountInfo) {
+	v.InfoVersion = nfsv4.DecodeUint32T(d)
+	v.InfoLength = nfsv4.DecodeUint32T(d)
+	v.NfsMountinfoAttrs = DecodeNfsMiattr(d)
+	return v
 }
 
-func (m *NfsMountInfo) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.InfoVersion
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.InfoLength
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.NfsMountinfoAttrs
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
+type NfsMountInfoWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *NfsMountInfo) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 4
-	{
-		m := &m.NfsMountinfoAttrs
-		nTotal += m.GetEncodedSizeBytes()
+func NewNfsMountInfoWriter(e *wire.Encoder) NfsMountInfoWriter {
+	return NfsMountInfoWriter{e: e, start: e.Zero(8)}
+}
+
+func (w NfsMountInfoWriter) SetInfoVersion(v uint32) {
+	p := w.e.Patch(w.start, 4)
+	e := &p
+	nfsv4.EncodeUint32T(e, v)
+}
+
+func (w NfsMountInfoWriter) SetInfoLength(v uint32) {
+	p := w.e.Patch(w.start+4, 4)
+	e := &p
+	nfsv4.EncodeUint32T(e, v)
+}
+
+func (w NfsMountInfoWriter) NfsMountinfoAttrs() NfsMiattrWriter {
+	e := w.e
+	e.Truncate(w.start + 8)
+	return NewNfsMiattrWriter(e)
+}
+
+// ComponentArray is a variable length array whose elements are decoded when
+// accessed. As elements are validated up front, accessing them cannot fail.
+type ComponentArray struct {
+	b []byte
+	n uint32
+}
+
+func decodeComponentArray(d *wire.Decoder, maximum uint32) ComponentArray {
+	n := d.Length(maximum)
+	b := d.Rest()
+	for i := uint32(0); i < n && d.Err() == nil; i++ {
+		var v []byte
+		v = DecodeComponent(d)
+		_ = v
 	}
-	return nTotal
+	if d.Err() != nil {
+		return ComponentArray{}
+	}
+	return ComponentArray{b: d.ConsumedSince(b), n: n}
+}
+
+// Len returns the number of elements remaining in the array.
+func (a ComponentArray) Len() int {
+	return int(a.n)
+}
+
+// Next removes the first element from the array and returns it.
+func (a *ComponentArray) Next() (v []byte, ok bool) {
+	if a.n == 0 {
+		return v, ok
+	}
+	dec := wire.NewDecoder(a.b)
+	d := &dec
+	v = DecodeComponent(d)
+	a.b = d.Rest()
+	a.n--
+	return v, true
+}
+
+type ComponentArrayWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newComponentArrayWriter(e *wire.Encoder) ComponentArrayWriter {
+	return ComponentArrayWriter{e: e, start: e.Zero(4)}
+}
+
+func (w ComponentArrayWriter) Add(values ...[]byte) {
+	e := w.e
+	for _, v := range values {
+		EncodeComponent(e, v)
+		e.Increment(w.start, 1)
+	}
+}
+
+// AddAll appends all elements remaining in an existing array.
+func (w ComponentArrayWriter) AddAll(a ComponentArray) {
+	e := w.e
+	copy(e.Reserve(len(a.b)), a.b)
+	e.Increment(w.start, a.n)
+}
+
+// Elements returns the elements that have been written so far, all of
+// which must be complete. The array is only valid until the next time
+// anything is written.
+func (w ComponentArrayWriter) Elements() ComponentArray {
+	dec := wire.NewDecoder(w.e.Bytes()[w.start:])
+	d := &dec
+	n := d.Uint32()
+	return ComponentArray{b: d.Rest(), n: n}
+}
+
+// NfsFsLocationArray is a variable length array whose elements are decoded when
+// accessed. As elements are validated up front, accessing them cannot fail.
+type NfsFsLocationArray struct {
+	b []byte
+	n uint32
+}
+
+func decodeNfsFsLocationArray(d *wire.Decoder, maximum uint32) NfsFsLocationArray {
+	n := d.Length(maximum)
+	b := d.Rest()
+	for i := uint32(0); i < n && d.Err() == nil; i++ {
+		var v NfsFsLocation
+		v = DecodeNfsFsLocation(d)
+		_ = v
+	}
+	if d.Err() != nil {
+		return NfsFsLocationArray{}
+	}
+	return NfsFsLocationArray{b: d.ConsumedSince(b), n: n}
+}
+
+// Len returns the number of elements remaining in the array.
+func (a NfsFsLocationArray) Len() int {
+	return int(a.n)
+}
+
+// Next removes the first element from the array and returns it.
+func (a *NfsFsLocationArray) Next() (v NfsFsLocation, ok bool) {
+	if a.n == 0 {
+		return v, ok
+	}
+	dec := wire.NewDecoder(a.b)
+	d := &dec
+	v = DecodeNfsFsLocation(d)
+	a.b = d.Rest()
+	a.n--
+	return v, true
+}
+
+type NfsFsLocationArrayWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNfsFsLocationArrayWriter(e *wire.Encoder) NfsFsLocationArrayWriter {
+	return NfsFsLocationArrayWriter{e: e, start: e.Zero(4)}
+}
+
+func (w NfsFsLocationArrayWriter) Add() NfsFsLocationWriter {
+	e := w.e
+	e.Increment(w.start, 1)
+	return NewNfsFsLocationWriter(e)
+}
+
+// AddAll appends all elements remaining in an existing array.
+func (w NfsFsLocationArrayWriter) AddAll(a NfsFsLocationArray) {
+	e := w.e
+	copy(e.Reserve(len(a.b)), a.b)
+	e.Increment(w.start, a.n)
+}
+
+// Elements returns the elements that have been written so far, all of
+// which must be complete. The array is only valid until the next time
+// anything is written.
+func (w NfsFsLocationArrayWriter) Elements() NfsFsLocationArray {
+	dec := wire.NewDecoder(w.e.Bytes()[w.start:])
+	d := &dec
+	n := d.Uint32()
+	return NfsFsLocationArray{b: d.Rest(), n: n}
+}
+
+// NfsFsServerArray is a variable length array whose elements are decoded when
+// accessed. As elements are validated up front, accessing them cannot fail.
+type NfsFsServerArray struct {
+	b []byte
+	n uint32
+}
+
+func decodeNfsFsServerArray(d *wire.Decoder, maximum uint32) NfsFsServerArray {
+	n := d.Length(maximum)
+	b := d.Rest()
+	for i := uint32(0); i < n && d.Err() == nil; i++ {
+		var v NfsFsServer
+		v = DecodeNfsFsServer(d)
+		_ = v
+	}
+	if d.Err() != nil {
+		return NfsFsServerArray{}
+	}
+	return NfsFsServerArray{b: d.ConsumedSince(b), n: n}
+}
+
+// Len returns the number of elements remaining in the array.
+func (a NfsFsServerArray) Len() int {
+	return int(a.n)
+}
+
+// Next removes the first element from the array and returns it.
+func (a *NfsFsServerArray) Next() (v NfsFsServer, ok bool) {
+	if a.n == 0 {
+		return v, ok
+	}
+	dec := wire.NewDecoder(a.b)
+	d := &dec
+	v = DecodeNfsFsServer(d)
+	a.b = d.Rest()
+	a.n--
+	return v, true
+}
+
+type NfsFsServerArrayWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newNfsFsServerArrayWriter(e *wire.Encoder) NfsFsServerArrayWriter {
+	return NfsFsServerArrayWriter{e: e, start: e.Zero(4)}
+}
+
+func (w NfsFsServerArrayWriter) Add() NfsFsServerWriter {
+	e := w.e
+	e.Increment(w.start, 1)
+	return NewNfsFsServerWriter(e)
+}
+
+// AddAll appends all elements remaining in an existing array.
+func (w NfsFsServerArrayWriter) AddAll(a NfsFsServerArray) {
+	e := w.e
+	copy(e.Reserve(len(a.b)), a.b)
+	e.Increment(w.start, a.n)
+}
+
+// Elements returns the elements that have been written so far, all of
+// which must be complete. The array is only valid until the next time
+// anything is written.
+func (w NfsFsServerArrayWriter) Elements() NfsFsServerArray {
+	dec := wire.NewDecoder(w.e.Bytes()[w.start:])
+	d := &dec
+	n := d.Uint32()
+	return NfsFsServerArray{b: d.Rest(), n: n}
+}
+
+// Uint32TArray is a variable length array whose elements are decoded when
+// accessed. As elements are validated up front, accessing them cannot fail.
+type Uint32TArray struct {
+	b []byte
+	n uint32
+}
+
+func decodeUint32TArray(d *wire.Decoder, maximum uint32) Uint32TArray {
+	n := d.Length(maximum)
+	b := d.Rest()
+	for i := uint32(0); i < n && d.Err() == nil; i++ {
+		var v uint32
+		v = nfsv4.DecodeUint32T(d)
+		_ = v
+	}
+	if d.Err() != nil {
+		return Uint32TArray{}
+	}
+	return Uint32TArray{b: d.ConsumedSince(b), n: n}
+}
+
+// Len returns the number of elements remaining in the array.
+func (a Uint32TArray) Len() int {
+	return int(a.n)
+}
+
+// At returns the element at a given index.
+func (a Uint32TArray) At(i int) (v uint32) {
+	dec := wire.NewDecoder(a.b[i*4:][:4:4])
+	d := &dec
+	v = nfsv4.DecodeUint32T(d)
+	return v
+}
+
+// Next removes the first element from the array and returns it.
+func (a *Uint32TArray) Next() (v uint32, ok bool) {
+	if a.n == 0 {
+		return v, ok
+	}
+	dec := wire.NewDecoder(a.b)
+	d := &dec
+	v = nfsv4.DecodeUint32T(d)
+	a.b = d.Rest()
+	a.n--
+	return v, true
+}
+
+type Uint32TArrayWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newUint32TArrayWriter(e *wire.Encoder) Uint32TArrayWriter {
+	return Uint32TArrayWriter{e: e, start: e.Zero(4)}
+}
+
+func (w Uint32TArrayWriter) Add(values ...uint32) {
+	e := w.e
+	for _, v := range values {
+		nfsv4.EncodeUint32T(e, v)
+		e.Increment(w.start, 1)
+	}
+}
+
+// AddAll appends all elements remaining in an existing array.
+func (w Uint32TArrayWriter) AddAll(a Uint32TArray) {
+	e := w.e
+	copy(e.Reserve(len(a.b)), a.b)
+	e.Increment(w.start, a.n)
+}
+
+// Elements returns the elements that have been written so far, all of
+// which must be complete. The array is only valid until the next time
+// anything is written.
+func (w Uint32TArrayWriter) Elements() Uint32TArray {
+	dec := wire.NewDecoder(w.e.Bytes()[w.start:])
+	d := &dec
+	n := d.Uint32()
+	return Uint32TArray{b: d.Rest(), n: n}
+}
+
+// Utf8strCisArray is a variable length array whose elements are decoded when
+// accessed. As elements are validated up front, accessing them cannot fail.
+type Utf8strCisArray struct {
+	b []byte
+	n uint32
+}
+
+func decodeUtf8strCisArray(d *wire.Decoder, maximum uint32) Utf8strCisArray {
+	n := d.Length(maximum)
+	b := d.Rest()
+	for i := uint32(0); i < n && d.Err() == nil; i++ {
+		var v []byte
+		v = nfsv4.DecodeUtf8strCis(d)
+		_ = v
+	}
+	if d.Err() != nil {
+		return Utf8strCisArray{}
+	}
+	return Utf8strCisArray{b: d.ConsumedSince(b), n: n}
+}
+
+// Len returns the number of elements remaining in the array.
+func (a Utf8strCisArray) Len() int {
+	return int(a.n)
+}
+
+// Next removes the first element from the array and returns it.
+func (a *Utf8strCisArray) Next() (v []byte, ok bool) {
+	if a.n == 0 {
+		return v, ok
+	}
+	dec := wire.NewDecoder(a.b)
+	d := &dec
+	v = nfsv4.DecodeUtf8strCis(d)
+	a.b = d.Rest()
+	a.n--
+	return v, true
+}
+
+type Utf8strCisArrayWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newUtf8strCisArrayWriter(e *wire.Encoder) Utf8strCisArrayWriter {
+	return Utf8strCisArrayWriter{e: e, start: e.Zero(4)}
+}
+
+func (w Utf8strCisArrayWriter) Add(values ...[]byte) {
+	e := w.e
+	for _, v := range values {
+		nfsv4.EncodeUtf8strCis(e, v)
+		e.Increment(w.start, 1)
+	}
+}
+
+// AddAll appends all elements remaining in an existing array.
+func (w Utf8strCisArrayWriter) AddAll(a Utf8strCisArray) {
+	e := w.e
+	copy(e.Reserve(len(a.b)), a.b)
+	e.Increment(w.start, a.n)
+}
+
+// Elements returns the elements that have been written so far, all of
+// which must be complete. The array is only valid until the next time
+// anything is written.
+func (w Utf8strCisArrayWriter) Elements() Utf8strCisArray {
+	dec := wire.NewDecoder(w.e.Bytes()[w.start:])
+	d := &dec
+	n := d.Uint32()
+	return Utf8strCisArray{b: d.Rest(), n: n}
 }

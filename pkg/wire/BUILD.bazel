@@ -1,0 +1,20 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "wire",
+    srcs = [
+        "decoder.go",
+        "encoder.go",
+    ],
+    importpath = "github.com/buildbarn/go-xdr/pkg/wire",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "wire_test",
+    srcs = ["wire_test.go"],
+    deps = [
+        ":wire",
+        "@com_github_stretchr_testify//require",
+    ],
+)

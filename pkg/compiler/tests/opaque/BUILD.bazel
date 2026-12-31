@@ -18,7 +18,7 @@ go_library(
     srcs = ["opaque.go"],
     importpath = "github.com/buildbarn/go-xdr/pkg/compiler/tests/opaque",
     visibility = ["//visibility:public"],
-    deps = ["//pkg/runtime"],
+    deps = ["//pkg/wire"],
 )
 
 go_test(
@@ -26,6 +26,7 @@ go_test(
     srcs = ["opaque_test.go"],
     deps = [
         ":opaque",
+        "//pkg/wire",
         "@com_github_stretchr_testify//require",
     ],
 )

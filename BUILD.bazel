@@ -10,8 +10,10 @@ gazelle(
 write_source_files(
     name = "write_bindings",
     additional_update_targets = [
+        "//pkg/compiler/tests/floating_point:write_floating_point",
         "//pkg/compiler/tests/nested:write_nested",
         "//pkg/compiler/tests/opaque:write_opaque",
+        "//pkg/compiler/tests/optional:write_optional",
         "//pkg/compiler/tests/rfc4506:write_rfc4506",
         "//pkg/protocols/darwin_nfs_sys_prot:write_darwin_nfs_sys_prot_xdr",
         "//pkg/protocols/mount:write_mount_xdr",

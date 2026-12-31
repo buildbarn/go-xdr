@@ -5,6 +5,7 @@ load("//tools:write_go_file.bzl", "write_go_file")
 go_xdr_library(
     name = "darwin_nfs_sys_prot_xdr",
     src = "darwin_nfs_sys_prot.x",
+    visibility = ["//visibility:public"],
     deps = ["//pkg/protocols/nfsv4:nfsv4_xdr"],
 )
 
@@ -22,6 +23,7 @@ go_library(
     importpath = "github.com/buildbarn/go-xdr/pkg/protocols/darwin_nfs_sys_prot",  # keep
     visibility = ["//visibility:public"],
     deps = [
-        "//pkg/runtime",  # keep
+        "//pkg/protocols/nfsv4",  # keep
+        "//pkg/wire",  # keep
     ],
 )

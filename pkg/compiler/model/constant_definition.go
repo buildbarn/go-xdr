@@ -22,13 +22,3 @@ func NewConstantDefinition(name string, constant *big.Int) Definition {
 func (d *constantDefinition) register(r Registry, pkg string) error {
 	return r.RegisterConstant(d.name, d.constant)
 }
-
-func (d *constantDefinition) emitAllDefinitions(s sink, r Resolver) error {
-	s.emitString("\n")
-	s.emitString("const ")
-	emitMacroCase(s, d.name)
-	s.emitString(" = ")
-	s.emitString(d.constant.String())
-	s.emitString("\n")
-	return nil
-}

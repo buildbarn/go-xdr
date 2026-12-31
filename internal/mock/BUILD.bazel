@@ -28,29 +28,18 @@ gomock(
     package = "mock",
 )
 
-gomock(
-    name = "nfsv4",
-    out = "nfsv4.go",
-    interfaces = ["Nfs4Program"],
-    library = "//pkg/protocols/nfsv4",
-    mockgen_model_library = "@org_uber_go_mock//mockgen/model",
-    mockgen_tool = "@org_uber_go_mock//mockgen",
-    package = "mock",
-)
-
 go_library(
     name = "mock",
     srcs = [
         "aliases.go",
-        "nfsv4.go",
         "rpcserver.go",
     ],
     importpath = "github.com/buildbarn/go-xdr/internal/mock",
     visibility = ["//:__subpackages__"],
     # keep
     deps = [
-        "//pkg/protocols/nfsv4",
         "//pkg/protocols/rpcv2",
+        "//pkg/wire",
         "@org_uber_go_mock//gomock",
     ],
 )

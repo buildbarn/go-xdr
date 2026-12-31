@@ -5,24 +5,33 @@ go_library(
     srcs = [
         "allow_authenticator.go",
         "authenticator.go",
+        "poison_norace.go",
+        "poison_race.go",
+        "request.go",
         "server.go",
     ],
     importpath = "github.com/buildbarn/go-xdr/pkg/rpcserver",
     visibility = ["//visibility:public"],
     deps = [
         "//pkg/protocols/rpcv2",
+        "//pkg/wire",
         "@org_golang_x_sync//errgroup",
     ],
 )
 
 go_test(
     name = "rpcserver_test",
-    srcs = ["server_test.go"],
+    srcs = [
+        "server_allocation_test.go",
+        "server_benchmark_test.go",
+        "server_test.go",
+    ],
     deps = [
         ":rpcserver",
         "//internal/mock",
         "//pkg/protocols/nfsv4",
         "//pkg/protocols/rpcv2",
+        "//pkg/wire",
         "@com_github_stretchr_testify//require",
         "@org_uber_go_mock//gomock",
     ],

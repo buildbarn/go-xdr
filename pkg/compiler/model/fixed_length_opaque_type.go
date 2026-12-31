@@ -2,6 +2,7 @@ package model
 
 import (
 	"errors"
+	"io"
 	"math/big"
 )
 
@@ -18,45 +19,8 @@ func NewFixedLengthOpaqueType(sizeBytes Value) Type {
 	}
 }
 
-func (t *fixedLengthOpaqueType) getEmittingValueVisitor(s sink, r Resolver) (valueVisitor, error) {
+func (t *fixedLengthOpaqueType) getEmittingValueVisitor(w io.StringWriter, r Resolver) (valueVisitor, error) {
 	return nil, errors.New("Opaque constants are not supported")
-}
-
-func (t *fixedLengthOpaqueType) emitDeclaration(s sink, r Resolver, i identifier) error {
-	s.emitString("[")
-	if err := t.sizeBytes.visit(newIntegerEmittingValueVisitor(s, r)); err != nil {
-		return err
-	}
-	s.emitString("]byte")
-	return nil
-}
-
-func (t *fixedLengthOpaqueType) emitAllDeclarations(s sink, r Resolver, i identifier) error {
-	return emitDeclarationsStructural(s, r, i, t, true, true)
-}
-
-func (t *fixedLengthOpaqueType) emitReadFrom(s sink, r Resolver, i identifier) error {
-	s.emitString("nField, err = ")
-	s.emitPackageNamePrefix(xdrRuntimePackage)
-	s.emitString("ReadFixedLengthOpaque(r, m[:])\n")
-	emitReadWriteErrorHandling(s)
-	return nil
-}
-
-func (t *fixedLengthOpaqueType) emitWriteTo(s sink, r Resolver, i identifier) error {
-	s.emitString("nField, err = ")
-	s.emitPackageNamePrefix(xdrRuntimePackage)
-	s.emitString("WriteFixedLengthOpaque(w, m[:])\n")
-	emitReadWriteErrorHandling(s)
-	return nil
-}
-
-func (t *fixedLengthOpaqueType) emitGetVariableEncodedSizeBytes(s sink, r Resolver, i identifier) error {
-	panic("Fixed length opaque types have a fixed size")
-}
-
-func (t *fixedLengthOpaqueType) isLarge(r Resolver) (bool, error) {
-	return true, nil
 }
 
 var paddingMask = big.NewInt(0x3)

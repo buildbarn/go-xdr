@@ -2,10 +2,7 @@
 package rfc4506
 
 import (
-	"fmt"
-	"io"
-
-	"github.com/buildbarn/go-xdr/pkg/runtime"
+	"github.com/buildbarn/go-xdr/pkg/wire"
 )
 
 const DOZEN = 12
@@ -14,614 +11,392 @@ const DOZEN = 12
 
 type Egg = int32
 
-func ReadEgg(r io.Reader) (m int32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeEgg(d *wire.Decoder) (v int32) {
+	v = d.Int32()
+	return v
 }
 
-func WriteEgg(w io.Writer, m int32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeEgg(e *wire.Encoder, v int32) {
+	e.Int32(v)
 }
-
-const EggEncodedSizeBytes = 4
 
 // Type definition "eggbox".
 
 type Eggbox = [12]int32
 
-func ReadEggbox(r io.Reader, m *[12]int32) (nTotal int64, err error) {
-	var nField int64
-	mParent := m
-	for i := 0; i < len(m); i++ {
-		var m int32
-		m, nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		mParent[i] = m
+func DecodeEggbox(d *wire.Decoder) (v [12]int32) {
+	for i := range v {
+		v[i] = DecodeEgg(d)
 	}
-done:
-	return nTotal, err
+	return v
 }
 
-func WriteEggbox(w io.Writer, m *[12]int32) (nTotal int64, err error) {
-	var nField int64
-	for _, m := range m {
-		nField, err = runtime.WriteInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+func EncodeEggbox(e *wire.Encoder, v [12]int32) {
+	for i := range v {
+		EncodeEgg(e, v[i])
 	}
-done:
-	return nTotal, err
 }
-
-const EggboxEncodedSizeBytes = 48
 
 // Type definition "eggs".
-
 type Eggs struct {
 	Fresheggs1 [12]int32
 	Fresheggs2 [12]int32
 }
 
-func (m *Eggs) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Fresheggs1
-		nField, err = ReadEggbox(r, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+func DecodeEggs(d *wire.Decoder) (v Eggs) {
+	v.Fresheggs1 = DecodeEggbox(d)
+	for i := range v.Fresheggs2 {
+		v.Fresheggs2[i] = DecodeEgg(d)
 	}
-	{
-		m := &m.Fresheggs2
-		mParent := m
-		for i := 0; i < len(m); i++ {
-			var m int32
-			m, nField, err = runtime.ReadInt(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			mParent[i] = m
-		}
-	}
-done:
-	return nTotal, err
+	return v
 }
 
-func (m *Eggs) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := &m.Fresheggs1
-		nField, err = WriteEggbox(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+func EncodeEggs(e *wire.Encoder, v Eggs) {
+	EncodeEggbox(e, v.Fresheggs1)
+	for i := range v.Fresheggs2 {
+		EncodeEgg(e, v.Fresheggs2[i])
 	}
-	{
-		m := &m.Fresheggs2
-		for _, m := range m {
-			nField, err = runtime.WriteInt(w, m)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-done:
-	return nTotal, err
 }
-
-const EggsEncodedSizeBytes = 96
 
 // Type definition "stringentry1".
-
 type Stringentry1 struct {
-	Item string
-	Next *Stringentry1
+	Item []byte
+	Next Stringentry1List
 }
 
-func (m *Stringentry1) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Item
-		var m string
-		m, nField, err = runtime.ReadASCIIString(r, 4294967295)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Next
-		var m *Stringentry1
-		var isSet bool
-		isSet, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if isSet {
-			mParent := &m
-			var m Stringentry1
-			nField, err = m.ReadFrom(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			*mParent = &m
-		}
-		*mSave = m
-	}
-done:
-	return nTotal, err
+func DecodeStringentry1(d *wire.Decoder) (v Stringentry1) {
+	v.Item = d.ASCIIString(4294967295)
+	v.Next = DecodeStringentry1List(d)
+	return v
 }
 
-func (m *Stringentry1) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Item
-		nField, err = runtime.WriteASCIIString(w, 4294967295, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Next
-		if m == nil {
-			nField, err = runtime.WriteBool(w, false)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		} else {
-			nField, err = runtime.WriteBool(w, true)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			{
-				nField, err = m.WriteTo(w)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-	}
-done:
-	return nTotal, err
+type Stringentry1Writer struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Stringentry1) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Item
-		nTotal += (len(m) + 7) &^ 3
+func NewStringentry1Writer(e *wire.Encoder) Stringentry1Writer {
+	return Stringentry1Writer{e: e, start: e.Zero(0)}
+}
+
+func (w Stringentry1Writer) Item(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	e.VariableLengthOpaque(v)
+}
+
+// AfterItem returns a writer for the fields following Item. It must
+// be called exactly once, after Item has been written.
+func (w Stringentry1Writer) AfterItem() Stringentry1AfterItemWriter {
+	return newStringentry1AfterItemWriter(w.e)
+}
+
+type Stringentry1AfterItemWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newStringentry1AfterItemWriter(e *wire.Encoder) Stringentry1AfterItemWriter {
+	return Stringentry1AfterItemWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Stringentry1AfterItemWriter) Next() Stringentry1ListWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewStringentry1ListWriter(e)
+}
+
+// Stringentry1Element contains the fields of an element of Stringentry1List. It lacks
+// Next, as successive elements are obtained through the list.
+type Stringentry1Element struct {
+	Item []byte
+}
+
+func DecodeStringentry1Element(d *wire.Decoder) (v Stringentry1Element) {
+	v.Item = d.ASCIIString(4294967295)
+	return v
+}
+
+func EncodeStringentry1Element(e *wire.Encoder, v Stringentry1Element) {
+	e.VariableLengthOpaque(v.Item)
+}
+
+type Stringentry1ElementWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewStringentry1ElementWriter(e *wire.Encoder) Stringentry1ElementWriter {
+	return Stringentry1ElementWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Stringentry1ElementWriter) Item(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	e.VariableLengthOpaque(v)
+}
+
+// WriteValue writes all fields at once.
+func (w Stringentry1ElementWriter) WriteValue(v Stringentry1Element) {
+	w.e.Truncate(w.start)
+	EncodeStringentry1Element(w.e, v)
+}
+
+// Stringentry1List is a linked list of zero or more elements.
+type Stringentry1List struct {
+	b []byte
+}
+
+func DecodeStringentry1List(d *wire.Decoder) Stringentry1List {
+	b := d.Rest()
+	for d.Bool() {
+		DecodeStringentry1Element(d)
 	}
-	{
-		m := m.Next
-		nTotal += 4
-		if m != nil {
-			nTotal += m.GetEncodedSizeBytes()
-		}
+	return Stringentry1List{b: d.ConsumedSince(b)}
+}
+
+// Next removes the first element from the list and returns it.
+func (l *Stringentry1List) Next() (v Stringentry1Element, ok bool) {
+	dec := wire.NewDecoder(l.b)
+	d := &dec
+	if !d.Bool() {
+		return v, ok
 	}
-	return nTotal
+	v = DecodeStringentry1Element(d)
+	l.b = d.Rest()
+	return v, true
+}
+
+// Stringentry1ListWriter writes a linked list. End() must be called after all
+// elements have been written.
+type Stringentry1ListWriter struct {
+	e *wire.Encoder
+}
+
+func NewStringentry1ListWriter(e *wire.Encoder) Stringentry1ListWriter {
+	return Stringentry1ListWriter{e: e}
+}
+
+func (w Stringentry1ListWriter) Add() Stringentry1ElementWriter {
+	w.e.Bool(true)
+	return NewStringentry1ElementWriter(w.e)
+}
+
+// Mark returns the current position. The difference between two positions
+// is the encoded size of the elements written in between.
+func (w Stringentry1ListWriter) Mark() int {
+	return w.e.Len()
+}
+
+// Rewind removes all elements added after a call to Mark().
+func (w Stringentry1ListWriter) Rewind(mark int) {
+	w.e.Truncate(mark)
+}
+
+func (w Stringentry1ListWriter) End() {
+	w.e.Bool(false)
 }
 
 // Type definition "stringlist1".
 
-type Stringlist1 = *Stringentry1
+type Stringlist1 = Stringentry1List
 
-func ReadStringlist1(r io.Reader) (m *Stringentry1, nTotal int64, err error) {
-	var nField int64
-	var isSet bool
-	isSet, nField, err = runtime.ReadBool(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	if isSet {
-		mParent := &m
-		var m Stringentry1
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mParent = &m
-	}
-done:
-	return m, nTotal, err
+func DecodeStringlist1(d *wire.Decoder) (v Stringentry1List) {
+	v = DecodeStringentry1List(d)
+	return v
 }
 
-func WriteStringlist1(w io.Writer, m *Stringentry1) (nTotal int64, err error) {
-	var nField int64
-	if m == nil {
-		nField, err = runtime.WriteBool(w, false)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	} else {
-		nField, err = runtime.WriteBool(w, true)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		{
-			nField, err = m.WriteTo(w)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-done:
-	return nTotal, err
+type Stringlist1Writer = Stringentry1ListWriter
+
+func NewStringlist1Writer(e *wire.Encoder) Stringentry1ListWriter {
+	return NewStringentry1ListWriter(e)
 }
 
-func GetStringlist1EncodedSizeBytes(m *Stringentry1) (nTotal int) {
-	nTotal += 4
-	if m != nil {
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return nTotal
+// Type definition "stringlist2_element".
+type Stringlist2Element struct {
+	Item []byte
+	Next Stringlist2
+}
+
+func DecodeStringlist2Element(d *wire.Decoder) (v Stringlist2Element) {
+	v.Item = d.ASCIIString(4294967295)
+	v.Next = DecodeStringlist2(d)
+	return v
+}
+
+type Stringlist2ElementWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewStringlist2ElementWriter(e *wire.Encoder) Stringlist2ElementWriter {
+	return Stringlist2ElementWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Stringlist2ElementWriter) Item(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	e.VariableLengthOpaque(v)
+}
+
+// AfterItem returns a writer for the fields following Item. It must
+// be called exactly once, after Item has been written.
+func (w Stringlist2ElementWriter) AfterItem() Stringlist2ElementAfterItemWriter {
+	return newStringlist2ElementAfterItemWriter(w.e)
+}
+
+type Stringlist2ElementAfterItemWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newStringlist2ElementAfterItemWriter(e *wire.Encoder) Stringlist2ElementAfterItemWriter {
+	return Stringlist2ElementAfterItemWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Stringlist2ElementAfterItemWriter) Next() Stringlist2Writer {
+	e := w.e
+	e.Truncate(w.start)
+	return NewStringlist2Writer(e)
 }
 
 // Type definition "stringlist2".
 
-type Stringlist2 interface {
-	isStringlist2()
-	GetOpted() bool
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Stringlist2 struct {
+	discriminant bool
+	arm          []byte
 }
 
-func ReadStringlist2(r io.Reader) (m Stringlist2, nTotal int64, err error) {
-	var nField int64
-	var discriminant bool
-	{
-		var m bool
-		m, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeStringlist2(d *wire.Decoder) (v Stringlist2) {
+	v.discriminant = d.Bool()
+	b := d.Rest()
+	switch v.discriminant {
 	case true:
-		var mArm Stringlist2_TRUE
-		{
-			m := &mArm
-			{
-				m := &m.Element
-				{
-					mSave := &m.Item
-					var m string
-					m, nField, err = runtime.ReadASCIIString(r, 4294967295)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
-					*mSave = m
-				}
-				{
-					mSave := &m.Next
-					var m Stringlist2
-					m, nField, err = ReadStringlist2(r)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
-					*mSave = m
-				}
-			}
-		}
-		m = &mArm
+		var v Stringlist2Element
+		v = DecodeStringlist2Element(d)
+		_ = v
 	case false:
-		var mArm Stringlist2_FALSE
-		{
-			m := &mArm
-			_ = m
-		}
-		m = &mArm
-	default:
-		err = fmt.Errorf("discriminant stringlist2.opted has unknown value %d", discriminant)
-		goto done
 	}
-done:
-	return m, nTotal, err
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readStringlist2Opted(r io.Reader) (m bool, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadBool(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func (v Stringlist2) GetOpted() bool {
+	return v.discriminant
 }
 
-func writeStringlist2Opted(w io.Writer, m bool) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteBool(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Stringlist2) AsTRUE() (a Stringlist2Element, ok bool) {
+	if v.discriminant != true {
+		return a, ok
 	}
-done:
-	return nTotal, err
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeStringlist2Element(d)
+	return a, true
 }
 
-const stringlist2OptedEncodedSizeBytes = 4
+// Stringlist2Visitor can be used to process all possible values of Stringlist2.
+type Stringlist2Visitor interface {
+	TRUE(Stringlist2Element)
+	FALSE()
+}
 
-type Stringlist2_TRUE struct {
-	Element struct {
-		Item string
-		Next Stringlist2
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Stringlist2) Visit(visitor Stringlist2Visitor) {
+	switch v.discriminant {
+	case true:
+		a, _ := v.AsTRUE()
+		visitor.TRUE(a)
+	case false:
+		visitor.FALSE()
 	}
 }
 
-func (m *Stringlist2_TRUE) isStringlist2() {}
-
-func (m *Stringlist2_TRUE) GetOpted() bool {
-	return true
+// Stringlist2Writer writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Stringlist2Writer struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Stringlist2_TRUE) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m bool = true
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Element
-		{
-			m := m.Item
-			nField, err = runtime.WriteASCIIString(w, 4294967295, m)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-		{
-			m := m.Next
-			nField, err = m.WriteTo(w)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-done:
-	return nTotal, err
+func NewStringlist2Writer(e *wire.Encoder) Stringlist2Writer {
+	return Stringlist2Writer{e: e, start: e.Len()}
 }
 
-func (m *Stringlist2_TRUE) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Element
-		{
-			m := m.Item
-			nTotal += (len(m) + 7) &^ 3
-		}
-		{
-			m := m.Next
-			nTotal += m.GetEncodedSizeBytes()
-		}
-	}
-	return nTotal
+func (w Stringlist2Writer) TRUE() Stringlist2ElementWriter {
+	e := w.e
+	e.Truncate(w.start)
+	e.Bool(true)
+	return NewStringlist2ElementWriter(e)
 }
 
-type Stringlist2_FALSE struct{}
-
-func (m *Stringlist2_FALSE) isStringlist2() {}
-
-func (m *Stringlist2_FALSE) GetOpted() bool {
-	return false
-}
-
-func (m *Stringlist2_FALSE) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m bool = false
-		nField, err = runtime.WriteBool(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
-}
-
-func (m *Stringlist2_FALSE) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	return nTotal
+func (w Stringlist2Writer) FALSE() {
+	e := w.e
+	e.Truncate(w.start)
+	e.Bool(false)
 }
 
 // Type definition "stringentry3".
-
 type Stringentry3 struct {
-	Item string
-	Next []Stringentry3
+	Item []byte
+	Next Stringentry3Array
 }
 
-func (m *Stringentry3) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Item
-		var m string
-		m, nField, err = runtime.ReadASCIIString(r, 4294967295)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Next
-		var m []Stringentry3
-		var nElements uint32
-		nElements, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if nElements > 1 {
-			err = fmt.Errorf("size of %d elements exceeds stringentry3.next's maximum of 1 elements", nElements)
-			goto done
-		}
-		for nElements > 0 {
-			nElements--
-			m = append(m, Stringentry3{})
-			m := &m[len(m)-1]
-			nField, err = m.ReadFrom(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-		*mSave = m
-	}
-done:
-	return nTotal, err
+func DecodeStringentry3(d *wire.Decoder) (v Stringentry3) {
+	v.Item = d.ASCIIString(4294967295)
+	v.Next = decodeStringentry3Array(d, 1)
+	return v
 }
 
-func (m *Stringentry3) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Item
-		nField, err = runtime.WriteASCIIString(w, 4294967295, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Next
-		if uint(len(m)) > 1 {
-			err = fmt.Errorf("size of %d elements exceeds stringentry3.next's maximum of 1 elements", len(m))
-			goto done
-		}
-		nField, err = runtime.WriteUnsignedInt(w, uint32(len(m)))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		for _, m := range m {
-			nField, err = m.WriteTo(w)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-done:
-	return nTotal, err
+type Stringentry3Writer struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Stringentry3) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Item
-		nTotal += (len(m) + 7) &^ 3
-	}
-	{
-		m := m.Next
-		nTotal += 4
-		for _, m := range m {
-			nTotal += m.GetEncodedSizeBytes()
-		}
-	}
-	return nTotal
+func NewStringentry3Writer(e *wire.Encoder) Stringentry3Writer {
+	return Stringentry3Writer{e: e, start: e.Zero(0)}
+}
+
+func (w Stringentry3Writer) Item(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	e.VariableLengthOpaque(v)
+}
+
+// AfterItem returns a writer for the fields following Item. It must
+// be called exactly once, after Item has been written.
+func (w Stringentry3Writer) AfterItem() Stringentry3AfterItemWriter {
+	return newStringentry3AfterItemWriter(w.e)
+}
+
+type Stringentry3AfterItemWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newStringentry3AfterItemWriter(e *wire.Encoder) Stringentry3AfterItemWriter {
+	return Stringentry3AfterItemWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Stringentry3AfterItemWriter) Next() Stringentry3ArrayWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return newStringentry3ArrayWriter(e)
 }
 
 // Type definition "stringlist3".
 
-type Stringlist3 = []Stringentry3
+type Stringlist3 = Stringentry3Array
 
-func ReadStringlist3(r io.Reader) (m []Stringentry3, nTotal int64, err error) {
-	var nField int64
-	var nElements uint32
-	nElements, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	if nElements > 1 {
-		err = fmt.Errorf("size of %d elements exceeds stringlist3's maximum of 1 elements", nElements)
-		goto done
-	}
-	for nElements > 0 {
-		nElements--
-		m = append(m, Stringentry3{})
-		m := &m[len(m)-1]
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return m, nTotal, err
+func DecodeStringlist3(d *wire.Decoder) (v Stringentry3Array) {
+	v = decodeStringentry3Array(d, 1)
+	return v
 }
 
-func WriteStringlist3(w io.Writer, m []Stringentry3) (nTotal int64, err error) {
-	var nField int64
-	if uint(len(m)) > 1 {
-		err = fmt.Errorf("size of %d elements exceeds stringlist3's maximum of 1 elements", len(m))
-		goto done
-	}
-	nField, err = runtime.WriteUnsignedInt(w, uint32(len(m)))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	for _, m := range m {
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
-}
+type Stringlist3Writer = Stringentry3ArrayWriter
 
-func GetStringlist3EncodedSizeBytes(m []Stringentry3) (nTotal int) {
-	nTotal += 4
-	for _, m := range m {
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return nTotal
+func NewStringlist3Writer(e *wire.Encoder) Stringentry3ArrayWriter {
+	return newStringentry3ArrayWriter(e)
 }
 
 const MAXUSERNAME = 32
@@ -633,32 +408,6 @@ const MAXNAMELEN = 255
 // Type definition "filekind".
 
 type Filekind int32
-
-func (mParent *Filekind) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	var m Filekind
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	*mParent = m
-done:
-	return nTotal, err
-}
-
-func (m Filekind) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
-
-const FilekindEncodedSizeBytes = 4
 
 const DATA Filekind = 1
 
@@ -672,317 +421,304 @@ var Filekind_name = map[Filekind]string{
 	0: "TEXT",
 }
 
+func DecodeFilekind(d *wire.Decoder) Filekind {
+	return Filekind(d.Int32())
+}
+
+func EncodeFilekind(e *wire.Encoder, v Filekind) {
+	e.Int32(int32(v))
+}
+
 // Type definition "filetype".
 
-type Filetype interface {
-	isFiletype()
-	GetKind() Filekind
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Filetype struct {
+	discriminant Filekind
+	arm          []byte
 }
 
-func ReadFiletype(r io.Reader) (m Filetype, nTotal int64, err error) {
-	var nField int64
-	var discriminant Filekind
-	{
-		var m Filekind
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeFiletype(d *wire.Decoder) (v Filetype) {
+	v.discriminant = DecodeFilekind(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Filetype_TEXT
-		{
-			m := &mArm
-			_ = m
-		}
-		m = &mArm
 	case 1:
-		var mArm Filetype_DATA
-		{
-			m := &mArm
-			{
-				mSave := &m.Creator
-				var m string
-				m, nField, err = runtime.ReadASCIIString(r, 255)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-				*mSave = m
-			}
-		}
-		m = &mArm
+		var v []byte
+		v = d.ASCIIString(255)
+		_ = v
 	case 2:
-		var mArm Filetype_EXEC
-		{
-			m := &mArm
-			{
-				mSave := &m.Interpretor
-				var m string
-				m, nField, err = runtime.ReadASCIIString(r, 255)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-				*mSave = m
-			}
-		}
-		m = &mArm
+		var v []byte
+		v = d.ASCIIString(255)
+		_ = v
 	default:
-		err = fmt.Errorf("discriminant filetype.kind has unknown value %d", discriminant)
-		goto done
+		d.FailUnknownDiscriminant("filetype", int64(v.discriminant))
 	}
-done:
-	return m, nTotal, err
+	v.arm = d.ConsumedSince(b)
+	return v
 }
 
-func readFiletypeKind(r io.Reader) (m Filekind, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Filetype) GetKind() Filekind {
+	return v.discriminant
+}
+
+func (v Filetype) AsDATA() (a []byte, ok bool) {
+	if v.discriminant != 1 {
+		return a, ok
 	}
-done:
-	return m, nTotal, err
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = d.ASCIIString(255)
+	return a, true
 }
 
-func writeFiletypeKind(w io.Writer, m Filekind) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
+func (v Filetype) AsEXEC() (a []byte, ok bool) {
+	if v.discriminant != 2 {
+		return a, ok
 	}
-done:
-	return nTotal, err
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = d.ASCIIString(255)
+	return a, true
 }
 
-const filetypeKindEncodedSizeBytes = 4
-
-type Filetype_TEXT struct{}
-
-func (m *Filetype_TEXT) isFiletype() {}
-
-func (m *Filetype_TEXT) GetKind() Filekind {
-	return 0
+// FiletypeVisitor can be used to process all possible values of Filetype.
+type FiletypeVisitor interface {
+	TEXT()
+	DATA([]byte)
+	EXEC([]byte)
 }
 
-func (m *Filetype_TEXT) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Filekind = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Filetype) Visit(visitor FiletypeVisitor) {
+	switch v.discriminant {
+	case 0:
+		visitor.TEXT()
+	case 1:
+		a, _ := v.AsDATA()
+		visitor.DATA(a)
+	case 2:
+		a, _ := v.AsEXEC()
+		visitor.EXEC(a)
 	}
-done:
-	return nTotal, err
 }
 
-func (m *Filetype_TEXT) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	return nTotal
+// FiletypeWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type FiletypeWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-type Filetype_DATA struct {
-	Creator string
+func NewFiletypeWriter(e *wire.Encoder) FiletypeWriter {
+	return FiletypeWriter{e: e, start: e.Len()}
 }
 
-func (m *Filetype_DATA) isFiletype() {}
-
-func (m *Filetype_DATA) GetKind() Filekind {
-	return 1
+func (w FiletypeWriter) TEXT() {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeFilekind(e, 0)
 }
 
-func (m *Filetype_DATA) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Filekind = 1
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Creator
-		nField, err = runtime.WriteASCIIString(w, 255, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
+func (w FiletypeWriter) DATA(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeFilekind(e, 1)
+	e.VariableLengthOpaque(v)
 }
 
-func (m *Filetype_DATA) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := m.Creator
-		nTotal += (len(m) + 7) &^ 3
-	}
-	return nTotal
-}
-
-type Filetype_EXEC struct {
-	Interpretor string
-}
-
-func (m *Filetype_EXEC) isFiletype() {}
-
-func (m *Filetype_EXEC) GetKind() Filekind {
-	return 2
-}
-
-func (m *Filetype_EXEC) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Filekind = 2
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Interpretor
-		nField, err = runtime.WriteASCIIString(w, 255, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
-}
-
-func (m *Filetype_EXEC) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := m.Interpretor
-		nTotal += (len(m) + 7) &^ 3
-	}
-	return nTotal
+func (w FiletypeWriter) EXEC(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeFilekind(e, 2)
+	e.VariableLengthOpaque(v)
 }
 
 // Type definition "file".
-
 type File struct {
-	Filename string
+	Filename []byte
 	Type     Filetype
-	Owner    string
+	Owner    []byte
 	Data     []byte
 }
 
-func (m *File) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Filename
-		var m string
-		m, nField, err = runtime.ReadASCIIString(r, 255)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Type
-		var m Filetype
-		m, nField, err = ReadFiletype(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Owner
-		var m string
-		m, nField, err = runtime.ReadASCIIString(r, 32)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.Data
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 65535)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-done:
-	return nTotal, err
+func DecodeFile(d *wire.Decoder) (v File) {
+	v.Filename = d.ASCIIString(255)
+	v.Type = DecodeFiletype(d)
+	v.Owner = d.ASCIIString(32)
+	v.Data = d.VariableLengthOpaque(65535)
+	return v
 }
 
-func (m *File) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Filename
-		nField, err = runtime.WriteASCIIString(w, 255, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Type
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Owner
-		nField, err = runtime.WriteASCIIString(w, 32, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.Data
-		nField, err = runtime.WriteVariableLengthOpaque(w, 65535, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
+type FileWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *File) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Filename
-		nTotal += (len(m) + 7) &^ 3
+func NewFileWriter(e *wire.Encoder) FileWriter {
+	return FileWriter{e: e, start: e.Zero(0)}
+}
+
+func (w FileWriter) Filename(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	e.VariableLengthOpaque(v)
+}
+
+// AfterFilename returns a writer for the fields following Filename. It must
+// be called exactly once, after Filename has been written.
+func (w FileWriter) AfterFilename() FileAfterFilenameWriter {
+	return newFileAfterFilenameWriter(w.e)
+}
+
+type FileAfterFilenameWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newFileAfterFilenameWriter(e *wire.Encoder) FileAfterFilenameWriter {
+	return FileAfterFilenameWriter{e: e, start: e.Zero(0)}
+}
+
+func (w FileAfterFilenameWriter) Type() FiletypeWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewFiletypeWriter(e)
+}
+
+// AfterType returns a writer for the fields following Type. It must
+// be called exactly once, after Type has been written.
+func (w FileAfterFilenameWriter) AfterType() FileAfterTypeWriter {
+	return newFileAfterTypeWriter(w.e)
+}
+
+type FileAfterTypeWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newFileAfterTypeWriter(e *wire.Encoder) FileAfterTypeWriter {
+	return FileAfterTypeWriter{e: e, start: e.Zero(0)}
+}
+
+func (w FileAfterTypeWriter) Owner(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	e.VariableLengthOpaque(v)
+}
+
+// AfterOwner returns a writer for the fields following Owner. It must
+// be called exactly once, after Owner has been written.
+func (w FileAfterTypeWriter) AfterOwner() FileAfterOwnerWriter {
+	return newFileAfterOwnerWriter(w.e)
+}
+
+type FileAfterOwnerWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newFileAfterOwnerWriter(e *wire.Encoder) FileAfterOwnerWriter {
+	return FileAfterOwnerWriter{e: e, start: e.Zero(0)}
+}
+
+func (w FileAfterOwnerWriter) Data(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	e.VariableLengthOpaque(v)
+}
+
+// DataBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitData(). Its initial contents
+// are unspecified.
+func (w FileAfterOwnerWriter) DataBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitData sets the actual size of the data written into the buffer.
+func (w FileAfterOwnerWriter) CommitData(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start, sizeBytes)
+}
+
+// BeginData returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndData().
+func (w FileAfterOwnerWriter) BeginData() *wire.Encoder {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w FileAfterOwnerWriter) EndData() {
+	w.e.CommitVariableLengthOpaque(w.start, w.e.Len()-(w.start+4))
+}
+
+// Stringentry3Array is a variable length array whose elements are decoded when
+// accessed. As elements are validated up front, accessing them cannot fail.
+type Stringentry3Array struct {
+	b []byte
+	n uint32
+}
+
+func decodeStringentry3Array(d *wire.Decoder, maximum uint32) Stringentry3Array {
+	n := d.Length(maximum)
+	b := d.Rest()
+	for i := uint32(0); i < n && d.Err() == nil; i++ {
+		var v Stringentry3
+		v = DecodeStringentry3(d)
+		_ = v
 	}
-	{
-		m := m.Type
-		nTotal += m.GetEncodedSizeBytes()
+	if d.Err() != nil {
+		return Stringentry3Array{}
 	}
-	{
-		m := m.Owner
-		nTotal += (len(m) + 7) &^ 3
+	return Stringentry3Array{b: d.ConsumedSince(b), n: n}
+}
+
+// Len returns the number of elements remaining in the array.
+func (a Stringentry3Array) Len() int {
+	return int(a.n)
+}
+
+// Next removes the first element from the array and returns it.
+func (a *Stringentry3Array) Next() (v Stringentry3, ok bool) {
+	if a.n == 0 {
+		return v, ok
 	}
-	{
-		m := m.Data
-		nTotal += (len(m) + 7) &^ 3
-	}
-	return nTotal
+	dec := wire.NewDecoder(a.b)
+	d := &dec
+	v = DecodeStringentry3(d)
+	a.b = d.Rest()
+	a.n--
+	return v, true
+}
+
+type Stringentry3ArrayWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newStringentry3ArrayWriter(e *wire.Encoder) Stringentry3ArrayWriter {
+	return Stringentry3ArrayWriter{e: e, start: e.Zero(4)}
+}
+
+func (w Stringentry3ArrayWriter) Add() Stringentry3Writer {
+	e := w.e
+	e.Increment(w.start, 1)
+	return NewStringentry3Writer(e)
+}
+
+// AddAll appends all elements remaining in an existing array.
+func (w Stringentry3ArrayWriter) AddAll(a Stringentry3Array) {
+	e := w.e
+	copy(e.Reserve(len(a.b)), a.b)
+	e.Increment(w.start, a.n)
+}
+
+// Elements returns the elements that have been written so far, all of
+// which must be complete. The array is only valid until the next time
+// anything is written.
+func (w Stringentry3ArrayWriter) Elements() Stringentry3Array {
+	dec := wire.NewDecoder(w.e.Bytes()[w.start:])
+	d := &dec
+	n := d.Uint32()
+	return Stringentry3Array{b: d.Rest(), n: n}
 }

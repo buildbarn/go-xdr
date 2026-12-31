@@ -4,10 +4,8 @@ package mount
 import (
 	"context"
 	"fmt"
-	"io"
-
 	"github.com/buildbarn/go-xdr/pkg/protocols/rpcv2"
-	"github.com/buildbarn/go-xdr/pkg/runtime"
+	"github.com/buildbarn/go-xdr/pkg/wire"
 )
 
 const FHSIZE = 32
@@ -16,168 +14,90 @@ const FHSIZE = 32
 
 type Fhandle = [32]byte
 
-func ReadFhandle(r io.Reader, m *[32]byte) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.ReadFixedLengthOpaque(r, m[:])
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func DecodeFhandle(d *wire.Decoder) (v [32]byte) {
+	d.FixedLengthOpaque(v[:])
+	return v
 }
 
-func WriteFhandle(w io.Writer, m *[32]byte) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteFixedLengthOpaque(w, m[:])
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func EncodeFhandle(e *wire.Encoder, v [32]byte) {
+	e.FixedLengthOpaque(v[:])
 }
-
-const FhandleEncodedSizeBytes = 32
 
 // Type definition "fhstatus".
 
-type Fhstatus interface {
-	isFhstatus()
-	GetStatus() uint32
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Fhstatus struct {
+	discriminant uint32
+	arm          []byte
 }
 
-func ReadFhstatus(r io.Reader) (m Fhstatus, nTotal int64, err error) {
-	var nField int64
-	var discriminant uint32
-	{
-		var m uint32
-		m, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeFhstatus(d *wire.Decoder) (v Fhstatus) {
+	v.discriminant = d.Uint32()
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Fhstatus_0
-		{
-			m := &mArm
-			{
-				m := &m.Directory
-				nField, err = runtime.ReadFixedLengthOpaque(r, m[:])
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v [32]byte
+		v = DecodeFhandle(d)
+		_ = v
+	}
+	v.arm = d.ConsumedSince(b)
+	return v
+}
+
+func (v Fhstatus) GetStatus() uint32 {
+	return v.discriminant
+}
+
+func (v Fhstatus) AsCase_0() (a [32]byte, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
+	}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeFhandle(d)
+	return a, true
+}
+
+// FhstatusVisitor can be used to process all possible values of Fhstatus.
+type FhstatusVisitor interface {
+	Case_0([32]byte)
+	Default(uint32)
+}
+
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Fhstatus) Visit(visitor FhstatusVisitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsCase_0()
+		visitor.Case_0(a)
 	default:
-		var mArm Fhstatus_default
-		{
-			m := &mArm
-			m.Status = discriminant
-			_ = m
-		}
-		m = &mArm
+		visitor.Default(v.discriminant)
 	}
-done:
-	return m, nTotal, err
 }
 
-func readFhstatusStatus(r io.Reader) (m uint32, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadUnsignedInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+// FhstatusWriter writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type FhstatusWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func writeFhstatusStatus(w io.Writer, m uint32) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteUnsignedInt(w, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func NewFhstatusWriter(e *wire.Encoder) FhstatusWriter {
+	return FhstatusWriter{e: e, start: e.Len()}
 }
 
-const fhstatusStatusEncodedSizeBytes = 4
-
-type Fhstatus_0 struct {
-	Directory [32]byte
+func (w FhstatusWriter) Case_0(v [32]byte) {
+	e := w.e
+	e.Truncate(w.start)
+	e.Uint32(0)
+	EncodeFhandle(e, v)
 }
 
-func (m *Fhstatus_0) isFhstatus() {}
-
-func (m *Fhstatus_0) GetStatus() uint32 {
-	return 0
-}
-
-func (m *Fhstatus_0) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m uint32 = 0
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Directory
-		nField, err = runtime.WriteFixedLengthOpaque(w, m[:])
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
-}
-
-func (m *Fhstatus_0) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	nTotal += 32
-	return nTotal
-}
-
-type Fhstatus_default struct {
-	Status uint32
-}
-
-func (m *Fhstatus_default) isFhstatus() {}
-
-func (m *Fhstatus_default) GetStatus() uint32 {
-	return m.Status
-}
-
-func (m *Fhstatus_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Status
-		nField, err = runtime.WriteUnsignedInt(w, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
-}
-
-func (m *Fhstatus_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	return nTotal
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w FhstatusWriter) Default(discriminant uint32) {
+	e := w.e
+	e.Truncate(w.start)
+	e.Uint32(discriminant)
 }
 
 const MNTPATHLEN = 1024
@@ -190,124 +110,44 @@ const FHSIZE3 = 64
 
 type Fhandle3 = []byte
 
-func ReadFhandle3(r io.Reader) (m []byte, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadVariableLengthOpaque(r, 64)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeFhandle3(d *wire.Decoder) (v []byte) {
+	v = d.VariableLengthOpaque(64)
+	return v
 }
 
-func WriteFhandle3(w io.Writer, m []byte) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteVariableLengthOpaque(w, 64, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
-
-func GetFhandle3EncodedSizeBytes(m []byte) (nTotal int) {
-	nTotal += (len(m) + 7) &^ 3
-	return nTotal
+func EncodeFhandle3(e *wire.Encoder, v []byte) {
+	e.VariableLengthOpaque(v)
 }
 
 // Type definition "dirpath".
 
-type Dirpath = string
+type Dirpath = []byte
 
-func ReadDirpath(r io.Reader) (m string, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadASCIIString(r, 1024)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeDirpath(d *wire.Decoder) (v []byte) {
+	v = d.ASCIIString(1024)
+	return v
 }
 
-func WriteDirpath(w io.Writer, m string) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteASCIIString(w, 1024, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
-
-func GetDirpathEncodedSizeBytes(m string) (nTotal int) {
-	nTotal += (len(m) + 7) &^ 3
-	return nTotal
+func EncodeDirpath(e *wire.Encoder, v []byte) {
+	e.VariableLengthOpaque(v)
 }
 
 // Type definition "name".
 
-type Name = string
+type Name = []byte
 
-func ReadName(r io.Reader) (m string, nTotal int64, err error) {
-	var nField int64
-	m, nField, err = runtime.ReadASCIIString(r, 255)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+func DecodeName(d *wire.Decoder) (v []byte) {
+	v = d.ASCIIString(255)
+	return v
 }
 
-func WriteName(w io.Writer, m string) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteASCIIString(w, 255, m)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
-
-func GetNameEncodedSizeBytes(m string) (nTotal int) {
-	nTotal += (len(m) + 7) &^ 3
-	return nTotal
+func EncodeName(e *wire.Encoder, v []byte) {
+	e.VariableLengthOpaque(v)
 }
 
 // Type definition "mountstat3".
 
 type Mountstat3 int32
-
-func (mParent *Mountstat3) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	var m Mountstat3
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	*mParent = m
-done:
-	return nTotal, err
-}
-
-func (m Mountstat3) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
-}
-
-const Mountstat3EncodedSizeBytes = 4
 
 const MNT3ERR_ACCES Mountstat3 = 13
 
@@ -342,1061 +182,985 @@ var Mountstat3_name = map[Mountstat3]string{
 	0:     "MNT3_OK",
 }
 
-const MOUNT_PROGRAM_PROGRAM_NUMBER uint32 = 100005
-
-type MountProgram interface {
-	MountV1MountprocNull(context.Context) error
-	MountV1MountprocMnt(context.Context, string) (Fhstatus, error)
-	MountV1MountprocDump(context.Context) (*Mountbody, error)
-	MountV1MountprocUmnt(context.Context, string) error
-	MountV1MountprocUmntall(context.Context) error
-	MountV1MountprocExport(context.Context) (*Exportnode, error)
-	MountV3Mountproc3Null(context.Context) error
-	MountV3Mountproc3Mnt(context.Context, string) (Mountres3, error)
-	MountV3Mountproc3Dump(context.Context) (*Mountbody, error)
-	MountV3Mountproc3Umnt(context.Context, string) error
-	MountV3Mountproc3Umntall(context.Context) error
-	MountV3Mountproc3Export(context.Context) (*Exportnode, error)
+func DecodeMountstat3(d *wire.Decoder) Mountstat3 {
+	return Mountstat3(d.Int32())
 }
 
-func NewMountProgramService(p MountProgram) func(context.Context, uint32, uint32, io.ReadCloser, func(int) io.Writer) (rpcv2.AcceptedReplyData, error) {
-	return func(ctx context.Context, vers, proc uint32, r io.ReadCloser, newReturnValue func(int) io.Writer) (rpcv2.AcceptedReplyData, error) {
-		var err error
+func EncodeMountstat3(e *wire.Encoder, v Mountstat3) {
+	e.Int32(int32(v))
+}
+
+const MOUNT_PROGRAM_PROGRAM_NUMBER uint32 = 100005
+
+// MountProgram is the interface that needs to be implemented to process calls.
+// Arguments refer to the buffer holding the request, and must be cloned if
+// they need to outlive the call.
+type MountProgram interface {
+	MountV1MountprocNull(context.Context) error
+	MountV1MountprocMnt(context.Context, []byte, FhstatusWriter) error
+	MountV1MountprocDump(context.Context, MountbodyWriter) error
+	MountV1MountprocUmnt(context.Context, []byte) error
+	MountV1MountprocUmntall(context.Context) error
+	MountV1MountprocExport(context.Context, ExportnodeWriter) error
+	MountV3Mountproc3Null(context.Context) error
+	MountV3Mountproc3Mnt(context.Context, []byte, Mountres3Writer) error
+	MountV3Mountproc3Dump(context.Context, MountbodyListWriter) error
+	MountV3Mountproc3Umnt(context.Context, []byte) error
+	MountV3Mountproc3Umntall(context.Context) error
+	MountV3Mountproc3Export(context.Context, ExportnodeListWriter) error
+}
+
+// NewMountProgramService creates a service that decodes arguments, calls into the
+// program, and ensures that it wrote a well-formed return value. The
+// service appends reply data to the encoder, including its status.
+func NewMountProgramService(p MountProgram) func(context.Context, uint32, uint32, []byte, *wire.Encoder) error {
+	return func(ctx context.Context, vers, proc uint32, parameters []byte, e *wire.Encoder) error {
+		reply := rpcv2.NewAcceptedReplyDataWriter(e)
 		switch vers {
 		case 1:
 			switch proc {
 			case 0:
-				r.Close()
-				r = nil
-				errProc := p.MountV1MountprocNull(ctx)
-				if errProc != nil {
-					return nil, errProc
+				reply.SUCCESS([0]byte{})
+				if err := p.MountV1MountprocNull(ctx); err != nil {
+					return err
 				}
 			case 1:
-				var a0 string
-				{
-					var m string
-					var nField, nTotal int64
-					m, nField, err = runtime.ReadASCIIString(r, 1024)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
-					a0 = m
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
+				var a0 []byte
+				a0 = DecodeDirpath(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.MountV1MountprocMnt(ctx, a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.MountV1MountprocMnt(ctx, a0, NewFhstatusWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Fhstatus
+					v = DecodeFhstatus(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 2:
-				r.Close()
-				r = nil
-				m, errProc := p.MountV1MountprocDump(ctx)
-				if errProc != nil {
-					return nil, errProc
+				reply.SUCCESS([0]byte{})
+				start := e.Len()
+				if err := p.MountV1MountprocDump(ctx, NewMountbodyWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Mountbody
+					v = DecodeMountbody(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 3:
-				var a0 string
-				{
-					var m string
-					var nField, nTotal int64
-					m, nField, err = runtime.ReadASCIIString(r, 1024)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
-					a0 = m
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
+				var a0 []byte
+				a0 = DecodeDirpath(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				errProc := p.MountV1MountprocUmnt(ctx, a0)
-				if errProc != nil {
-					return nil, errProc
+				if err := p.MountV1MountprocUmnt(ctx, a0); err != nil {
+					return err
 				}
 			case 4:
-				r.Close()
-				r = nil
-				errProc := p.MountV1MountprocUmntall(ctx)
-				if errProc != nil {
-					return nil, errProc
+				reply.SUCCESS([0]byte{})
+				if err := p.MountV1MountprocUmntall(ctx); err != nil {
+					return err
 				}
 			case 5:
-				r.Close()
-				r = nil
-				m, errProc := p.MountV1MountprocExport(ctx)
-				if errProc != nil {
-					return nil, errProc
+				reply.SUCCESS([0]byte{})
+				start := e.Len()
+				if err := p.MountV1MountprocExport(ctx, NewExportnodeWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Exportnode
+					v = DecodeExportnode(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			default:
-				r.Close()
-				return &rpcv2.AcceptedReplyData_default{Stat: rpcv2.PROC_UNAVAIL}, nil
+				reply.Default(rpcv2.PROC_UNAVAIL)
 			}
 		case 3:
 			switch proc {
 			case 0:
-				r.Close()
-				r = nil
-				errProc := p.MountV3Mountproc3Null(ctx)
-				if errProc != nil {
-					return nil, errProc
+				reply.SUCCESS([0]byte{})
+				if err := p.MountV3Mountproc3Null(ctx); err != nil {
+					return err
 				}
 			case 1:
-				var a0 string
-				{
-					var m string
-					var nField, nTotal int64
-					m, nField, err = runtime.ReadASCIIString(r, 1024)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
-					a0 = m
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
+				var a0 []byte
+				a0 = DecodeDirpath(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				m, errProc := p.MountV3Mountproc3Mnt(ctx, a0)
-				if errProc != nil {
-					return nil, errProc
+				start := e.Len()
+				if err := p.MountV3Mountproc3Mnt(ctx, a0, NewMountres3Writer(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += m.GetEncodedSizeBytes()
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					nField, err = m.WriteTo(w)
-					nTotal += nField
-					if err != nil {
-						goto done
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v Mountres3
+					v = DecodeMountres3(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 2:
-				r.Close()
-				r = nil
-				m, errProc := p.MountV3Mountproc3Dump(ctx)
-				if errProc != nil {
-					return nil, errProc
+				reply.SUCCESS([0]byte{})
+				start := e.Len()
+				if err := p.MountV3Mountproc3Dump(ctx, NewMountlistWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += 4
-				if m != nil {
-					nTotal += m.GetEncodedSizeBytes()
-				}
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					if m == nil {
-						nField, err = runtime.WriteBool(w, false)
-						nTotal += nField
-						if err != nil {
-							goto done
-						}
-					} else {
-						nField, err = runtime.WriteBool(w, true)
-						nTotal += nField
-						if err != nil {
-							goto done
-						}
-						{
-							nField, err = m.WriteTo(w)
-							nTotal += nField
-							if err != nil {
-								goto done
-							}
-						}
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v MountbodyList
+					v = DecodeMountlist(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			case 3:
-				var a0 string
-				{
-					var m string
-					var nField, nTotal int64
-					m, nField, err = runtime.ReadASCIIString(r, 1024)
-					nTotal += nField
-					if err != nil {
-						goto done
-					}
-					a0 = m
+				reply.SUCCESS([0]byte{})
+				dec := wire.NewDecoder(parameters)
+				d := &dec
+				var a0 []byte
+				a0 = DecodeDirpath(d)
+				if err := d.Err(); err != nil {
+					return err
 				}
-				r.Close()
-				r = nil
-				errProc := p.MountV3Mountproc3Umnt(ctx, a0)
-				if errProc != nil {
-					return nil, errProc
+				if err := p.MountV3Mountproc3Umnt(ctx, a0); err != nil {
+					return err
 				}
 			case 4:
-				r.Close()
-				r = nil
-				errProc := p.MountV3Mountproc3Umntall(ctx)
-				if errProc != nil {
-					return nil, errProc
+				reply.SUCCESS([0]byte{})
+				if err := p.MountV3Mountproc3Umntall(ctx); err != nil {
+					return err
 				}
 			case 5:
-				r.Close()
-				r = nil
-				m, errProc := p.MountV3Mountproc3Export(ctx)
-				if errProc != nil {
-					return nil, errProc
+				reply.SUCCESS([0]byte{})
+				start := e.Len()
+				if err := p.MountV3Mountproc3Export(ctx, NewExportsWriter(e)); err != nil {
+					return err
 				}
-				var nTotal int
-				nTotal += 4
-				if m != nil {
-					nTotal += m.GetEncodedSizeBytes()
-				}
-				w := newReturnValue(nTotal)
 				{
-					var nField, nTotal int64
-					if m == nil {
-						nField, err = runtime.WriteBool(w, false)
-						nTotal += nField
-						if err != nil {
-							goto done
-						}
-					} else {
-						nField, err = runtime.WriteBool(w, true)
-						nTotal += nField
-						if err != nil {
-							goto done
-						}
-						{
-							nField, err = m.WriteTo(w)
-							nTotal += nField
-							if err != nil {
-								goto done
-							}
-						}
+					dec := wire.NewDecoder(e.Bytes()[start:])
+					d := &dec
+					var v ExportnodeList
+					v = DecodeExports(d)
+					_ = v
+					if err := d.Finish(); err != nil {
+						return fmt.Errorf("malformed return value: %w", err)
 					}
 				}
 			default:
-				r.Close()
-				return &rpcv2.AcceptedReplyData_default{Stat: rpcv2.PROC_UNAVAIL}, nil
+				reply.Default(rpcv2.PROC_UNAVAIL)
 			}
 		default:
-			r.Close()
-			var replyData rpcv2.AcceptedReplyData_PROG_MISMATCH
-			replyData.MismatchInfo.Low = 1
-			replyData.MismatchInfo.High = 3
-			return &replyData, nil
+			reply.PROG_MISMATCH(rpcv2.AcceptedReplyDataMismatchInfo{Low: 1, High: 3})
 		}
-		return &rpcv2.AcceptedReplyData_SUCCESS{}, nil
-	done:
-		if r != nil {
-			r.Close()
-		}
-		return nil, err
+		return nil
 	}
 }
 
 // Type definition "mountres3_ok".
-
 type Mountres3Ok struct {
 	Fhandle     []byte
-	AuthFlavors []int32
+	AuthFlavors IntArray
 }
 
-func (m *Mountres3Ok) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.Fhandle
-		var m []byte
-		m, nField, err = runtime.ReadVariableLengthOpaque(r, 64)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.AuthFlavors
-		var m []int32
-		var nElements uint32
-		nElements, nField, err = runtime.ReadUnsignedInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if nElements > 4294967295 {
-			err = fmt.Errorf("size of %d elements exceeds mountres3_ok.auth_flavors's maximum of 4294967295 elements", nElements)
-			goto done
-		}
-		for nElements > 0 {
-			nElements--
-			mParent := &m
-			var m int32
-			m, nField, err = runtime.ReadInt(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			*mParent = append(*mParent, m)
-		}
-		*mSave = m
-	}
-done:
-	return nTotal, err
+func DecodeMountres3Ok(d *wire.Decoder) (v Mountres3Ok) {
+	v.Fhandle = DecodeFhandle3(d)
+	v.AuthFlavors = decodeIntArray(d, 4294967295)
+	return v
 }
 
-func (m *Mountres3Ok) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.Fhandle
-		nField, err = runtime.WriteVariableLengthOpaque(w, 64, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.AuthFlavors
-		if uint(len(m)) > 4294967295 {
-			err = fmt.Errorf("size of %d elements exceeds mountres3_ok.auth_flavors's maximum of 4294967295 elements", len(m))
-			goto done
-		}
-		nField, err = runtime.WriteUnsignedInt(w, uint32(len(m)))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		for _, m := range m {
-			nField, err = runtime.WriteInt(w, m)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-done:
-	return nTotal, err
+type Mountres3OkWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Mountres3Ok) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.Fhandle
-		nTotal += (len(m) + 7) &^ 3
-	}
-	{
-		m := m.AuthFlavors
-		nTotal += 4 + 4*len(m)
-	}
-	return nTotal
+func NewMountres3OkWriter(e *wire.Encoder) Mountres3OkWriter {
+	return Mountres3OkWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Mountres3OkWriter) Fhandle(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeFhandle3(e, v)
+}
+
+// FhandleBuffer returns a buffer into which the contents of the field can be
+// written directly, prior to calling CommitFhandle(). Its initial contents
+// are unspecified.
+func (w Mountres3OkWriter) FhandleBuffer(sizeBytes int) []byte {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e.Reserve(sizeBytes)
+}
+
+// CommitFhandle sets the actual size of the data written into the buffer.
+func (w Mountres3OkWriter) CommitFhandle(sizeBytes int) {
+	w.e.CommitVariableLengthOpaque(w.start, sizeBytes)
+}
+
+// BeginFhandle returns an encoder for writing XDR encoded contents into the
+// field, prior to calling EndFhandle().
+func (w Mountres3OkWriter) BeginFhandle() *wire.Encoder {
+	w.e.Truncate(w.start)
+	w.e.Uint32(0)
+	return w.e
+}
+
+func (w Mountres3OkWriter) EndFhandle() {
+	w.e.CommitVariableLengthOpaque(w.start, w.e.Len()-(w.start+4))
+}
+
+// AfterFhandle returns a writer for the fields following Fhandle. It must
+// be called exactly once, after Fhandle has been written.
+func (w Mountres3OkWriter) AfterFhandle() Mountres3OkAfterFhandleWriter {
+	return newMountres3OkAfterFhandleWriter(w.e)
+}
+
+type Mountres3OkAfterFhandleWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newMountres3OkAfterFhandleWriter(e *wire.Encoder) Mountres3OkAfterFhandleWriter {
+	return Mountres3OkAfterFhandleWriter{e: e, start: e.Zero(0)}
+}
+
+func (w Mountres3OkAfterFhandleWriter) AuthFlavors() IntArrayWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return newIntArrayWriter(e)
 }
 
 // Type definition "mountres3".
 
-type Mountres3 interface {
-	isMountres3()
-	GetFhsStatus() Mountstat3
-	io.WriterTo
-	GetEncodedSizeBytes() int
+type Mountres3 struct {
+	discriminant Mountstat3
+	arm          []byte
 }
 
-func ReadMountres3(r io.Reader) (m Mountres3, nTotal int64, err error) {
-	var nField int64
-	var discriminant Mountstat3
-	{
-		var m Mountstat3
-		*(*int32)(&m), nField, err = runtime.ReadInt(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		discriminant = m
-	}
-	switch discriminant {
+func DecodeMountres3(d *wire.Decoder) (v Mountres3) {
+	v.discriminant = DecodeMountstat3(d)
+	b := d.Rest()
+	switch v.discriminant {
 	case 0:
-		var mArm Mountres3_MNT3_OK
-		{
-			m := &mArm
-			{
-				m := &m.Mountinfo
-				nField, err = m.ReadFrom(r)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-		m = &mArm
+		var v Mountres3Ok
+		v = DecodeMountres3Ok(d)
+		_ = v
+	}
+	v.arm = d.ConsumedSince(b)
+	return v
+}
+
+func (v Mountres3) GetFhsStatus() Mountstat3 {
+	return v.discriminant
+}
+
+func (v Mountres3) AsMNT3_OK() (a Mountres3Ok, ok bool) {
+	if v.discriminant != 0 {
+		return a, ok
+	}
+	dec := wire.NewDecoder(v.arm)
+	d := &dec
+	a = DecodeMountres3Ok(d)
+	return a, true
+}
+
+// Mountres3Visitor can be used to process all possible values of Mountres3.
+type Mountres3Visitor interface {
+	MNT3_OK(Mountres3Ok)
+	Default(Mountstat3)
+}
+
+// Visit calls the method of the visitor that corresponds to the value.
+func (v Mountres3) Visit(visitor Mountres3Visitor) {
+	switch v.discriminant {
+	case 0:
+		a, _ := v.AsMNT3_OK()
+		visitor.MNT3_OK(a)
 	default:
-		var mArm Mountres3_default
-		{
-			m := &mArm
-			m.FhsStatus = discriminant
-			_ = m
-		}
-		m = &mArm
+		visitor.Default(v.discriminant)
 	}
-done:
-	return m, nTotal, err
 }
 
-func readMountres3FhsStatus(r io.Reader) (m Mountstat3, nTotal int64, err error) {
-	var nField int64
-	*(*int32)(&m), nField, err = runtime.ReadInt(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return m, nTotal, err
+// Mountres3Writer writes a union. Exactly one arm needs to be written. If
+// multiple arms are written, the last one takes effect.
+type Mountres3Writer struct {
+	e     *wire.Encoder
+	start int
 }
 
-func writeMountres3FhsStatus(w io.Writer, m Mountstat3) (nTotal int64, err error) {
-	var nField int64
-	nField, err = runtime.WriteInt(w, int32(m))
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-done:
-	return nTotal, err
+func NewMountres3Writer(e *wire.Encoder) Mountres3Writer {
+	return Mountres3Writer{e: e, start: e.Len()}
 }
 
-const mountres3FhsStatusEncodedSizeBytes = 4
-
-type Mountres3_MNT3_OK struct {
-	Mountinfo Mountres3Ok
+func (w Mountres3Writer) MNT3_OK() Mountres3OkWriter {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeMountstat3(e, 0)
+	return NewMountres3OkWriter(e)
 }
 
-func (m *Mountres3_MNT3_OK) isMountres3() {}
-
-func (m *Mountres3_MNT3_OK) GetFhsStatus() Mountstat3 {
-	return 0
-}
-
-func (m *Mountres3_MNT3_OK) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		var m Mountstat3 = 0
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := &m.Mountinfo
-		nField, err = m.WriteTo(w)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
-}
-
-func (m *Mountres3_MNT3_OK) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	{
-		m := &m.Mountinfo
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return nTotal
-}
-
-type Mountres3_default struct {
-	FhsStatus Mountstat3
-}
-
-func (m *Mountres3_default) isMountres3() {}
-
-func (m *Mountres3_default) GetFhsStatus() Mountstat3 {
-	return m.FhsStatus
-}
-
-func (m *Mountres3_default) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.FhsStatus
-		nField, err = runtime.WriteInt(w, int32(m))
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-done:
-	return nTotal, err
-}
-
-func (m *Mountres3_default) GetEncodedSizeBytes() (nTotal int) {
-	nTotal += 4
-	return nTotal
+// Default writes the default arm. The discriminant must not be one for
+// which a dedicated method exists.
+func (w Mountres3Writer) Default(discriminant Mountstat3) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeMountstat3(e, discriminant)
 }
 
 // Type definition "mountlist".
 
-type Mountlist = *Mountbody
+type Mountlist = MountbodyList
 
-func ReadMountlist(r io.Reader) (m *Mountbody, nTotal int64, err error) {
-	var nField int64
-	var isSet bool
-	isSet, nField, err = runtime.ReadBool(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	if isSet {
-		mParent := &m
-		var m Mountbody
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mParent = &m
-	}
-done:
-	return m, nTotal, err
+func DecodeMountlist(d *wire.Decoder) (v MountbodyList) {
+	v = DecodeMountbodyList(d)
+	return v
 }
 
-func WriteMountlist(w io.Writer, m *Mountbody) (nTotal int64, err error) {
-	var nField int64
-	if m == nil {
-		nField, err = runtime.WriteBool(w, false)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	} else {
-		nField, err = runtime.WriteBool(w, true)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		{
-			nField, err = m.WriteTo(w)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-done:
-	return nTotal, err
-}
+type MountlistWriter = MountbodyListWriter
 
-func GetMountlistEncodedSizeBytes(m *Mountbody) (nTotal int) {
-	nTotal += 4
-	if m != nil {
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return nTotal
+func NewMountlistWriter(e *wire.Encoder) MountbodyListWriter {
+	return NewMountbodyListWriter(e)
 }
 
 // Type definition "mountbody".
-
 type Mountbody struct {
-	MlHostname  string
-	MlDirectory string
-	MlNext      *Mountbody
+	MlHostname  []byte
+	MlDirectory []byte
+	MlNext      MountbodyList
 }
 
-func (m *Mountbody) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.MlHostname
-		var m string
-		m, nField, err = runtime.ReadASCIIString(r, 255)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.MlDirectory
-		var m string
-		m, nField, err = runtime.ReadASCIIString(r, 1024)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.MlNext
-		var m *Mountbody
-		var isSet bool
-		isSet, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if isSet {
-			mParent := &m
-			var m Mountbody
-			nField, err = m.ReadFrom(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			*mParent = &m
-		}
-		*mSave = m
-	}
-done:
-	return nTotal, err
+func DecodeMountbody(d *wire.Decoder) (v Mountbody) {
+	v.MlHostname = DecodeName(d)
+	v.MlDirectory = DecodeDirpath(d)
+	v.MlNext = DecodeMountlist(d)
+	return v
 }
 
-func (m *Mountbody) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.MlHostname
-		nField, err = runtime.WriteASCIIString(w, 255, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.MlDirectory
-		nField, err = runtime.WriteASCIIString(w, 1024, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.MlNext
-		if m == nil {
-			nField, err = runtime.WriteBool(w, false)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		} else {
-			nField, err = runtime.WriteBool(w, true)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			{
-				nField, err = m.WriteTo(w)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-	}
-done:
-	return nTotal, err
+type MountbodyWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Mountbody) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.MlHostname
-		nTotal += (len(m) + 7) &^ 3
+func NewMountbodyWriter(e *wire.Encoder) MountbodyWriter {
+	return MountbodyWriter{e: e, start: e.Zero(0)}
+}
+
+func (w MountbodyWriter) MlHostname(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeName(e, v)
+}
+
+// AfterMlHostname returns a writer for the fields following MlHostname. It must
+// be called exactly once, after MlHostname has been written.
+func (w MountbodyWriter) AfterMlHostname() MountbodyAfterMlHostnameWriter {
+	return newMountbodyAfterMlHostnameWriter(w.e)
+}
+
+type MountbodyAfterMlHostnameWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newMountbodyAfterMlHostnameWriter(e *wire.Encoder) MountbodyAfterMlHostnameWriter {
+	return MountbodyAfterMlHostnameWriter{e: e, start: e.Zero(0)}
+}
+
+func (w MountbodyAfterMlHostnameWriter) MlDirectory(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeDirpath(e, v)
+}
+
+// AfterMlDirectory returns a writer for the fields following MlDirectory. It must
+// be called exactly once, after MlDirectory has been written.
+func (w MountbodyAfterMlHostnameWriter) AfterMlDirectory() MountbodyAfterMlDirectoryWriter {
+	return newMountbodyAfterMlDirectoryWriter(w.e)
+}
+
+type MountbodyAfterMlDirectoryWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newMountbodyAfterMlDirectoryWriter(e *wire.Encoder) MountbodyAfterMlDirectoryWriter {
+	return MountbodyAfterMlDirectoryWriter{e: e, start: e.Zero(0)}
+}
+
+func (w MountbodyAfterMlDirectoryWriter) MlNext() MountbodyListWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewMountlistWriter(e)
+}
+
+// MountbodyElement contains the fields of an element of MountbodyList. It lacks
+// MlNext, as successive elements are obtained through the list.
+type MountbodyElement struct {
+	MlHostname  []byte
+	MlDirectory []byte
+}
+
+func DecodeMountbodyElement(d *wire.Decoder) (v MountbodyElement) {
+	v.MlHostname = DecodeName(d)
+	v.MlDirectory = DecodeDirpath(d)
+	return v
+}
+
+func EncodeMountbodyElement(e *wire.Encoder, v MountbodyElement) {
+	EncodeName(e, v.MlHostname)
+	EncodeDirpath(e, v.MlDirectory)
+}
+
+type MountbodyElementWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewMountbodyElementWriter(e *wire.Encoder) MountbodyElementWriter {
+	return MountbodyElementWriter{e: e, start: e.Zero(0)}
+}
+
+func (w MountbodyElementWriter) MlHostname(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeName(e, v)
+}
+
+// AfterMlHostname returns a writer for the fields following MlHostname. It must
+// be called exactly once, after MlHostname has been written.
+func (w MountbodyElementWriter) AfterMlHostname() MountbodyElementAfterMlHostnameWriter {
+	return newMountbodyElementAfterMlHostnameWriter(w.e)
+}
+
+type MountbodyElementAfterMlHostnameWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newMountbodyElementAfterMlHostnameWriter(e *wire.Encoder) MountbodyElementAfterMlHostnameWriter {
+	return MountbodyElementAfterMlHostnameWriter{e: e, start: e.Zero(0)}
+}
+
+func (w MountbodyElementAfterMlHostnameWriter) MlDirectory(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeDirpath(e, v)
+}
+
+// WriteValue writes all fields at once.
+func (w MountbodyElementWriter) WriteValue(v MountbodyElement) {
+	w.e.Truncate(w.start)
+	EncodeMountbodyElement(w.e, v)
+}
+
+// MountbodyList is a linked list of zero or more elements.
+type MountbodyList struct {
+	b []byte
+}
+
+func DecodeMountbodyList(d *wire.Decoder) MountbodyList {
+	b := d.Rest()
+	for d.Bool() {
+		DecodeMountbodyElement(d)
 	}
-	{
-		m := m.MlDirectory
-		nTotal += (len(m) + 7) &^ 3
+	return MountbodyList{b: d.ConsumedSince(b)}
+}
+
+// Next removes the first element from the list and returns it.
+func (l *MountbodyList) Next() (v MountbodyElement, ok bool) {
+	dec := wire.NewDecoder(l.b)
+	d := &dec
+	if !d.Bool() {
+		return v, ok
 	}
-	{
-		m := m.MlNext
-		nTotal += 4
-		if m != nil {
-			nTotal += m.GetEncodedSizeBytes()
-		}
-	}
-	return nTotal
+	v = DecodeMountbodyElement(d)
+	l.b = d.Rest()
+	return v, true
+}
+
+// MountbodyListWriter writes a linked list. End() must be called after all
+// elements have been written.
+type MountbodyListWriter struct {
+	e *wire.Encoder
+}
+
+func NewMountbodyListWriter(e *wire.Encoder) MountbodyListWriter {
+	return MountbodyListWriter{e: e}
+}
+
+func (w MountbodyListWriter) Add() MountbodyElementWriter {
+	w.e.Bool(true)
+	return NewMountbodyElementWriter(w.e)
+}
+
+// Mark returns the current position. The difference between two positions
+// is the encoded size of the elements written in between.
+func (w MountbodyListWriter) Mark() int {
+	return w.e.Len()
+}
+
+// Rewind removes all elements added after a call to Mark().
+func (w MountbodyListWriter) Rewind(mark int) {
+	w.e.Truncate(mark)
+}
+
+func (w MountbodyListWriter) End() {
+	w.e.Bool(false)
 }
 
 // Type definition "groups".
 
-type Groups = *Groupnode
+type Groups = GroupnodeList
 
-func ReadGroups(r io.Reader) (m *Groupnode, nTotal int64, err error) {
-	var nField int64
-	var isSet bool
-	isSet, nField, err = runtime.ReadBool(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	if isSet {
-		mParent := &m
-		var m Groupnode
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mParent = &m
-	}
-done:
-	return m, nTotal, err
+func DecodeGroups(d *wire.Decoder) (v GroupnodeList) {
+	v = DecodeGroupnodeList(d)
+	return v
 }
 
-func WriteGroups(w io.Writer, m *Groupnode) (nTotal int64, err error) {
-	var nField int64
-	if m == nil {
-		nField, err = runtime.WriteBool(w, false)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	} else {
-		nField, err = runtime.WriteBool(w, true)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		{
-			nField, err = m.WriteTo(w)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-done:
-	return nTotal, err
-}
+type GroupsWriter = GroupnodeListWriter
 
-func GetGroupsEncodedSizeBytes(m *Groupnode) (nTotal int) {
-	nTotal += 4
-	if m != nil {
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return nTotal
+func NewGroupsWriter(e *wire.Encoder) GroupnodeListWriter {
+	return NewGroupnodeListWriter(e)
 }
 
 // Type definition "groupnode".
-
 type Groupnode struct {
-	GrName string
-	GrNext *Groupnode
+	GrName []byte
+	GrNext GroupnodeList
 }
 
-func (m *Groupnode) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.GrName
-		var m string
-		m, nField, err = runtime.ReadASCIIString(r, 255)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.GrNext
-		var m *Groupnode
-		var isSet bool
-		isSet, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if isSet {
-			mParent := &m
-			var m Groupnode
-			nField, err = m.ReadFrom(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			*mParent = &m
-		}
-		*mSave = m
-	}
-done:
-	return nTotal, err
+func DecodeGroupnode(d *wire.Decoder) (v Groupnode) {
+	v.GrName = DecodeName(d)
+	v.GrNext = DecodeGroups(d)
+	return v
 }
 
-func (m *Groupnode) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.GrName
-		nField, err = runtime.WriteASCIIString(w, 255, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.GrNext
-		if m == nil {
-			nField, err = runtime.WriteBool(w, false)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		} else {
-			nField, err = runtime.WriteBool(w, true)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			{
-				nField, err = m.WriteTo(w)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-	}
-done:
-	return nTotal, err
+type GroupnodeWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Groupnode) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.GrName
-		nTotal += (len(m) + 7) &^ 3
+func NewGroupnodeWriter(e *wire.Encoder) GroupnodeWriter {
+	return GroupnodeWriter{e: e, start: e.Zero(0)}
+}
+
+func (w GroupnodeWriter) GrName(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeName(e, v)
+}
+
+// AfterGrName returns a writer for the fields following GrName. It must
+// be called exactly once, after GrName has been written.
+func (w GroupnodeWriter) AfterGrName() GroupnodeAfterGrNameWriter {
+	return newGroupnodeAfterGrNameWriter(w.e)
+}
+
+type GroupnodeAfterGrNameWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newGroupnodeAfterGrNameWriter(e *wire.Encoder) GroupnodeAfterGrNameWriter {
+	return GroupnodeAfterGrNameWriter{e: e, start: e.Zero(0)}
+}
+
+func (w GroupnodeAfterGrNameWriter) GrNext() GroupnodeListWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewGroupsWriter(e)
+}
+
+// GroupnodeElement contains the fields of an element of GroupnodeList. It lacks
+// GrNext, as successive elements are obtained through the list.
+type GroupnodeElement struct {
+	GrName []byte
+}
+
+func DecodeGroupnodeElement(d *wire.Decoder) (v GroupnodeElement) {
+	v.GrName = DecodeName(d)
+	return v
+}
+
+func EncodeGroupnodeElement(e *wire.Encoder, v GroupnodeElement) {
+	EncodeName(e, v.GrName)
+}
+
+type GroupnodeElementWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewGroupnodeElementWriter(e *wire.Encoder) GroupnodeElementWriter {
+	return GroupnodeElementWriter{e: e, start: e.Zero(0)}
+}
+
+func (w GroupnodeElementWriter) GrName(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeName(e, v)
+}
+
+// WriteValue writes all fields at once.
+func (w GroupnodeElementWriter) WriteValue(v GroupnodeElement) {
+	w.e.Truncate(w.start)
+	EncodeGroupnodeElement(w.e, v)
+}
+
+// GroupnodeList is a linked list of zero or more elements.
+type GroupnodeList struct {
+	b []byte
+}
+
+func DecodeGroupnodeList(d *wire.Decoder) GroupnodeList {
+	b := d.Rest()
+	for d.Bool() {
+		DecodeGroupnodeElement(d)
 	}
-	{
-		m := m.GrNext
-		nTotal += 4
-		if m != nil {
-			nTotal += m.GetEncodedSizeBytes()
-		}
+	return GroupnodeList{b: d.ConsumedSince(b)}
+}
+
+// Next removes the first element from the list and returns it.
+func (l *GroupnodeList) Next() (v GroupnodeElement, ok bool) {
+	dec := wire.NewDecoder(l.b)
+	d := &dec
+	if !d.Bool() {
+		return v, ok
 	}
-	return nTotal
+	v = DecodeGroupnodeElement(d)
+	l.b = d.Rest()
+	return v, true
+}
+
+// GroupnodeListWriter writes a linked list. End() must be called after all
+// elements have been written.
+type GroupnodeListWriter struct {
+	e *wire.Encoder
+}
+
+func NewGroupnodeListWriter(e *wire.Encoder) GroupnodeListWriter {
+	return GroupnodeListWriter{e: e}
+}
+
+func (w GroupnodeListWriter) Add() GroupnodeElementWriter {
+	w.e.Bool(true)
+	return NewGroupnodeElementWriter(w.e)
+}
+
+// Mark returns the current position. The difference between two positions
+// is the encoded size of the elements written in between.
+func (w GroupnodeListWriter) Mark() int {
+	return w.e.Len()
+}
+
+// Rewind removes all elements added after a call to Mark().
+func (w GroupnodeListWriter) Rewind(mark int) {
+	w.e.Truncate(mark)
+}
+
+func (w GroupnodeListWriter) End() {
+	w.e.Bool(false)
 }
 
 // Type definition "exports".
 
-type Exports = *Exportnode
+type Exports = ExportnodeList
 
-func ReadExports(r io.Reader) (m *Exportnode, nTotal int64, err error) {
-	var nField int64
-	var isSet bool
-	isSet, nField, err = runtime.ReadBool(r)
-	nTotal += nField
-	if err != nil {
-		goto done
-	}
-	if isSet {
-		mParent := &m
-		var m Exportnode
-		nField, err = m.ReadFrom(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mParent = &m
-	}
-done:
-	return m, nTotal, err
+func DecodeExports(d *wire.Decoder) (v ExportnodeList) {
+	v = DecodeExportnodeList(d)
+	return v
 }
 
-func WriteExports(w io.Writer, m *Exportnode) (nTotal int64, err error) {
-	var nField int64
-	if m == nil {
-		nField, err = runtime.WriteBool(w, false)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	} else {
-		nField, err = runtime.WriteBool(w, true)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		{
-			nField, err = m.WriteTo(w)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		}
-	}
-done:
-	return nTotal, err
-}
+type ExportsWriter = ExportnodeListWriter
 
-func GetExportsEncodedSizeBytes(m *Exportnode) (nTotal int) {
-	nTotal += 4
-	if m != nil {
-		nTotal += m.GetEncodedSizeBytes()
-	}
-	return nTotal
+func NewExportsWriter(e *wire.Encoder) ExportnodeListWriter {
+	return NewExportnodeListWriter(e)
 }
 
 // Type definition "exportnode".
-
 type Exportnode struct {
-	ExDir    string
-	ExGroups *Groupnode
-	ExNext   *Exportnode
+	ExDir    []byte
+	ExGroups GroupnodeList
+	ExNext   ExportnodeList
 }
 
-func (m *Exportnode) ReadFrom(r io.Reader) (nTotal int64, err error) {
-	var nField int64
-	{
-		mSave := &m.ExDir
-		var m string
-		m, nField, err = runtime.ReadASCIIString(r, 1024)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.ExGroups
-		var m *Groupnode
-		var isSet bool
-		isSet, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if isSet {
-			mParent := &m
-			var m Groupnode
-			nField, err = m.ReadFrom(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			*mParent = &m
-		}
-		*mSave = m
-	}
-	{
-		mSave := &m.ExNext
-		var m *Exportnode
-		var isSet bool
-		isSet, nField, err = runtime.ReadBool(r)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-		if isSet {
-			mParent := &m
-			var m Exportnode
-			nField, err = m.ReadFrom(r)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			*mParent = &m
-		}
-		*mSave = m
-	}
-done:
-	return nTotal, err
+func DecodeExportnode(d *wire.Decoder) (v Exportnode) {
+	v.ExDir = DecodeDirpath(d)
+	v.ExGroups = DecodeGroups(d)
+	v.ExNext = DecodeExports(d)
+	return v
 }
 
-func (m *Exportnode) WriteTo(w io.Writer) (nTotal int64, err error) {
-	var nField int64
-	{
-		m := m.ExDir
-		nField, err = runtime.WriteASCIIString(w, 1024, m)
-		nTotal += nField
-		if err != nil {
-			goto done
-		}
-	}
-	{
-		m := m.ExGroups
-		if m == nil {
-			nField, err = runtime.WriteBool(w, false)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		} else {
-			nField, err = runtime.WriteBool(w, true)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			{
-				nField, err = m.WriteTo(w)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-	}
-	{
-		m := m.ExNext
-		if m == nil {
-			nField, err = runtime.WriteBool(w, false)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-		} else {
-			nField, err = runtime.WriteBool(w, true)
-			nTotal += nField
-			if err != nil {
-				goto done
-			}
-			{
-				nField, err = m.WriteTo(w)
-				nTotal += nField
-				if err != nil {
-					goto done
-				}
-			}
-		}
-	}
-done:
-	return nTotal, err
+type ExportnodeWriter struct {
+	e     *wire.Encoder
+	start int
 }
 
-func (m *Exportnode) GetEncodedSizeBytes() (nTotal int) {
-	{
-		m := m.ExDir
-		nTotal += (len(m) + 7) &^ 3
+func NewExportnodeWriter(e *wire.Encoder) ExportnodeWriter {
+	return ExportnodeWriter{e: e, start: e.Zero(0)}
+}
+
+func (w ExportnodeWriter) ExDir(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeDirpath(e, v)
+}
+
+// AfterExDir returns a writer for the fields following ExDir. It must
+// be called exactly once, after ExDir has been written.
+func (w ExportnodeWriter) AfterExDir() ExportnodeAfterExDirWriter {
+	return newExportnodeAfterExDirWriter(w.e)
+}
+
+type ExportnodeAfterExDirWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newExportnodeAfterExDirWriter(e *wire.Encoder) ExportnodeAfterExDirWriter {
+	return ExportnodeAfterExDirWriter{e: e, start: e.Zero(0)}
+}
+
+func (w ExportnodeAfterExDirWriter) ExGroups() GroupnodeListWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewGroupsWriter(e)
+}
+
+// AfterExGroups returns a writer for the fields following ExGroups. It must
+// be called exactly once, after ExGroups has been written.
+func (w ExportnodeAfterExDirWriter) AfterExGroups() ExportnodeAfterExGroupsWriter {
+	return newExportnodeAfterExGroupsWriter(w.e)
+}
+
+type ExportnodeAfterExGroupsWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newExportnodeAfterExGroupsWriter(e *wire.Encoder) ExportnodeAfterExGroupsWriter {
+	return ExportnodeAfterExGroupsWriter{e: e, start: e.Zero(0)}
+}
+
+func (w ExportnodeAfterExGroupsWriter) ExNext() ExportnodeListWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewExportsWriter(e)
+}
+
+// ExportnodeElement contains the fields of an element of ExportnodeList. It lacks
+// ExNext, as successive elements are obtained through the list.
+type ExportnodeElement struct {
+	ExDir    []byte
+	ExGroups GroupnodeList
+}
+
+func DecodeExportnodeElement(d *wire.Decoder) (v ExportnodeElement) {
+	v.ExDir = DecodeDirpath(d)
+	v.ExGroups = DecodeGroups(d)
+	return v
+}
+
+type ExportnodeElementWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func NewExportnodeElementWriter(e *wire.Encoder) ExportnodeElementWriter {
+	return ExportnodeElementWriter{e: e, start: e.Zero(0)}
+}
+
+func (w ExportnodeElementWriter) ExDir(v []byte) {
+	e := w.e
+	e.Truncate(w.start)
+	EncodeDirpath(e, v)
+}
+
+// AfterExDir returns a writer for the fields following ExDir. It must
+// be called exactly once, after ExDir has been written.
+func (w ExportnodeElementWriter) AfterExDir() ExportnodeElementAfterExDirWriter {
+	return newExportnodeElementAfterExDirWriter(w.e)
+}
+
+type ExportnodeElementAfterExDirWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newExportnodeElementAfterExDirWriter(e *wire.Encoder) ExportnodeElementAfterExDirWriter {
+	return ExportnodeElementAfterExDirWriter{e: e, start: e.Zero(0)}
+}
+
+func (w ExportnodeElementAfterExDirWriter) ExGroups() GroupnodeListWriter {
+	e := w.e
+	e.Truncate(w.start)
+	return NewGroupsWriter(e)
+}
+
+// ExportnodeList is a linked list of zero or more elements.
+type ExportnodeList struct {
+	b []byte
+}
+
+func DecodeExportnodeList(d *wire.Decoder) ExportnodeList {
+	b := d.Rest()
+	for d.Bool() {
+		DecodeExportnodeElement(d)
 	}
-	{
-		m := m.ExGroups
-		nTotal += 4
-		if m != nil {
-			nTotal += m.GetEncodedSizeBytes()
-		}
+	return ExportnodeList{b: d.ConsumedSince(b)}
+}
+
+// Next removes the first element from the list and returns it.
+func (l *ExportnodeList) Next() (v ExportnodeElement, ok bool) {
+	dec := wire.NewDecoder(l.b)
+	d := &dec
+	if !d.Bool() {
+		return v, ok
 	}
-	{
-		m := m.ExNext
-		nTotal += 4
-		if m != nil {
-			nTotal += m.GetEncodedSizeBytes()
-		}
+	v = DecodeExportnodeElement(d)
+	l.b = d.Rest()
+	return v, true
+}
+
+// ExportnodeListWriter writes a linked list. End() must be called after all
+// elements have been written.
+type ExportnodeListWriter struct {
+	e *wire.Encoder
+}
+
+func NewExportnodeListWriter(e *wire.Encoder) ExportnodeListWriter {
+	return ExportnodeListWriter{e: e}
+}
+
+func (w ExportnodeListWriter) Add() ExportnodeElementWriter {
+	w.e.Bool(true)
+	return NewExportnodeElementWriter(w.e)
+}
+
+// Mark returns the current position. The difference between two positions
+// is the encoded size of the elements written in between.
+func (w ExportnodeListWriter) Mark() int {
+	return w.e.Len()
+}
+
+// Rewind removes all elements added after a call to Mark().
+func (w ExportnodeListWriter) Rewind(mark int) {
+	w.e.Truncate(mark)
+}
+
+func (w ExportnodeListWriter) End() {
+	w.e.Bool(false)
+}
+
+// IntArray is a variable length array whose elements are decoded when
+// accessed. As elements are validated up front, accessing them cannot fail.
+type IntArray struct {
+	b []byte
+	n uint32
+}
+
+func decodeIntArray(d *wire.Decoder, maximum uint32) IntArray {
+	n := d.Length(maximum)
+	b := d.Rest()
+	for i := uint32(0); i < n && d.Err() == nil; i++ {
+		var v int32
+		v = d.Int32()
+		_ = v
 	}
-	return nTotal
+	if d.Err() != nil {
+		return IntArray{}
+	}
+	return IntArray{b: d.ConsumedSince(b), n: n}
+}
+
+// Len returns the number of elements remaining in the array.
+func (a IntArray) Len() int {
+	return int(a.n)
+}
+
+// At returns the element at a given index.
+func (a IntArray) At(i int) (v int32) {
+	dec := wire.NewDecoder(a.b[i*4:][:4:4])
+	d := &dec
+	v = d.Int32()
+	return v
+}
+
+// Next removes the first element from the array and returns it.
+func (a *IntArray) Next() (v int32, ok bool) {
+	if a.n == 0 {
+		return v, ok
+	}
+	dec := wire.NewDecoder(a.b)
+	d := &dec
+	v = d.Int32()
+	a.b = d.Rest()
+	a.n--
+	return v, true
+}
+
+type IntArrayWriter struct {
+	e     *wire.Encoder
+	start int
+}
+
+func newIntArrayWriter(e *wire.Encoder) IntArrayWriter {
+	return IntArrayWriter{e: e, start: e.Zero(4)}
+}
+
+func (w IntArrayWriter) Add(values ...int32) {
+	e := w.e
+	for _, v := range values {
+		e.Int32(v)
+		e.Increment(w.start, 1)
+	}
+}
+
+// AddAll appends all elements remaining in an existing array.
+func (w IntArrayWriter) AddAll(a IntArray) {
+	e := w.e
+	copy(e.Reserve(len(a.b)), a.b)
+	e.Increment(w.start, a.n)
+}
+
+// Elements returns the elements that have been written so far, all of
+// which must be complete. The array is only valid until the next time
+// anything is written.
+func (w IntArrayWriter) Elements() IntArray {
+	dec := wire.NewDecoder(w.e.Bytes()[w.start:])
+	d := &dec
+	n := d.Uint32()
+	return IntArray{b: d.Rest(), n: n}
 }

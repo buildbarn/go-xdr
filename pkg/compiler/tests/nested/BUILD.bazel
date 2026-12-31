@@ -1,4 +1,4 @@
-load("@rules_go//go:def.bzl", "go_library")
+load("@rules_go//go:def.bzl", "go_library", "go_test")
 load("//:xdr.bzl", "go_xdr_library")
 load("//tools:write_go_file.bzl", "write_go_file")
 
@@ -18,5 +18,15 @@ go_library(
     srcs = ["nested.go"],
     importpath = "github.com/buildbarn/go-xdr/pkg/compiler/tests/nested",
     visibility = ["//visibility:public"],
-    deps = ["//pkg/runtime"],
+    deps = ["//pkg/wire"],
+)
+
+go_test(
+    name = "nested_test",
+    srcs = ["nested_test.go"],
+    deps = [
+        ":nested",
+        "//pkg/wire",
+        "@com_github_stretchr_testify//require",
+    ],
 )

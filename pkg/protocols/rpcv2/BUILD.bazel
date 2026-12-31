@@ -22,6 +22,6 @@ go_library(
     importpath = "github.com/buildbarn/go-xdr/pkg/protocols/rpcv2",  # keep
     visibility = ["//visibility:public"],
     deps = [
-        "//pkg/runtime",  # keep
+        "//pkg/wire",  # keep
     ],
 )

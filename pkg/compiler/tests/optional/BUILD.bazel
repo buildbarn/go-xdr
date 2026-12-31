@@ -1,0 +1,37 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+load("//:xdr.bzl", "go_xdr_library")
+load("//tools:write_go_file.bzl", "write_go_file")
+
+go_xdr_library(
+    name = "optional_generated",
+    src = "optional.x",
+    deps = ["//pkg/compiler/tests/rfc4506:rfc4506_generated"],
+)
+
+write_go_file(
+    name = "write_optional",
+    src = ":optional_generated",
+    out = "optional.go",
+)
+
+go_library(
+    name = "optional",
+    srcs = ["optional.go"],
+    importpath = "github.com/buildbarn/go-xdr/pkg/compiler/tests/optional",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//pkg/compiler/tests/rfc4506",
+        "//pkg/wire",
+    ],
+)
+
+go_test(
+    name = "optional_test",
+    srcs = ["optional_test.go"],
+    deps = [
+        ":optional",
+        "//pkg/compiler/tests/rfc4506",
+        "//pkg/wire",
+        "@com_github_stretchr_testify//require",
+    ],
+)

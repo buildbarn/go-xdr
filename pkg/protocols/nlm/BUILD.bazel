@@ -24,6 +24,6 @@ go_library(
     visibility = ["//visibility:public"],
     deps = [
         "//pkg/protocols/rpcv2",  # keep
-        "//pkg/runtime",  # keep
+        "//pkg/wire",  # keep
     ],
 )
